@@ -112,8 +112,39 @@ async function loadRequests(user, profile) {
       <strong>Envoyée le :</strong> ${formatDate(item.created_at)}</p>
       <p>${esc(item.description)}</p>
       <small>Dernière mise à jour : ${formatDate(item.updated_at || item.created_at)}</small>
+      ${item.statut === "nouvelle" ? `<div class="request-actions"><button type="button" class="delete-request" data-delete-id="${esc(item.id)}">Supprimer</button></div>` : ""}
     </article>
   `).join("");
+
+  container.querySelectorAll(".delete-request").forEach(button => {
+    button.addEventListener("click", async () => {
+      const requestId = button.dataset.deleteId;
+      if (!requestId || !window.confirm("Voulez-vous vraiment supprimer cette demande ? Cette action est définitive.")) return;
+      button.disabled = true;
+      button.textContent = "Suppression…";
+      const { data: deleted, error: deleteError } = await supabase
+        .from("alteva_demandes")
+        .delete()
+        .eq("id", requestId)
+        .select("id")
+        .maybeSingle();
+      if (deleteError) {
+        console.error("Suppression demande ALTEVA", deleteError);
+        message(clientMessage, "La suppression a échoué. Réessayez ou contactez ALTEVA.");
+        button.disabled = false;
+        button.textContent = "Supprimer";
+        return;
+      }
+      if (!deleted) {
+        message(clientMessage, "Cette demande ne peut pas être supprimée. Seules les nouvelles demandes appartenant à votre compte peuvent être supprimées.");
+        button.disabled = false;
+        button.textContent = "Supprimer";
+        return;
+      }
+      message(clientMessage, "Votre demande a été supprimée.", "success");
+      await loadRequests(user, profile);
+    });
+  });
 }
 
 $("#tab-login").addEventListener("click", () => switchTab("login"));
