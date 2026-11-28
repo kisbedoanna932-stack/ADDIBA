@@ -4,6 +4,8 @@ const $ = (s) => document.querySelector(s);
 const list = $("#requests");
 const notice = $("#notice");
 let requests = [];
+let messages = [];
+let founderUser = null;
 
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date = (v) => new Date(v).toLocaleString("fr-FR", {dateStyle:"medium",timeStyle:"short"});
@@ -27,6 +29,7 @@ const types = {information:"Information",devis:"Devis",partenariat:"Partenariat"
 async function init() {
   const {data:{user},error} = await supabase.auth.getUser();
   if (error || !user) { location.replace("connexion.html"); return; }
+  founderUser = user;
   const {data:profile,error:profileError} = await supabase.from("profils").select("role").eq("id",user.id).maybeSingle();
   if (profileError || profile?.role !== "fondateur") {
     await supabase.auth.signOut();
@@ -45,6 +48,17 @@ async function load() {
     .order("created_at",{ascending:false}).limit(250);
   if(error) { console.error(error); say("Impossible de charger les demandes. Vérifie les autorisations Supabase.",true); list.innerHTML='<div class="empty">Chargement impossible.</div>'; return; }
   requests = data || [];
+  if (requests.length) {
+    const {data:messageRows,error:messageError} = await supabase.from("alteva_messages")
+      .select("id,demande_id,message,created_at")
+      .in("demande_id",requests.map(item=>item.id))
+      .order("created_at",{ascending:true});
+    if (messageError) {
+      console.error(messageError);
+      say("Les demandes sont chargées, mais les messages clients ne sont pas disponibles.",true);
+      messages = [];
+    } else messages = messageRows || [];
+  } else messages = [];
   $("#count-total").textContent = requests.length;
   $("#count-new").textContent = requests.filter(x=>x.statut==="nouvelle").length;
   $("#count-progress").textContent = requests.filter(x=>x.statut==="en_cours").length;
@@ -72,8 +86,44 @@ function render() {
       <textarea name="internal_notes" maxlength="3000" placeholder="Notes de suivi…">${esc(x.internal_notes||"")}</textarea>
       <button class="save" type="submit">Enregistrer</button>
     </form>
+    <section class="client-messages">
+      <h4>Messages visibles par le client</h4>
+      <div class="client-message-list">${messages.filter(msg=>msg.demande_id===x.id).map(msg=>'<div class="client-message"><p>'+esc(msg.message)+'</p><small>'+date(msg.created_at)+'</small></div>').join("") || '<p class="no-client-message">Aucun message envoyé au client.</p>'}</div>
+      <form class="client-message-form" data-id="${esc(x.id)}">
+        <label>Envoyer une réponse au client</label>
+        <textarea name="client_message" maxlength="4000" minlength="2" required placeholder="Écris ici un message que le client pourra lire…"></textarea>
+        <button class="save" type="submit">Envoyer au client</button>
+      </form>
+    </section>
   </article>`).join("");
-  list.querySelectorAll("form[data-id]").forEach(form => form.addEventListener("submit",save));
+  list.querySelectorAll("form.manage[data-id]").forEach(form => form.addEventListener("submit",save));
+  list.querySelectorAll("form.client-message-form[data-id]").forEach(form => form.addEventListener("submit",sendClientMessage));
+}
+async function sendClientMessage(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector("button");
+  const text = String(form.elements.client_message.value || "").trim();
+  if (text.length < 2 || text.length > 4000) {
+    say("Le message doit contenir entre 2 et 4 000 caractères.",true);
+    return;
+  }
+  button.disabled = true;
+  try {
+    const {error} = await supabase.from("alteva_messages").insert({
+      demande_id:form.dataset.id,
+      auteur_id:founderUser.id,
+      message:text
+    });
+    if (error) throw error;
+    say("Le message a été envoyé au client.");
+    await load();
+  } catch(error) {
+    console.error(error);
+    say("L’envoi du message a échoué. Vérifie la connexion et les autorisations.",true);
+  } finally {
+    button.disabled = false;
+  }
 }
 async function save(event) {
   event.preventDefault();
