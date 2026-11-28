@@ -7,7 +7,7 @@ let requests = [];
 let messages = [];
 let clients = [];
 let clientProfiles = new Map();
-let clientBaseProfiles = new Map();
+
 let founderUser = null;
 
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -55,16 +55,13 @@ async function load() {
   clients = buildClients(requests);
   const accountIds = [...new Set(requests.map(item=>item.client_user_id).filter(Boolean))];
   clientProfiles = new Map();
-  clientBaseProfiles = new Map();
+
   if (accountIds.length) {
-    const [extended,base] = await Promise.all([
-      supabase.from("alteva_profils_clients").select("user_id,type_client,pays,langue_preferee,fuseau_horaire,organisation,site_web,adresse,ville,region,code_postal,statut_relation").in("user_id",accountIds),
-      supabase.from("profils").select("id,nom_complet,telephone").in("id",accountIds)
-    ]);
+    const extended = await supabase.from("alteva_profils_clients")
+      .select("user_id,nom_contact,telephone,type_client,pays,langue_preferee,fuseau_horaire,organisation,site_web,adresse,ville,region,code_postal,statut_relation")
+      .in("user_id",accountIds);
     if (extended.error) { console.error("Profils ALTEVA",extended.error); say("Les demandes sont chargées, mais les profils détaillés ne sont pas tous accessibles.",true); }
     else (extended.data || []).forEach(item=>clientProfiles.set(item.user_id,item));
-    if (base.error) console.error("Coordonnées des comptes ALTEVA",base.error);
-    else (base.data || []).forEach(item=>clientBaseProfiles.set(item.id,item));
   }
   if (requests.length) {
     const {data:messageRows,error:messageError} = await supabase.from("alteva_messages")
@@ -109,9 +106,8 @@ function renderClients() {
   if (!filtered.length) { target.innerHTML = '<div class="empty">Aucun client ne correspond à cette recherche.</div>'; return; }
   target.innerHTML = filtered.map(client => {
     const extended = client.userId ? clientProfiles.get(client.userId) : null;
-    const base = client.userId ? clientBaseProfiles.get(client.userId) : null;
-    const name = base?.nom_complet || client.name || "Client sans nom";
-    const phone = base?.telephone || client.phone || "Téléphone non renseigné";
+    const name = extended?.nom_contact || client.name || "Client sans nom";
+    const phone = extended?.telephone || client.phone || "Téléphone non renseigné";
     const organization = extended?.organisation || client.organization || (extended?.type_client === "entreprise" ? "Entreprise" : "Particulier");
     const country = extended?.pays || client.country || "Pays non renseigné";
     const language = extended?.langue_preferee || "—";
