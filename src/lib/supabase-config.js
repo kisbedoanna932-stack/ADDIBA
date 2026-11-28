@@ -1,5 +1,5 @@
 // Configuration publique Supabase pour le navigateur.
-// La clé anon/publishable est conçue pour être publique : la sécurité repose sur RLS.
-// NE JAMAIS placer ici la clé service_role ni un secret privé.
-export const SUPABASE_URL = "https://anvbmvrsvulcikkewzrz.supabase.co";
-export const SUPABASE_ANON_KEY = "REMPLACER_PAR_LA_CLE_ANON_OU_PUBLISHABLE_SUPABASE";
+// La clé publishable est conçue pour être utilisée côté client ; RLS protège les données.
+// NE JAMAIS placer ici une clé secret/service_role.
+export const SUPABASE_URL = "https://qbbmjdaagsaffvowpbek.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_3zqwqNWa7CO18Aqzq1s-Dw_eUXHBgz4";
