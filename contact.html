@@ -269,10 +269,7 @@ footer strong { color: #20bd83; }
     <span></span>
   </div>
 
-  <form class="contact-form"
-        action="mailto:kisbedoannagraciaAddiba@gmail.com"
-        method="post"
-        enctype="text/plain">
+  <form class="contact-form" id="contact-form">
 
     <div class="form-group">
       <label for="nom">Nom complet</label>
@@ -302,10 +299,7 @@ footer strong { color: #20bd83; }
     </div>
 
     <button type="submit">Envoyer un message</button>
-    <p class="notice">
-      Ce formulaire utilise votre application de messagerie.
-      L'envoi dépend de sa configuration et de votre validation.
-    </p>
+    <p class="notice" id="contact-notice" role="status" aria-live="polite">Votre message sera transmis à ADDIBA.</p>
 
   </form>
 </section>
@@ -321,6 +315,7 @@ footer strong { color: #20bd83; }
   <p>Un groupe. Plusieurs marques. Une vision commune.</p>
 </footer>
 
+<script type="module" src="src/features/contact/contact.js"></script>
 </body>
   </html>
   
