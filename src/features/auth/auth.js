@@ -109,8 +109,8 @@ if (loginForm) {
     try {
       const state = await getAccountState(data.user.id);
       if (state.kind === "company_pending") window.location.href = "demande-attente.html";
-      else if (state.kind === "founder") showNotice("Connexion réussie. L'espace fondateur sera raccordé dans la prochaine étape.", "success");
-      else if (state.kind === "company_approved") showNotice("Entreprise approuvée. L'espace professionnel sera raccordé dans la prochaine étape.", "success");
+      else if (state.kind === "founder") window.location.href = "espace-fondateur.html";
+      else if (state.kind === "company_approved") showNotice("Entreprise approuvée. L'espace professionnel sera activé dans une prochaine version.", "success");
       else if (state.kind === "no_company") showNotice("Compte connecté. Aucun dossier entreprise n'est associé à ce compte.", "success");
       else showNotice("Compte connecté, mais le profil n'est pas encore disponible. Contactez l'administration ADDIBA.");
     } catch (lookupError) {
