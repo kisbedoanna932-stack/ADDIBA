@@ -5,6 +5,7 @@ const list = $("#requests");
 const notice = $("#notice");
 let requests = [];
 let messages = [];
+let clients = [];
 let founderUser = null;
 
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -38,16 +39,18 @@ async function init() {
   }
   $("#refresh").addEventListener("click",load);
   $("#filter").addEventListener("change",render);
+  $("#client-search").addEventListener("input",renderClients);
   $("#search").addEventListener("input",render);
   await load();
 }
 async function load() {
   list.innerHTML = '<div class="empty">Chargement des demandes…</div>';
   const {data,error} = await supabase.from("alteva_demandes")
-    .select("id,reference,nom_complet,email,telephone,organisation,pays,domaine,type_demande,description,urgence,statut,internal_notes,created_at")
+    .select("id,reference,nom_complet,email,telephone,organisation,pays,domaine,type_demande,description,urgence,statut,internal_notes,client_user_id,created_at")
     .order("created_at",{ascending:false}).limit(250);
   if(error) { console.error(error); say("Impossible de charger les demandes. Vérifie les autorisations Supabase.",true); list.innerHTML='<div class="empty">Chargement impossible.</div>'; return; }
   requests = data || [];
+  clients = buildClients(requests);
   if (requests.length) {
     const {data:messageRows,error:messageError} = await supabase.from("alteva_messages")
       .select("id,demande_id,message,created_at")
@@ -63,7 +66,44 @@ async function load() {
   $("#count-new").textContent = requests.filter(x=>x.statut==="nouvelle").length;
   $("#count-progress").textContent = requests.filter(x=>x.statut==="en_cours").length;
   $("#count-done").textContent = requests.filter(x=>x.statut==="terminee").length;
+  renderClients();
   render();
+}
+function buildClients(rows) {
+  const grouped = new Map();
+  for (const request of rows) {
+    // Les demandes sans compte restent des prospects distincts : ne pas fusionner des identités sur le seul e-mail.
+    const key = request.client_user_id ? "user:" + request.client_user_id : "guest:" + request.id;
+    const current = grouped.get(key);
+    if (!current) grouped.set(key, {key, userId:request.client_user_id, name:request.nom_complet, email:request.email, phone:request.telephone, organization:request.organisation, country:request.pays, requests:[request], latest:request});
+    else {
+      current.requests.push(request);
+      if (new Date(request.created_at) > new Date(current.latest.created_at)) current.latest = request;
+      if (!current.phone && request.telephone) current.phone = request.telephone;
+      if (!current.organization && request.organisation) current.organization = request.organisation;
+    }
+  }
+  return [...grouped.values()].sort((a,b)=>new Date(b.latest.created_at)-new Date(a.latest.created_at));
+}
+function renderClients() {
+  const target = $("#clients-list");
+  if (!target) return;
+  const term = ($("#client-search")?.value || "").trim().toLocaleLowerCase("fr");
+  const filtered = clients.filter(client => !term || [client.name,client.email,client.organization,client.country].some(v=>String(v||"").toLocaleLowerCase("fr").includes(term)));
+  $("#client-count").textContent = clients.length;
+  if (!filtered.length) { target.innerHTML = '<div class="empty">Aucun client ne correspond à cette recherche.</div>'; return; }
+  target.innerHTML = filtered.map(client =>
+    '<article class="client-row">' +
+      '<div><strong>' + esc(client.name || "Client sans nom") + '</strong><div class="client-sub">' + esc(client.email) + '</div><div class="client-sub">' + esc(client.organization || "Particulier") + ' · ' + esc(client.country || "Pays non renseigné") + '</div></div>' +
+      '<div class="client-stats"><strong>' + client.requests.length + '</strong><span>demande(s)</span><small>Dernière : ' + date(client.latest.created_at) + '</small></div>' +
+      '<button type="button" class="client-open" data-email="' + esc(client.email) + '">Voir les demandes</button>' +
+    '</article>'
+  ).join("");
+  target.querySelectorAll(".client-open").forEach(button => button.addEventListener("click", () => {
+    $("#search").value = button.dataset.email || "";
+    render();
+    $("#requests").scrollIntoView({behavior:"smooth",block:"start"});
+  }));
 }
 function render() {
   const term = $("#search").value.trim().toLocaleLowerCase("fr");
