@@ -41,6 +41,35 @@ const statusLabels = {
   terminee:"Terminée",
   refusee:"Demande non retenue"
 };
+const trackingSteps = [
+  { key:"nouvelle", label:"Demande reçue" },
+  { key:"en_examen", label:"Examen" },
+  { key:"acceptee", label:"Acceptée" },
+  { key:"en_cours", label:"Réalisation" },
+  { key:"terminee", label:"Terminée" }
+];
+const statusDescriptions = {
+  nouvelle:"Votre demande a bien été reçue par ALTEVA. Notre équipe doit encore l’examiner.",
+  en_examen:"Votre demande est en cours d’étude. ALTEVA analyse votre besoin.",
+  besoin_precision:"ALTEVA a besoin d’informations complémentaires pour poursuivre l’étude de votre demande.",
+  acceptee:"Votre demande a été acceptée. Les prochaines étapes de réalisation seront préparées.",
+  en_cours:"La réalisation de votre demande est en cours.",
+  terminee:"Le traitement de votre demande est terminé.",
+  refusee:"Après examen, ALTEVA ne peut pas donner une suite favorable à cette demande."
+};
+function renderTracking(status) {
+  const special = status === "besoin_precision" || status === "refusee";
+  const currentIndex = trackingSteps.findIndex(step => step.key === status);
+  const activeIndex = status === "besoin_precision" ? 1 : currentIndex;
+  const steps = trackingSteps.map((step, index) => {
+    const complete = !special && activeIndex > index;
+    const active = !special && activeIndex === index;
+    return '<div class="tracking-step ' + (complete ? "complete" : "") + ' ' + (active ? "active" : "") + '"><span class="tracking-dot">' + (complete ? "✓" : index + 1) + '</span><span class="tracking-label">' + step.label + '</span></div>';
+  }).join("");
+  const description = statusDescriptions[status] || "Le statut de votre demande a été mis à jour. Consultez cette page pour suivre son évolution.";
+  const className = status === "refusee" ? "tracking-note refused" : status === "besoin_precision" ? "tracking-note attention" : "tracking-note";
+  return '<section class="request-tracking" aria-label="Suivi de la demande"><strong class="tracking-heading">Suivi de votre demande</strong>' + (special ? "" : '<div class="tracking-steps">' + steps + '</div>') + '<div class="' + className + '">' + esc(description) + '</div></section>';
+}
 const domainLabels = {
   developpement_web:"Développement web",
   applications_mobiles:"Applications mobiles",
@@ -111,6 +140,7 @@ async function loadRequests(user, profile) {
       <strong>Type :</strong> ${esc(item.type_demande)}<br>
       <strong>Envoyée le :</strong> ${formatDate(item.created_at)}</p>
       <p>${esc(item.description)}</p>
+      ${renderTracking(item.statut)}
       <small>Dernière mise à jour : ${formatDate(item.updated_at || item.created_at)}</small>
       ${item.statut === "nouvelle" ? `<div class="request-actions"><button type="button" class="delete-request" data-delete-id="${esc(item.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Supprimer la demande</span></button></div>` : ""}
     </article>
@@ -138,7 +168,7 @@ async function loadRequests(user, profile) {
       if (!deleted) {
         message(clientMessage, "Cette demande ne peut pas être supprimée. Seules les nouvelles demandes appartenant à votre compte peuvent être supprimées.");
         button.disabled = false;
-        button.textContent = "Supprimer";
+        button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Supprimer la demande</span>';
         return;
       }
       message(clientMessage, "Votre demande a été supprimée.", "success");
