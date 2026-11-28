@@ -112,7 +112,7 @@ async function loadRequests(user, profile) {
       <strong>Envoyée le :</strong> ${formatDate(item.created_at)}</p>
       <p>${esc(item.description)}</p>
       <small>Dernière mise à jour : ${formatDate(item.updated_at || item.created_at)}</small>
-      ${item.statut === "nouvelle" ? `<div class="request-actions"><button type="button" class="delete-request" data-delete-id="${esc(item.id)}">Supprimer</button></div>` : ""}
+      ${item.statut === "nouvelle" ? `<div class="request-actions"><button type="button" class="delete-request" data-delete-id="${esc(item.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Supprimer la demande</span></button></div>` : ""}
     </article>
   `).join("");
 
@@ -132,7 +132,7 @@ async function loadRequests(user, profile) {
         console.error("Suppression demande ALTEVA", deleteError);
         message(clientMessage, "La suppression a échoué. Réessayez ou contactez ALTEVA.");
         button.disabled = false;
-        button.textContent = "Supprimer";
+        button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Supprimer la demande</span>';
         return;
       }
       if (!deleted) {
