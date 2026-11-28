@@ -1,376 +1,92 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111111">
-
-<title>ZAAMARKET | Le commerce sans frontières</title>
-
-<meta name="description" content="ZAAMARKET, la marketplace africaine qui connecte les vendeurs et les acheteurs.">
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #ffffff;
-  color: #171717;
-  line-height: 1.6;
-}
-
-header {
-  background: #111111;
-  color: white;
-  padding: 16px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.logo {
-  color: white;
-  text-decoration: none;
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-.logo span {
-  color: #f5a623;
-}
-
-nav {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: #f5a623;
-}
-
-.hero {
-  background: linear-gradient(135deg, #171717, #303030);
-  color: white;
-  text-align: center;
-  padding: 90px 20px;
-}
-
-.hero h1 {
-  font-size: 43px;
-  margin-bottom: 15px;
-}
-
-.hero h1 span {
-  color: #f5a623;
-}
-
-.hero p {
-  max-width: 650px;
-  margin: auto;
-  color: #eeeeee;
-  font-size: 17px;
-}
-
-.hero a {
-  display: inline-block;
-  margin-top: 28px;
-  background: #f5a623;
-  color: #111111;
-  padding: 13px 28px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-section {
-  padding: 70px 7%;
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 35px;
-}
-
-.section-title h2 {
-  font-size: 30px;
-}
-
-.section-title span {
-  display: block;
-  background: #f5a623;
-  width: 55px;
-  height: 4px;
-  margin: 12px auto;
-  border-radius: 5px;
-}
-
-.intro {
-  max-width: 800px;
-  margin: auto;
-  text-align: center;
-  color: #666666;
-  font-size: 17px;
-}
-
-.categories {
-  background: #f6f6f6;
-}
-
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 20px;
-}
-
-.category {
-  background: white;
-  padding: 28px 15px;
-  text-align: center;
-  border-radius: 12px;
-  border-bottom: 4px solid #f5a623;
-  box-shadow: 0 4px 18px rgba(0,0,0,.05);
-}
-
-.category h3 {
-  font-size: 17px;
-}
-
-.category p {
-  color: #777777;
-  font-size: 13px;
-  margin-top: 8px;
-}
-
-.advantages {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 22px;
-  margin-top: 30px;
-}
-
-.advantage {
-  text-align: center;
-  padding: 25px;
-}
-
-.advantage h3 {
-  margin-bottom: 10px;
-}
-
-.advantage p {
-  color: #666666;
-  font-size: 14px;
-}
-
-.cta {
-  background: #171717;
-  color: white;
-  text-align: center;
-}
-
-.cta p {
-  color: #dddddd;
-  margin-top: 12px;
-}
-
-.cta a {
-  display: inline-block;
-  margin-top: 25px;
-  background: #f5a623;
-  color: #111111;
-  padding: 12px 25px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-footer {
-  background: #0b0b0b;
-  color: white;
-  text-align: center;
-  padding: 25px 15px;
-  font-size: 13px;
-}
-
-footer a {
-  color: #f5a623;
-  text-decoration: none;
-}
-
-@media(max-width: 650px) {
-  header {
-    justify-content: center;
-  }
-
-  nav {
-    justify-content: center;
-  }
-
-  .hero {
-    padding: 65px 18px;
-  }
-
-  .hero h1 {
-    font-size: 32px;
-  }
-
-  section {
-    padding: 55px 6%;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="ZAAMARKET, le projet de marketplace africaine du groupe ADDIBA. Le commerce sans frontières.">
+  <title>ZAAMARKET | Le commerce sans frontières</title>
+  <style>
+    :root{--ink:#151515;--dark:#101010;--accent:#f5a623;--paper:#fff;--muted:#666}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,sans-serif;color:var(--ink);line-height:1.7;background:var(--paper)}
+    a{color:inherit}
+    .wrap{width:min(1100px,90%);margin:auto}
+    header{background:var(--dark);color:white;padding:17px 0}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .logo{font-size:26px;font-weight:900;letter-spacing:1px;text-decoration:none}
+    .logo span{color:var(--accent)}
+    nav{display:flex;gap:20px;flex-wrap:wrap}
+    nav a{font-size:14px;text-decoration:none;color:#eee}
+    nav a:hover,nav a:focus{color:var(--accent)}
+    .hero{background:linear-gradient(130deg,#111,#34302a);color:white;text-align:center;padding:100px 0}
+    .eyebrow{color:var(--accent);font-weight:bold;text-transform:uppercase;letter-spacing:2px;font-size:13px}
+    h1{font-size:clamp(36px,6vw,60px);line-height:1.12;margin:15px 0}
+    .hero p{max-width:700px;margin:0 auto;color:#eee;font-size:18px}
+    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-block;padding:12px 22px;border-radius:6px;background:var(--accent);color:#171717;text-decoration:none;font-weight:bold}
+    .btn.alt{background:transparent;color:white;border:1px solid #aaa}
+    section{padding:72px 0}
+    .intro{max-width:800px;text-align:center;margin:auto;color:var(--muted);font-size:17px}
+    .heading{text-align:center;margin-bottom:32px}
+    .heading h2{font-size:clamp(26px,4vw,36px)}
+    .heading:after{content:"";display:block;width:54px;height:4px;background:var(--accent);margin:12px auto;border-radius:4px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+    .tile{padding:25px;background:#f7f7f7;border:1px solid #eee;border-radius:12px}
+    .tile h3{margin-bottom:8px}
+    .tile p,.muted{color:var(--muted)}
+    .soft{background:#f6f6f6}
+    .notice{max-width:850px;margin:28px auto 0;padding:18px 20px;border-left:4px solid var(--accent);background:#fff8eb;color:#51412a}
+    .dark{background:#171717;color:white;text-align:center}
+    .dark p{color:#ddd;max-width:700px;margin:10px auto 0}
+    footer{background:#090909;color:#ddd;text-align:center;padding:26px 0;font-size:14px}
+    footer a{color:var(--accent);text-decoration:none}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    @media(max-width:650px){.nav{justify-content:center}nav{justify-content:center;gap:13px}.hero{padding:70px 0}section{padding:55px 0}}
+  </style>
 </head>
-
 <body>
-
-<header>
-  <a href="#accueil" class="logo">
-    ZAA<span>MARKET</span>
-  </a>
-
-  <nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#apropos">À propos</a>
-    <a href="#categories">Catégories</a>
-    <a href="#avantages">Nos avantages</a>
-    <a href="index.html">Groupe ADDIBA</a>
+<header><div class="wrap nav">
+  <a class="logo" href="#accueil">ZAA<span>MARKET</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#categories">Catégories</a><a href="#fonctionnement">Notre approche</a><a href="index.html">Groupe ADDIBA</a>
   </nav>
-</header>
-
+</div></header>
 <main>
-
-<section class="hero" id="accueil">
-  <h1>Bienvenue chez <span>ZAAMARKET</span></h1>
-
-  <p>
-    La marketplace africaine qui rapproche
-    les vendeurs et les acheteurs.
-    Découvrez un univers de produits,
-    de possibilités et d'opportunités.
-  </p>
-
-  <a href="#categories">Explorer nos catégories</a>
-</section>
-
-<section id="apropos">
-  <div class="section-title">
-    <h2>À propos de ZAAMARKET</h2>
-    <span></span>
-  </div>
-
-  <p class="intro">
-    ZAAMARKET est une marketplace africaine
-    développée au sein du groupe ADDIBA.
-    Notre ambition est de faciliter le commerce,
-    rendre les produits plus accessibles
-    et connecter les opportunités à travers l'Afrique.
-  </p>
-</section>
-
-<section class="categories" id="categories">
-  <div class="section-title">
-    <h2>Nos catégories</h2>
-    <span></span>
-    <p>Un univers de produits pour tous.</p>
-  </div>
-
-  <div class="category-grid">
-
-    <div class="category">
-      <h3>Mode et vêtements</h3>
-      <p>Vêtements et accessoires.</p>
+  <section class="hero" id="accueil"><div class="wrap">
+    <p class="eyebrow">Une marque du groupe ADDIBA</p>
+    <h1>Le commerce<br><span style="color:var(--accent)">sans frontières.</span></h1>
+    <p>Un projet de marketplace pensé pour rapprocher vendeurs et acheteurs, en commençant par le Burkina Faso et avec une ambition tournée vers l'Afrique de l'Ouest.</p>
+    <div class="actions"><a class="btn" href="#categories">Découvrir les catégories</a><a class="btn alt" href="index.html">Découvrir ADDIBA</a></div>
+  </div></section>
+  <section id="apropos"><div class="wrap">
+    <div class="heading"><h2>À propos de ZAAMARKET</h2></div>
+    <p class="intro">ZAAMARKET est un projet de marketplace du groupe ADDIBA. Son ambition est de faciliter la découverte de produits et de créer un espace de mise en relation entre vendeurs et acheteurs, avec une expérience adaptée aux usages locaux.</p>
+    <div class="notice"><strong>État du projet :</strong> ZAAMARKET est en phase de conception et de préparation. La présentation de cette page ne signifie pas que les ventes, les commandes ou les paiements sont déjà ouverts.</div>
+  </div></section>
+  <section class="soft" id="categories"><div class="wrap">
+    <div class="heading"><h2>Les univers envisagés</h2><p class="muted">Les premières catégories ciblées pour le lancement.</p></div>
+    <div class="grid">
+      <article class="tile"><h3>Vêtements</h3><p>Mode, tenues et habillement.</p></article>
+      <article class="tile"><h3>Chaussures</h3><p>Chaussures et styles du quotidien.</p></article>
+      <article class="tile"><h3>Cosmétiques</h3><p>Beauté, soins et produits cosmétiques.</p></article>
+      <article class="tile"><h3>Accessoires téléphone</h3><p>Accessoires et équipements mobiles.</p></article>
     </div>
-
-    <div class="category">
-      <h3>Chaussures</h3>
-      <p>Des styles pour tous.</p>
+  </div></section>
+  <section id="fonctionnement"><div class="wrap">
+    <div class="heading"><h2>Une approche pensée pour le marché local</h2></div>
+    <div class="grid">
+      <article class="tile"><h3>Mettre en relation</h3><p>Permettre aux vendeurs de présenter leurs produits et aux acheteurs de les découvrir.</p></article>
+      <article class="tile"><h3>Paiements adaptés</h3><p>Le Mobile Money et le paiement à la livraison font partie des options envisagées, sous réserve de mise en place et de validation des partenaires.</p></article>
+      <article class="tile"><h3>Développement progressif</h3><p>Construire les fonctionnalités étape par étape, en privilégiant la confiance et la simplicité.</p></article>
     </div>
-
-    <div class="category">
-      <h3>Beauté et soins</h3>
-      <p>Beauté et bien-être.</p>
-    </div>
-
-    <div class="category">
-      <h3>Téléphones</h3>
-      <p>Téléphones et accessoires.</p>
-    </div>
-
-    <div class="category">
-      <h3>Maison et cuisine</h3>
-      <p>Équipez votre quotidien.</p>
-    </div>
-
-    <div class="category">
-      <h3>Électronique</h3>
-      <p>Technologies et équipements.</p>
-    </div>
-
-  </div>
-</section>
-
-<section id="avantages">
-  <div class="section-title">
-    <h2>Pourquoi ZAAMARKET ?</h2>
-    <span></span>
-  </div>
-
-  <div class="advantages">
-
-    <div class="advantage">
-      <h3>Prix accessibles</h3>
-      <p>Des produits pour différents budgets.</p>
-    </div>
-
-    <div class="advantage">
-      <h3>Grand choix</h3>
-      <p>Plusieurs catégories réunies au même endroit.</p>
-    </div>
-
-    <div class="advantage">
-      <h3>Confiance</h3>
-      <p>Une marketplace qui valorise la confiance.</p>
-    </div>
-
-    <div class="advantage">
-      <h3>Ambition africaine</h3>
-      <p>Connecter les opportunités commerciales en Afrique.</p>
-    </div>
-
-  </div>
-</section>
-
-<section class="cta">
-  <h2>Le commerce sans frontières.</h2>
-  <p>ZAAMARKET, une marque du groupe ADDIBA.</p>
-  <a href="index.html">Découvrir ADDIBA</a>
-</section>
-
+  </div></section>
+  <section class="dark"><div class="wrap">
+    <h2>Une ambition africaine.</h2><p>Développer progressivement une expérience de commerce en ligne accessible, utile et adaptée aux réalités des marchés africains.</p>
+    <div class="actions"><a class="btn" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=ZAAMARKET%20-%20Demande%20d'information">Contacter le groupe ADDIBA</a></div>
+  </div></section>
 </main>
-
-<footer>
-  <p>© 2026 ZAAMARKET. Tous droits réservés.</p>
-  <p>Une marque du groupe <a href="index.html">ADDIBA</a>.</p>
-</footer>
-
+<footer><div class="wrap"><p>© 2026 ZAAMARKET. Une marque du groupe <a href="index.html">ADDIBA</a>.</p></div></footer>
 </body>
-                                      </html>
-                                      
+</html>
