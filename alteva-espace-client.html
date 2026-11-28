@@ -26,6 +26,21 @@ footer{text-align:center;padding:0 15px 28px;color:var(--muted);font-size:12px}
 .delete-request:focus-visible{outline:3px solid #d9534f55;outline-offset:2px}
 .delete-request:disabled{opacity:.6;cursor:wait;transform:none}
 @media(max-width:480px){.delete-request{width:100%;min-height:44px}}
+.request-tracking{margin:17px 0 14px;padding:15px;border:1px solid #e2e9f1;border-radius:12px;background:#f8fafc}
+.tracking-heading{display:block;color:#192e50;font-size:13px;margin-bottom:15px}
+.tracking-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;position:relative}
+.tracking-step{min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;position:relative;color:#7b8798}
+.tracking-step:not(:last-child)::after{content:"";position:absolute;height:2px;background:#dce3eb;top:12px;left:calc(50% + 15px);width:calc(100% - 25px)}
+.tracking-step.complete:not(:last-child)::after{background:#20bd83}
+.tracking-dot{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#e8edf3;color:#65748a;font-size:11px;font-weight:900;z-index:1}
+.tracking-step.complete .tracking-dot{background:#20bd83;color:#073b2a}
+.tracking-step.active .tracking-dot{background:#192e50;color:#fff;box-shadow:0 0 0 4px #192e5018}
+.tracking-label{font-size:10px;line-height:1.3;font-weight:750;overflow-wrap:anywhere}
+.tracking-step.complete .tracking-label,.tracking-step.active .tracking-label{color:#192e50}
+.tracking-note{margin-top:13px;padding:11px 12px;border-radius:9px;background:#eaf8f1;color:#126244;font-size:12px;line-height:1.55}
+.tracking-note.attention{background:#fff7e6;color:#855400}
+.tracking-note.refused{background:#fff0f0;color:#9d2020}
+@media(max-width:480px){.request-tracking{padding:12px 9px}.tracking-steps{gap:2px}.tracking-label{font-size:9px}.tracking-step:not(:last-child)::after{left:calc(50% + 13px);width:calc(100% - 20px)}}
 </style></head><body>
 <header><a class="brand" href="index.html">ADDIBA<span>.</span> / ALTEVA</a><a href="alteva.html">← Retour à ALTEVA</a></header>
 <main><div class="shell">
@@ -38,4 +53,4 @@ footer{text-align:center;padding:0 15px 28px;color:var(--muted);font-size:12px}
 </div>
 <div id="dashboard" class="dashboard"><div class="welcome"><div><span class="eyebrow">ESPACE CLIENT ALTEVA</span><h2 id="client-name">Bonjour.</h2><p class="intro">Retrouvez ici vos demandes envoyées à ALTEVA.</p></div><button class="logout" id="logout" type="button">Se déconnecter</button></div><div class="summary">Pour rattacher une demande à votre compte, connectez-vous avant de remplir le formulaire sur la page ALTEVA.</div><h3 style="color:#101f3c">Mes demandes</h3><div id="client-message" class="message" role="status" aria-live="polite"></div><div id="client-requests" class="requests"><p class="intro">Chargement…</p></div><a class="primary" style="display:block;text-align:center;text-decoration:none" href="alteva.html#demande">Présenter un nouveau besoin</a></div>
 </section></div></main><footer>ADDIBA — Un groupe. Plusieurs marques. Une vision commune.</footer>
-<script type="module" src="src/features/alteva/client-account.js?v=delete-style-20261128"></script></body></html>
+<script type="module" src="src/features/alteva/client-account.js?v=client-tracking-20261128"></script></body></html>
