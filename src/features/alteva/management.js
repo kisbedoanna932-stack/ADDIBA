@@ -1,0 +1,100 @@
+import { supabase } from "../../lib/supabase-client.js";
+
+const $ = (s) => document.querySelector(s);
+const list = $("#requests");
+const notice = $("#notice");
+let requests = [];
+
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date = (v) => new Date(v).toLocaleString("fr-FR", {dateStyle:"medium",timeStyle:"short"});
+const say = (message, error=false) => {
+  notice.textContent = message;
+  notice.style.background = error ? "#fff0f0" : "#eaf8f1";
+  notice.style.color = error ? "#9d2020" : "#126244";
+  notice.classList.add("show");
+};
+const labels = {
+  nouvelle:"Nouvelle", en_examen:"En examen", besoin_precision:"Précisions requises",
+  acceptee:"Acceptée", en_cours:"En cours", terminee:"Terminée", refusee:"Refusée"
+};
+const domains = {
+  developpement_web:"Développement web", applications_mobiles:"Applications mobiles",
+  intelligence_artificielle:"Intelligence artificielle", cybersecurite:"Cybersécurité",
+  transformation_numerique:"Transformation numérique", recherche_innovation:"Recherche & innovation", autre:"Autre"
+};
+const types = {information:"Information",devis:"Devis",partenariat:"Partenariat",assistance:"Assistance"};
+
+async function init() {
+  const {data:{user},error} = await supabase.auth.getUser();
+  if (error || !user) { location.replace("connexion.html"); return; }
+  const {data:profile,error:profileError} = await supabase.from("profils").select("role").eq("id",user.id).maybeSingle();
+  if (profileError || profile?.role !== "fondateur") {
+    await supabase.auth.signOut();
+    location.replace("connexion.html");
+    return;
+  }
+  $("#refresh").addEventListener("click",load);
+  $("#filter").addEventListener("change",render);
+  $("#search").addEventListener("input",render);
+  await load();
+}
+async function load() {
+  list.innerHTML = '<div class="empty">Chargement des demandes…</div>';
+  const {data,error} = await supabase.from("alteva_demandes")
+    .select("id,reference,nom_complet,email,telephone,organisation,pays,domaine,type_demande,description,urgence,statut,internal_notes,created_at")
+    .order("created_at",{ascending:false}).limit(250);
+  if(error) { console.error(error); say("Impossible de charger les demandes. Vérifie les autorisations Supabase.",true); list.innerHTML='<div class="empty">Chargement impossible.</div>'; return; }
+  requests = data || [];
+  $("#count-total").textContent = requests.length;
+  $("#count-new").textContent = requests.filter(x=>x.statut==="nouvelle").length;
+  $("#count-progress").textContent = requests.filter(x=>x.statut==="en_cours").length;
+  $("#count-done").textContent = requests.filter(x=>x.statut==="terminee").length;
+  render();
+}
+function render() {
+  const term = $("#search").value.trim().toLocaleLowerCase("fr");
+  const status = $("#filter").value;
+  const filtered = requests.filter(x => (!status || x.statut===status) &&
+    (!term || [x.reference,x.nom_complet,x.email,x.organisation,x.description].some(v=>String(v||"").toLocaleLowerCase("fr").includes(term))));
+  if (!filtered.length) { list.innerHTML='<div class="empty">Aucune demande ne correspond à cette recherche.</div>'; return; }
+  list.innerHTML = filtered.map(x => `
+  <article class="item">
+    <div>
+      <div class="meta"><span class="ref">${esc(x.reference)}</span><span>${date(x.created_at)}</span><span class="pill ${esc(x.statut)}">${labels[x.statut]||esc(x.statut)}</span><span>Urgence : ${esc(x.urgence)}</span></div>
+      <h3>${esc(x.nom_complet)} — ${esc(domains[x.domaine]||x.domaine)}</h3>
+      <div class="meta"><span>${esc(x.email)}</span><span>${esc(x.telephone||"Téléphone non fourni")}</span><span>${esc(x.organisation||"Particulier")}</span><span>${esc(x.pays)}</span></div>
+      <p class="description"><strong>Type :</strong> ${esc(types[x.type_demande]||x.type_demande)}\n\n${esc(x.description)}</p>
+    </div>
+    <form class="manage" data-id="${esc(x.id)}">
+      <label>Statut de traitement</label>
+      <select name="statut">${Object.entries(labels).map(([k,v])=>`<option value="${k}" ${x.statut===k?"selected":""}>${v}</option>`).join("")}</select>
+      <label>Note interne (visible uniquement à l'administration)</label>
+      <textarea name="internal_notes" maxlength="3000" placeholder="Notes de suivi…">${esc(x.internal_notes||"")}</textarea>
+      <button class="save" type="submit">Enregistrer</button>
+    </form>
+  </article>`).join("");
+  list.querySelectorAll("form[data-id]").forEach(form => form.addEventListener("submit",save));
+}
+async function save(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector("button");
+  button.disabled = true;
+  try {
+    const values = new FormData(form);
+    const {error} = await supabase.from("alteva_demandes").update({
+      statut:String(values.get("statut")),
+      internal_notes:String(values.get("internal_notes")||"").trim()||null,
+      updated_at:new Date().toISOString()
+    }).eq("id",form.dataset.id);
+    if(error) throw error;
+    say("La demande a été mise à jour.");
+    await load();
+  } catch(error) {
+    console.error(error);
+    say("La mise à jour a échoué. Vérifie ta connexion et tes autorisations.",true);
+  } finally {
+    button.disabled = false;
+  }
+}
+init().catch(error => { console.error(error); say("Erreur lors de l'ouverture de l'espace ALTEVA.",true); });
