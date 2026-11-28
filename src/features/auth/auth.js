@@ -3,6 +3,42 @@ import { supabase } from "../../lib/supabase-client.js";
 const $ = (selector) => document.querySelector(selector);
 const notice = $("#notice");
 
+// Ajoute un contrôle accessible afficher/masquer à chaque champ mot de passe
+// présent sur les pages qui chargent ce module (connexion et inscriptions).
+function installPasswordVisibility() {
+  const eyeOpen = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  const eyeClosed = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.5 0 2.8-.4 4-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+  document.querySelectorAll('input[type="password"]').forEach((input) => {
+    if (input.dataset.visibilityReady === "true") return;
+    input.dataset.visibilityReady = "true";
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "password-control";
+    input.parentNode.insertBefore(wrapper, input);
+    wrapper.appendChild(input);
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "password-toggle";
+    toggle.innerHTML = eyeOpen;
+    toggle.setAttribute("aria-label", "Afficher le mot de passe");
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.title = "Afficher le mot de passe";
+    toggle.addEventListener("click", () => {
+      const reveal = input.type === "password";
+      input.type = reveal ? "text" : "password";
+      toggle.innerHTML = reveal ? eyeClosed : eyeOpen;
+      toggle.setAttribute("aria-label", reveal ? "Masquer le mot de passe" : "Afficher le mot de passe");
+      toggle.setAttribute("aria-pressed", String(reveal));
+      toggle.title = reveal ? "Masquer le mot de passe" : "Afficher le mot de passe";
+    });
+    wrapper.appendChild(toggle);
+  });
+}
+
+installPasswordVisibility();
+
 const showNotice = (message, type = "error") => {
   if (!notice) return;
   notice.textContent = message;
