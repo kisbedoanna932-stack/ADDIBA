@@ -75,16 +75,22 @@ function showDashboard(user, profile) {
   authPanel.classList.add("hidden");
   dashboard.classList.add("show");
   $("#client-name").textContent = `Bonjour ${profile?.nom_complet || user.user_metadata?.nomResponsable || user.email || ""}.`;
-  loadRequests();
+  loadRequests(user, profile);
 }
-async function loadRequests() {
+async function loadRequests(user, profile) {
   const container = $("#client-requests");
   container.innerHTML = '<p class="intro">Chargement de vos demandes…</p>';
-  const { data, error } = await supabase
+  let requestQuery = supabase
     .from("alteva_demandes")
     .select("id,reference,domaine,type_demande,description,statut,created_at,updated_at")
     .order("created_at", { ascending:false })
     .limit(100);
+  // Le fondateur teste l’espace client avec son compte existant,
+  // mais cet écran ne lui affiche que les demandes portant son adresse e-mail.
+  if (profile?.role === "fondateur" && user?.email) {
+    requestQuery = requestQuery.eq("email", user.email);
+  }
+  const { data, error } = await requestQuery;
   if (error) {
     console.error("Chargement espace client ALTEVA", error);
     message(clientMessage, "Impossible de charger vos demandes. Vérifiez votre connexion puis actualisez la page.");
@@ -178,17 +184,11 @@ $("#login-form").addEventListener("submit", async (event) => {
     const { data: profile, error: profileError } = await supabase
       .from("profils").select("id,nom_complet,role").eq("id", data.user.id).maybeSingle();
     if (profileError) throw profileError;
-    if (profile?.role === "fondateur") {
-      await supabase.auth.signOut();
-      throw new Error("founder_account");
-    }
     showDashboard(data.user, profile);
   } catch (error) {
     console.error("Connexion espace client ALTEVA", error);
     const detail = String(error?.message || "").toLowerCase();
-    if (detail.includes("founder_account")) {
-      message(loginMessage, "Ce compte est réservé à l'administration ADDIBA. Utilisez l'espace fondateur.");
-    } else if (detail.includes("invalid login credentials")) {
+    if (detail.includes("invalid login credentials")) {
       message(loginMessage, "Adresse e-mail ou mot de passe incorrect.");
     } else if (detail.includes("email not confirmed")) {
       message(loginMessage, "Confirmez votre adresse e-mail avant de vous connecter.");
@@ -217,10 +217,6 @@ async function init() {
     .from("profils").select("id,nom_complet,role").eq("id", user.id).maybeSingle();
   if (profileError) {
     console.error("Lecture du profil client ALTEVA", profileError);
-    return;
-  }
-  if (profile?.role === "fondateur") {
-    await supabase.auth.signOut();
     return;
   }
   showDashboard(user, profile);
