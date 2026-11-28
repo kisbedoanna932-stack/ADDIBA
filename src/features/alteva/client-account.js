@@ -1,7 +1,33 @@
 import { supabase } from "../../lib/supabase-client.js";
 
 const $ = (selector) => document.querySelector(selector);
-const authPanel = $("#auth-panel");
+const authPanel = $("#auth-panel");\n
+function installPasswordVisibility() {
+  const eyeOpen = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  const eyeClosed = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.5 0 2.8-.4 4-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  document.querySelectorAll('input[type="password"]').forEach(input => {
+    const wrap = document.createElement("div");
+    wrap.className = "password-control";
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "password-toggle";
+    button.innerHTML = eyeOpen;
+    button.setAttribute("aria-label", "Afficher le mot de passe");
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => {
+      const reveal = input.type === "password";
+      input.type = reveal ? "text" : "password";
+      button.innerHTML = reveal ? eyeClosed : eyeOpen;
+      button.setAttribute("aria-label", reveal ? "Masquer le mot de passe" : "Afficher le mot de passe");
+      button.setAttribute("aria-pressed", String(reveal));
+    });
+    wrap.appendChild(button);
+  });
+}
+installPasswordVisibility();
+
 const dashboard = $("#dashboard");
 const loginMessage = $("#login-message");
 const registerMessage = $("#register-message");
