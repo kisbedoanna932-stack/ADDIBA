@@ -104,7 +104,93 @@ function showDashboard(user, profile) {
   authPanel.classList.add("hidden");
   dashboard.classList.add("show");
   $("#client-name").textContent = `Bonjour ${profile?.nom_complet || user.user_metadata?.nomResponsable || user.email || ""}.`;
+  loadClientProfile(user, profile);
   loadRequests(user, profile);
+}
+async function loadClientProfile(user, profile) {
+  const form = $("#profile-form");
+  if (!form) return;
+  try {
+    let {data:clientProfile,error} = await supabase.from("alteva_profils_clients")
+      .select("type_client,pays,langue_preferee,fuseau_horaire,organisation,site_web,adresse,ville,region,code_postal,statut_relation")
+      .eq("user_id",user.id).maybeSingle();
+    if (error) throw error;
+    if (!clientProfile) {
+      const created = await supabase.from("alteva_profils_clients")
+        .insert({user_id:user.id,pays:"Burkina Faso",langue_preferee:"fr"})
+        .select("type_client,pays,langue_preferee,fuseau_horaire,organisation,site_web,adresse,ville,region,code_postal,statut_relation")
+        .single();
+      if (created.error) throw created.error;
+      clientProfile = created.data;
+    }
+    const base = {nom_complet:profile?.nom_complet || user.user_metadata?.nomResponsable || "", telephone:""};
+    const {data:baseProfile,error:baseError} = await supabase.from("profils")
+      .select("nom_complet,telephone").eq("id",user.id).maybeSingle();
+    if (baseError) throw baseError;
+    base.nom_complet = baseProfile?.nom_complet || base.nom_complet;
+    base.telephone = baseProfile?.telephone || "";
+    form.elements.nom_complet.value = base.nom_complet;
+    form.elements.telephone.value = base.telephone;
+    for (const [key,value] of Object.entries(clientProfile)) {
+      if (form.elements[key]) form.elements[key].value = value ?? "";
+    }
+    $("#profile-status").textContent = ({prospect:"Prospect",actif:"Client actif",inactif:"Relation inactive"})[clientProfile.statut_relation] || "Prospect";
+    $("#profile-status").className = "profile-status " + (clientProfile.statut_relation || "prospect");
+    $("#profile-message").className = "message";
+  } catch(error) {
+    console.error("Chargement du profil ALTEVA",error);
+    message($("#profile-message"),"Impossible de charger votre profil. Actualisez la page ou réessayez plus tard.");
+  }
+}
+async function saveClientProfile(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const userResult = await supabase.auth.getUser();
+  const user = userResult.data?.user;
+  if (userResult.error || !user) return message($("#profile-message"),"Votre session a expiré. Reconnectez-vous.");
+  const values = new FormData(form);
+  const clean = key => String(values.get(key) || "").trim();
+  const fullName = clean("nom_complet");
+  const phone = clean("telephone");
+  if (fullName.length < 2 || fullName.length > 120) return message($("#profile-message"),"Le nom doit contenir entre 2 et 120 caractères.");
+  if (phone.length > 40) return message($("#profile-message"),"Le numéro de téléphone est trop long.");
+  const payload = {
+    type_client:clean("type_client"),
+    pays:clean("pays") || null,
+    langue_preferee:clean("langue_preferee") || "fr",
+    fuseau_horaire:clean("fuseau_horaire") || null,
+    organisation:clean("organisation") || null,
+    site_web:clean("site_web") || null,
+    adresse:clean("adresse") || null,
+    ville:clean("ville") || null,
+    region:clean("region") || null,
+    code_postal:clean("code_postal") || null
+  };
+  if (payload.type_client === "entreprise" && !payload.organisation) return message($("#profile-message"),"Indiquez le nom de votre organisation.");
+  button.disabled = true;
+  button.textContent = "Enregistrement…";
+  try {
+    const {error:baseError} = await supabase.from("profils").update({
+      nom_complet:fullName,telephone:phone || null,updated_at:new Date().toISOString()
+    }).eq("id",user.id);
+    if (baseError) throw baseError;
+    const {data:existing,error:readError} = await supabase.from("alteva_profils_clients")
+      .select("user_id").eq("user_id",user.id).maybeSingle();
+    if (readError) throw readError;
+    const result = existing
+      ? await supabase.from("alteva_profils_clients").update({...payload,updated_at:new Date().toISOString()}).eq("user_id",user.id)
+      : await supabase.from("alteva_profils_clients").insert({user_id:user.id,...payload});
+    if (result.error) throw result.error;
+    $("#client-name").textContent = "Bonjour " + fullName + ".";
+    message($("#profile-message"),"Votre profil ALTEVA a été enregistré.", "success");
+  } catch(error) {
+    console.error("Enregistrement du profil ALTEVA",error);
+    message($("#profile-message"),"Enregistrement impossible. Vérifiez votre connexion puis réessayez.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Enregistrer mon profil";
+  }
 }
 async function loadRequests(user, profile) {
   const container = $("#client-requests");
@@ -183,6 +269,8 @@ async function loadRequests(user, profile) {
     });
   });
 }
+
+$("#profile-form").addEventListener("submit",saveClientProfile);
 
 $("#tab-login").addEventListener("click", () => switchTab("login"));
 $("#tab-register").addEventListener("click", () => switchTab("register"));
