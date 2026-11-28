@@ -130,6 +130,12 @@ async function loadRequests(user, profile) {
     container.innerHTML = '<div class="request"><strong>Aucune demande rattachée à votre compte.</strong><p>Pour retrouver une demande dans cet espace, connectez-vous avant de l’envoyer depuis le formulaire ALTEVA.</p></div>';
     return;
   }
+  const {data:clientMessages,error:messagesError} = await supabase.from("alteva_messages")
+    .select("id,demande_id,message,created_at")
+    .in("demande_id",data.map(item=>item.id))
+    .order("created_at",{ascending:true});
+  if (messagesError) console.error("Messages visibles ALTEVA",messagesError);
+  const visibleMessages = clientMessages || [];
   container.innerHTML = data.map(item => `
     <article class="request">
       <div class="request-top">
@@ -140,6 +146,7 @@ async function loadRequests(user, profile) {
       <strong>Type :</strong> ${esc(item.type_demande)}<br>
       <strong>Envoyée le :</strong> ${formatDate(item.created_at)}</p>
       <p>${esc(item.description)}</p>
+      ${visibleMessages.some(msg=>msg.demande_id===item.id) ? '<section class="client-visible-messages"><strong>Messages de l’équipe ALTEVA</strong>' + visibleMessages.filter(msg=>msg.demande_id===item.id).map(msg=>'<article class="client-visible-message"><p>' + esc(msg.message) + '</p><small>' + formatDate(msg.created_at) + '</small></article>').join("") + '</section>' : ""}
       ${renderTracking(item.statut)}
       <small>Dernière mise à jour : ${formatDate(item.updated_at || item.created_at)}</small>
       ${item.statut === "nouvelle" ? `<div class="request-actions"><button type="button" class="delete-request" data-delete-id="${esc(item.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Supprimer la demande</span></button></div>` : ""}
