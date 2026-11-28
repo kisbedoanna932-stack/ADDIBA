@@ -235,9 +235,28 @@ footer strong {
   color: #20bd83;
 }
 
-@media(max-width: 650px) {
-
 /* NOTRE MISSION ET NOS VALEURS */
+
+.mission { background: #edf1f7; text-align: center; }
+.mission-intro { max-width: 800px; margin: 0 auto 35px; color: #536078; font-size: 17px; }
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 22px;
+}
+.value-card {
+  background: white;
+  padding: 28px 20px;
+  border-radius: 14px;
+  border-bottom: 4px solid #20bd83;
+  box-shadow: 0 5px 22px rgba(17,33,63,.07);
+  transition: transform .3s;
+}
+.value-card:hover { transform: translateY(-6px); }
+.value-card h3 { color: #11213f; margin-bottom: 10px; font-size: 20px; }
+.value-card p { color: #647087; font-size: 15px; }
+
+@media(max-width: 650px) {
 
 .mission {
   background: #edf1f7;
@@ -420,8 +439,6 @@ footer strong {
   </p>
 </section>
 
-<section class="founder" id="fondateur">
-
 <section class="mission" id="mission">
   <div class="section-title">
     <h2>Notre mission et nos valeurs</h2>
@@ -463,7 +480,8 @@ footer strong {
 
   </div>
 </section>
-  
+
+<section class="founder" id="fondateur">
   <div class="section-title">
     <h2>Espace fondateur</h2>
     <span></span>
