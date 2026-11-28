@@ -8,335 +8,72 @@
 <meta name="description" content="ADDIBA, un groupe ambitieux qui développe plusieurs marques et construit l'avenir à travers l'innovation et l'entrepreneuriat.">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  color: #17233b;
-  line-height: 1.6;
-}
-
-header {
-  background: #11213f;
-  padding: 15px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-  .logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: white;
-  font-size: 30px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  text-decoration: none;
-}
-
-.logo svg {
-  width: 55px;
-  height: 55px;
-  flex-shrink: 0;
-}
-
-.logo span {
-  color: #20bd83;
-}
-
-.logo span {
-  color: #20bd83;
-}
-
-nav {
-  display: flex;
-  gap: 22px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  transition: .3s;
-}
-
-nav a:hover {
-  color: #20bd83;
-}
-
-.hero {
-  background: linear-gradient(135deg, #11213f, #1b365c);
-  color: white;
-  text-align: center;
-  padding: 90px 20px;
-}
-
-.hero .symbol {
-  width: 110px;
-  height: 100px;
-  margin: 0 auto 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero .symbol svg {
-  width: 110px;
-  height: 100px;
-  filter: drop-shadow(0 5px 12px rgba(0,0,0,.15));
-}
-
-.hero h1 {
-  font-size: 42px;
-  margin: 15px 0;
-}
-
-.hero p {
-  max-width: 650px;
-  margin: auto;
-  color: #dce5f3;
-  font-size: 17px;
-}
-
-.hero a {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 13px 27px;
-  background: #20bd83;
-  color: #10213c;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-section {
-  padding: 75px 7%;
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.section-title h2 {
-  font-size: 32px;
-  color: #11213f;
-}
-
-.section-title span {
-  display: block;
-  width: 55px;
-  height: 4px;
-  background: #20bd83;
-  margin: 12px auto;
-  border-radius: 5px;
-}
-
-.about {
-  max-width: 850px;
-  margin: auto;
-  text-align: center;
-  color: #536078;
-  font-size: 17px;
-}
-
-.brands {
-  background: #edf1f7;
-}
-
-.brand-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 25px;
-}
-
-.brand-card {
-  background: white;
-  padding: 30px 25px;
-  border-radius: 14px;
-  box-shadow: 0 5px 22px rgba(17,33,63,.07);
-  border-bottom: 4px solid #20bd83;
-  transition: transform .3s;
-}
-
-.brand-card:hover {
-  transform: translateY(-7px);
-}
-
-.brand-card h3 {
-  color: #11213f;
-  font-size: 23px;
-  margin-bottom: 12px;
-}
-
-.brand-card p {
-  color: #647087;
-  font-size: 15px;
-}
-
-.brand-card a {
-  display: inline-block;
-  margin-top: 20px;
-  color: #159d70;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.vision {
-  background: #11213f;
-  color: white;
-  text-align: center;
-}
-
-.vision h2 {
-  font-size: 32px;
-  margin-bottom: 20px;
-}
-
-.vision p {
-  max-width: 750px;
-  margin: auto;
-  color: #dce5f3;
-  font-size: 17px;
-}
-
-.founder {
-  text-align: center;
-}
-
-.founder p {
-  max-width: 700px;
-  margin: auto;
-  color: #536078;
-}
-
-footer {
-  background: #0b172d;
-  color: #dce5f3;
-  text-align: center;
-  padding: 30px 15px;
-  font-size: 14px;
-}
-.footer-access { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px 24px; margin:18px auto; }
-.footer-access a { display:inline-flex; align-items:center; gap:8px; color:#dce5f3; text-decoration:none; font-weight:700; }
-.footer-access a:hover { color:#20bd83; }
-.footer-access svg { width:19px; height:19px; color:#20bd83; }
-.access-link { display:inline-flex; align-items:center; justify-content:center; gap:10px; margin:25px auto 0; padding:13px 22px; border-radius:8px; background:#20bd83; color:#10213c; text-decoration:none; font-weight:800; }
-.access-icon { font-size:21px; line-height:1; }
-
-footer strong {
-  color: #20bd83;
-}
-.social-area { margin:22px auto 4px; }
-.social-icons { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; }
-.social-item { width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; border:1px solid rgba(220,229,243,.25); border-radius:50%; color:#20bd83; background:rgba(255,255,255,.04); }
-.social-item svg { width:22px; height:22px; display:block; }
-.social-note { display:block; margin-top:9px; color:#9eabc0; font-size:12px; }
-
-
-/* NOTRE MISSION ET NOS VALEURS */
-
-.mission { background: #edf1f7; text-align: center; }
-.mission-intro { max-width: 800px; margin: 0 auto 35px; color: #536078; font-size: 17px; }
-.values-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 22px;
-}
-.value-card {
-  background: white;
-  padding: 28px 20px;
-  border-radius: 14px;
-  border-bottom: 4px solid #20bd83;
-  box-shadow: 0 5px 22px rgba(17,33,63,.07);
-  transition: transform .3s;
-}
-.value-card:hover { transform: translateY(-6px); }
-.value-card h3 { color: #11213f; margin-bottom: 10px; font-size: 20px; }
-.value-card p { color: #647087; font-size: 15px; }
-
-@media(max-width: 650px) {
-
-.mission {
-  background: #edf1f7;
-  text-align: center;
-}
-
-.mission-intro {
-  max-width: 800px;
-  margin: 0 auto 35px;
-  color: #536078;
-  font-size: 17px;
-}
-
-.values-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 22px;
-}
-
-.value-card {
-  background: white;
-  padding: 28px 20px;
-  border-radius: 14px;
-  border-bottom: 4px solid #20bd83;
-  box-shadow: 0 5px 22px rgba(17,33,63,.07);
-  transition: transform .3s;
-}
-
-.value-card:hover {
-  transform: translateY(-6px);
-}
-
-.value-card h3 {
-  color: #11213f;
-  margin-bottom: 10px;
-  font-size: 20px;
-}
-
-.value-card p {
-  color: #647087;
-  font-size: 15px;
-}
-  
-  header {
-    justify-content: center;
-  }
-
-  nav {
-    justify-content: center;
-    gap: 15px;
-  }
-
-  .hero {
-    padding: 65px 18px;
-  }
-
-  .hero h1 {
-    font-size: 31px;
-  }
-
-  .hero .symbol {
-    font-size: 70px;
-  }
-
-  section {
-    padding: 55px 6%;
-  }
-}
+:root{--navy:#101f3c;--navy2:#1b365c;--green:#20bd83;--ink:#17243c;--muted:#647087;--paper:#f5f7fb}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:rgba(9,23,46,.97);backdrop-filter:blur(14px);padding:13px 5.5%;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 8px 30px rgba(5,15,33,.15)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:27px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.logo svg{width:46px;height:46px;flex-shrink:0}
+.logo>span{color:#fff}.logo>span span{color:var(--green)}
+header nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.5vw,23px);flex-wrap:wrap}
+header nav a{color:#e8eef8;text-decoration:none;font-size:13px;font-weight:700;transition:.2s}
+header nav a:hover{color:var(--green)}
+header nav a:last-child{background:var(--green);color:#08213a;padding:11px 16px;border-radius:8px}
+header nav a:last-child:hover{background:#48dba5;color:#08213a}
+.hero{position:relative;overflow:hidden;min-height:500px;padding:75px 7%;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:35px;text-align:left;color:#fff;background:radial-gradient(ellipse at 78% 30%,rgba(39,112,184,.45),transparent 42%),linear-gradient(120deg,#08172f 0%,#102b50 58%,#173d68 100%)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero-copy,.hero-visual{position:relative;z-index:1}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;color:#8de8c4;text-transform:uppercase;letter-spacing:2.2px;font-size:11px;font-weight:800}
+.hero-kicker:before{content:"";width:34px;height:3px;background:var(--green);border-radius:5px}
+.hero h1{font-size:clamp(37px,4.5vw,62px);line-height:1.08;letter-spacing:-1.8px;margin:20px 0}
+.hero h1 em{font-style:normal;color:#36d69e}
+.hero p{max-width:570px;color:#d1dced;font-size:16px;line-height:1.8}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:29px}
+.hero-actions a{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:8px;background:var(--green);color:#08213a;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 9px 24px rgba(32,189,131,.2)}
+.hero-actions a.secondary{background:transparent;border:1px solid rgba(255,255,255,.48);color:white;box-shadow:none}
+.hero-visual{min-height:345px;border:1px solid rgba(255,255,255,.18);border-radius:22px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025));box-shadow:0 28px 70px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.visual-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:rgba(32,189,131,.2);filter:blur(55px);right:10%;top:5%}
+.visual-building{position:absolute;bottom:0;left:8%;right:8%;height:72%;display:flex;align-items:flex-end;justify-content:center;gap:8px;perspective:600px}
+.tower{position:relative;width:22%;height:74%;border:1px solid rgba(174,222,255,.5);background:linear-gradient(110deg,rgba(66,137,196,.65),rgba(11,37,70,.92));box-shadow:inset 0 0 24px rgba(115,196,255,.15);transform:skewY(-3deg)}
+.tower:after{content:"";position:absolute;inset:12px 8px;background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(129,207,255,.42) 18px 19px),repeating-linear-gradient(90deg,transparent 0 17px,rgba(129,207,255,.35) 18px 19px)}
+.tower.tall{height:100%;width:29%;background:linear-gradient(110deg,rgba(43,106,166,.9),rgba(7,27,56,.98))}
+.tower.short{height:56%}
+.visual-sign{position:absolute;z-index:2;top:19%;left:50%;transform:translateX(-50%);text-align:center;width:100%}
+.visual-sign strong{display:block;font-size:clamp(27px,3vw,43px);letter-spacing:3px;color:#fff;text-shadow:0 5px 18px rgba(0,0,0,.3)}
+.visual-sign span{color:#9cebd0;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.visual-orbit{position:absolute;z-index:2;width:190px;height:190px;border:1px solid rgba(74,220,167,.45);border-radius:50%;top:11%;left:50%;transform:translateX(-50%);box-shadow:0 0 45px rgba(32,189,131,.1)}
+section{padding:75px 7%}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-size:clamp(27px,3vw,36px);color:var(--navy);letter-spacing:-.7px}
+.section-title span{display:block;width:48px;height:4px;background:var(--green);margin:12px auto;border-radius:5px}
+.section-title p{color:var(--muted);font-size:15px}
+.brands{background:#fff}
+.brand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.brand-card{position:relative;overflow:hidden;min-height:225px;padding:28px;border:1px solid #e5eaf2;border-radius:16px;background:linear-gradient(145deg,#fff,#f4f7fb);box-shadow:0 12px 32px rgba(17,33,63,.07);transition:transform .25s,box-shadow .25s}
+.brand-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(17,33,63,.12)}
+.brand-card:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-45px;top:-45px;background:rgba(32,189,131,.08)}
+.brand-mark{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:13px;background:var(--navy);color:#fff;font-weight:900;font-size:22px;margin-bottom:19px;box-shadow:0 8px 20px rgba(16,31,60,.15)}
+.brand-card:nth-child(2) .brand-mark{background:#1678b9}.brand-card:nth-child(3) .brand-mark{background:#eaf1f8;color:var(--navy);border:1px solid #dbe4ef}
+.brand-card h3{font-size:22px;letter-spacing:.4px;color:var(--navy);margin-bottom:8px}
+.brand-card p{color:var(--muted);font-size:14px;max-width:330px}
+.brand-card a{display:inline-flex;margin-top:18px;color:#108b63;text-decoration:none;font-weight:800;font-size:13px}
+.founder{background:linear-gradient(135deg,#101f3c,#1b365c);color:white;text-align:center}
+.founder .section-title h2{color:#fff}.founder .section-title p{color:#d2deed}
+.founder p{max-width:690px;margin:auto;color:#d3deeb}
+.access-link{display:inline-flex;align-items:center;gap:10px;margin:25px auto 0;padding:13px 22px;border-radius:8px;background:var(--green);color:#09223a;text-decoration:none;font-weight:800}
+.access-icon{font-size:21px;line-height:1}
+footer{background:#081529;color:#dce5f3;text-align:center;padding:32px 15px;font-size:13px}
+footer strong{color:var(--green)}
+.footer-access{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 24px;margin:18px auto}
+.footer-access a{display:inline-flex;align-items:center;gap:8px;color:#dce5f3;text-decoration:none;font-weight:700}
+.footer-access a:hover{color:var(--green)}
+.footer-access svg{width:19px;height:19px;color:var(--green)}
+.social-area{margin:22px auto 4px}.social-icons{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
+.social-item{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(220,229,243,.25);border-radius:50%;color:var(--green);background:rgba(255,255,255,.04)}
+.social-item svg{width:21px;height:21px;display:block}
+@media(max-width:950px){header{justify-content:center}header nav{justify-content:center}.hero{grid-template-columns:1fr;padding-top:60px}.hero-visual{min-height:280px}.brand-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){header{padding:12px 5%;gap:12px}.logo{font-size:24px}.logo svg{width:40px;height:40px}header nav{gap:10px 14px}header nav a{font-size:12px}.hero{padding:55px 6%;min-height:auto}.hero h1{font-size:38px}.hero p{font-size:15px}.hero-visual{min-height:240px}.visual-building{height:65%}.visual-orbit{width:150px;height:150px}section{padding:55px 6%}.brand-grid{grid-template-columns:1fr}.brand-card{min-height:0}}
 </style>
 </head>
 
@@ -369,59 +106,25 @@ footer strong {
 <main>
 
 <section class="hero home-hero" id="accueil">
-  <div class="symbol">
-    <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 78 L39 9 Q44 -1 51 9 L83 78 H65 L45 35 L26 78 Z" fill="#ffffff"/>
-      <path d="M49 57 C65 57 73 45 79 29 C84 43 91 49 100 52 C91 68 76 78 59 76 Z" fill="#20bd83"/>
-      <circle cx="77" cy="32" r="8" fill="#20bd83"/>
-      <path d="M69 60 Q79 52 85 43" stroke="#11213f" stroke-width="5" fill="none"/>
-    </svg>
+  <div class="hero-copy">
+    <span class="hero-kicker">Un groupe. Plusieurs marques.</span>
+    <h1>Construire aujourd'hui<br>les opportunités de <em>demain.</em></h1>
+    <p>ADDIBA rassemble des marques et des projets autour d'une ambition commune : entreprendre, innover et contribuer à un avenir plus connecté, depuis l'Afrique.</p>
+    <div class="hero-actions"><a href="#marques">Découvrir nos marques&nbsp; →</a><a class="secondary" href="a-propos.html">Découvrir ADDIBA</a></div>
   </div>
-  <span class="hero-kicker">L'univers ADDIBA</span>
-  <h1>Un groupe. Plusieurs marques.<br>Une vision commune.</h1>
-  <p>Nous construisons un univers entrepreneurial qui rassemble des marques et des projets autour d'une même ambition : innover, entreprendre et créer de nouvelles opportunités depuis l'Afrique.</p>
-  <div class="hero-actions"><a href="#marques">Découvrir nos marques</a><a class="secondary" href="a-propos.html">Découvrir ADDIBA</a></div>
+  <div class="hero-visual" aria-label="Univers graphique institutionnel ADDIBA">
+    <div class="visual-glow"></div><div class="visual-orbit"></div>
+    <div class="visual-sign"><strong>ADDIBA</strong><span>Un groupe · Plusieurs marques</span></div>
+    <div class="visual-building"><div class="tower short"></div><div class="tower"></div><div class="tower tall"></div><div class="tower"></div><div class="tower short"></div></div>
+  </div>
 </section>
 
 <section class="brands" id="marques">
-  <div class="section-title">
-    <h2>Nos marques</h2>
-    <span></span>
-    <p>Découvrez les marques de l'univers ADDIBA.</p>
-  </div>
-
+  <div class="section-title"><h2>Nos marques</h2><span></span><p>Des univers distincts, réunis par une même vision.</p></div>
   <div class="brand-grid">
-
-    <div class="brand-card">
-      <h3>ZAAMARKET</h3>
-      <p>
-        Commerce et marketplace.
-        Une ambition : faciliter le commerce
-        et connecter les opportunités en Afrique.
-      </p>
-      <a href="zaamarket.html">Découvrir la marque →</a>
-    </div>
-
-    <div class="brand-card">
-      <h3>ALTEVA</h3>
-      <p>
-        Une future marque du groupe.
-        Un nouvel univers de possibilités
-        et d'innovation.
-      </p>
-      <a href="alteva.html">Découvrir ALTEVA →</a>
-    </div>
-
-    <div class="brand-card">
-      <h3>TURINEX</h3>
-      <p>
-        Une future marque du groupe.
-        Une ambition tournée vers
-        le développement et l'avenir.
-      </p>
-      <a href="turinex.html">Découvrir TURINEX →</a>
-    </div>
-
+    <div class="brand-card"><div class="brand-mark">Z</div><h3>ZAAMARKET</h3><p>Le commerce sans frontières. Une ambition de marketplace tournée vers les échanges et les opportunités en Afrique.</p><a href="zaamarket.html">Découvrir ZAAMARKET&nbsp; →</a></div>
+    <div class="brand-card"><div class="brand-mark">A</div><h3>ALTEVA</h3><p>Innovation et performance. Un univers en développement au sein du groupe ADDIBA.</p><a href="alteva.html">Découvrir ALTEVA&nbsp; →</a></div>
+    <div class="brand-card"><div class="brand-mark">T</div><h3>TURINEX</h3><p>Connecter, développer, grandir. Une marque tournée vers les solutions et les perspectives d'avenir.</p><a href="turinex.html">Découvrir TURINEX&nbsp; →</a></div>
   </div>
 </section>
 
