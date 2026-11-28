@@ -103,7 +103,7 @@ function switchTab(tab) {
 function showDashboard(user, profile) {
   authPanel.classList.add("hidden");
   dashboard.classList.add("show");
-  $("#client-name").textContent = `Bonjour ${profile?.nom_complet || user.user_metadata?.nomResponsable || user.email || ""}.`;
+  $("#client-name").textContent = "Bonjour.";
   loadClientProfile(user, profile);
   loadRequests(user, profile);
 }
