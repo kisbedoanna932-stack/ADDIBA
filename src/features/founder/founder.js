@@ -1,4 +1,5 @@
 import { supabase } from "../../lib/supabase-client.js";
+import { bindPeopleForms, loadLeaders, loadEmployees } from "./people.js";
 const $ = (s) => document.querySelector(s);
 const notice = $("#notice");
 const say = (msg, ok=false) => { notice.textContent=msg; notice.className="notice show"+(ok?" success":""); };
@@ -12,7 +13,7 @@ async function init(){
  const {data:profile,error:pe}=await supabase.from("profils").select("id,nom_complet,role").eq("id",user.id).single();
  if(pe||profile?.role!=="fondateur"){await supabase.auth.signOut();location.replace("connexion.html");return;}
  founderId=user.id; $("#founder-name").textContent=profile.nom_complet||"Fondateur ADDIBA";
- bindNav(); await loadOverview();
+ bindNav(); bindPeopleForms({ founderId, say, fail }); await loadOverview();
 }
 function bindNav(){
  document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>openView(b.dataset.view)));
@@ -20,8 +21,8 @@ function bindNav(){
  document.querySelectorAll("[data-refresh]").forEach(b=>b.addEventListener("click",()=>loadView(b.dataset.refresh)));
  $("#logout-button").addEventListener("click",async()=>{await supabase.auth.signOut();location.href="connexion.html";});
 }
-async function openView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#view-title").textContent=({overview:"Vue générale",companies:"Gestion des entreprises",brands:"Gestion des marques",projects:"Gestion des projets",finance:"Suivi financier",documents:"Documents",messages:"Messages reçus"})[name]||name;await loadView(name);}
-async function loadView(name){try{if(name==="overview")await loadOverview();if(name==="companies")await loadCompanies();if(name==="brands")await loadBrands();if(name==="projects")await loadProjects();if(name==="finance")await loadFinance();if(name==="documents")await loadDocuments();if(name==="messages")await loadMessages();}catch(e){fail(e);}}
+async function openView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#view-title").textContent=({overview:"Vue générale",companies:"Gestion des entreprises",brands:"Gestion des marques",projects:"Gestion des projets",finance:"Suivi financier",documents:"Documents",messages:"Messages reçus",direction:"Direction du groupe",rh:"Ressources humaines"})[name]||name;await loadView(name);}
+async function loadView(name){try{if(name==="overview")await loadOverview();if(name==="companies")await loadCompanies();if(name==="brands")await loadBrands();if(name==="direction")await loadLeaders();if(name==="rh")await loadEmployees();if(name==="projects")await loadProjects();if(name==="finance")await loadFinance();if(name==="documents")await loadDocuments();if(name==="messages")await loadMessages();}catch(e){fail(e);}}
 async function loadOverview(){
  const [c,b,p]=await Promise.all([supabase.from("entreprises").select("id,nom,statut,created_at").order("created_at",{ascending:false}),supabase.from("marques").select("id"),supabase.from("projets").select("id").eq("public_visible",true)]);
  if(c.error)throw c.error;if(b.error)throw b.error;if(p.error)throw p.error;
