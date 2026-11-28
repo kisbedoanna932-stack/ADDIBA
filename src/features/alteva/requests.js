@@ -40,20 +40,25 @@ if (form) {
       // Associe la demande à un compte uniquement si une session valide existe.
       const { data: authData, error: authError } = await supabase.auth.getUser();
       if (authError && authError.name !== "AuthSessionMissingError") throw authError;
-      if (authData?.user) payload.client_user_id = authData.user.id;
 
-      const { data, error } = await supabase
-        .from("alteva_demandes")
-        .insert(payload)
-        .select("reference")
-        .single();
+      const { data: reference, error } = await supabase.rpc("creer_demande_alteva", {
+        p_nom_complet: payload.nom_complet,
+        p_email: payload.email,
+        p_telephone: payload.telephone,
+        p_organisation: payload.organisation,
+        p_pays: payload.pays,
+        p_domaine: payload.domaine,
+        p_type_demande: payload.type_demande,
+        p_description: payload.description,
+        p_urgence: payload.urgence
+      });
 
       if (error) throw error;
 
       form.reset();
       const country = form.querySelector('[name="pays"]');
       if (country) country.value = "Burkina Faso";
-      showFeedback(`Votre demande a bien été enregistrée. Votre référence est ${data.reference}. Conservez-la pour vos échanges avec ALTEVA.`, "success");
+      showFeedback(`Votre demande a bien été enregistrée. Votre référence est ${reference}. Conservez-la pour vos échanges avec ALTEVA.`, "success");
     } catch (error) {
       console.error("Envoi de demande ALTEVA impossible", error);
       const message = error?.message || "";
