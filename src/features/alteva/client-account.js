@@ -112,25 +112,20 @@ async function loadClientProfile(user, profile) {
   if (!form) return;
   try {
     let {data:clientProfile,error} = await supabase.from("alteva_profils_clients")
-      .select("type_client,pays,langue_preferee,fuseau_horaire,organisation,site_web,adresse,ville,region,code_postal,statut_relation")
+      .select("nom_contact,telephone,type_client,pays,langue_preferee,fuseau_horaire,organisation,site_web,adresse,ville,region,code_postal,statut_relation")
       .eq("user_id",user.id).maybeSingle();
     if (error) throw error;
     if (!clientProfile) {
       const created = await supabase.from("alteva_profils_clients")
         .insert({user_id:user.id,pays:"Burkina Faso",langue_preferee:"fr"})
-        .select("type_client,pays,langue_preferee,fuseau_horaire,organisation,site_web,adresse,ville,region,code_postal,statut_relation")
+        .select("nom_contact,telephone,type_client,pays,langue_preferee,fuseau_horaire,organisation,site_web,adresse,ville,region,code_postal,statut_relation")
         .single();
       if (created.error) throw created.error;
       clientProfile = created.data;
     }
-    const base = {nom_complet:profile?.nom_complet || user.user_metadata?.nomResponsable || "", telephone:""};
-    const {data:baseProfile,error:baseError} = await supabase.from("profils")
-      .select("nom_complet,telephone").eq("id",user.id).maybeSingle();
-    if (baseError) throw baseError;
-    base.nom_complet = baseProfile?.nom_complet || base.nom_complet;
-    base.telephone = baseProfile?.telephone || "";
-    form.elements.nom_complet.value = base.nom_complet;
-    form.elements.telephone.value = base.telephone;
+    // Le profil client est indépendant du profil du fondateur.
+    form.elements.nom_complet.value = clientProfile.nom_contact || "";
+    form.elements.telephone.value = clientProfile.telephone || "";
     for (const [key,value] of Object.entries(clientProfile)) {
       if (form.elements[key]) form.elements[key].value = value ?? "";
     }
@@ -156,6 +151,8 @@ async function saveClientProfile(event) {
   if (fullName.length < 2 || fullName.length > 120) return message($("#profile-message"),"Le nom doit contenir entre 2 et 120 caractères.");
   if (phone.length > 40) return message($("#profile-message"),"Le numéro de téléphone est trop long.");
   const payload = {
+    nom_contact:fullName,
+    telephone:phone || null,
     type_client:clean("type_client"),
     pays:clean("pays") || null,
     langue_preferee:clean("langue_preferee") || "fr",
@@ -171,10 +168,6 @@ async function saveClientProfile(event) {
   button.disabled = true;
   button.textContent = "Enregistrement…";
   try {
-    const {error:baseError} = await supabase.from("profils").update({
-      nom_complet:fullName,telephone:phone || null,updated_at:new Date().toISOString()
-    }).eq("id",user.id);
-    if (baseError) throw baseError;
     const {data:existing,error:readError} = await supabase.from("alteva_profils_clients")
       .select("user_id").eq("user_id",user.id).maybeSingle();
     if (readError) throw readError;
