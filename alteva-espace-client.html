@@ -40,6 +40,11 @@ footer{text-align:center;padding:0 15px 28px;color:var(--muted);font-size:12px}
 .tracking-note{margin-top:13px;padding:11px 12px;border-radius:9px;background:#eaf8f1;color:#126244;font-size:12px;line-height:1.55}
 .tracking-note.attention{background:#fff7e6;color:#855400}
 .tracking-note.refused{background:#fff0f0;color:#9d2020}
+.client-visible-messages{margin:15px 0;padding:13px;border:1px solid #dceee5;border-radius:11px;background:#f5fbf8}
+.client-visible-messages>strong{display:block;color:#126244;font-size:13px;margin-bottom:9px}
+.client-visible-message{padding:9px 10px;background:#fff;border-radius:8px;margin-top:7px}
+.client-visible-message p{margin:0 0 5px;color:#35465b;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.client-visible-message small{font-size:11px;color:#65738a}
 @media(max-width:480px){.request-tracking{padding:12px 9px}.tracking-steps{gap:2px}.tracking-label{font-size:9px}.tracking-step:not(:last-child)::after{left:calc(50% + 13px);width:calc(100% - 20px)}}
 </style></head><body>
 <header><a class="brand" href="index.html">ADDIBA<span>.</span> / ALTEVA</a><a href="alteva.html">← Retour à ALTEVA</a></header>
@@ -53,4 +58,4 @@ footer{text-align:center;padding:0 15px 28px;color:var(--muted);font-size:12px}
 </div>
 <div id="dashboard" class="dashboard"><div class="welcome"><div><span class="eyebrow">ESPACE CLIENT ALTEVA</span><h2 id="client-name">Bonjour.</h2><p class="intro">Retrouvez ici vos demandes envoyées à ALTEVA.</p></div><button class="logout" id="logout" type="button">Se déconnecter</button></div><div class="summary">Pour rattacher une demande à votre compte, connectez-vous avant de remplir le formulaire sur la page ALTEVA.</div><h3 style="color:#101f3c">Mes demandes</h3><div id="client-message" class="message" role="status" aria-live="polite"></div><div id="client-requests" class="requests"><p class="intro">Chargement…</p></div><a class="primary" style="display:block;text-align:center;text-decoration:none" href="alteva.html#demande">Présenter un nouveau besoin</a></div>
 </section></div></main><footer>ADDIBA — Un groupe. Plusieurs marques. Une vision commune.</footer>
-<script type="module" src="src/features/alteva/client-account.js?v=client-tracking-20261128"></script></body></html>
+<script type="module" src="src/features/alteva/client-account.js?v=client-messages-20261128"></script></body></html>
