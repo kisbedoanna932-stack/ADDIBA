@@ -172,7 +172,7 @@ async function saveClientProfile(event) {
       .select("user_id").eq("user_id",user.id).maybeSingle();
     if (readError) throw readError;
     const result = existing
-      ? await supabase.from("alteva_profils_clients").update({...payload,updated_at:new Date().toISOString()}).eq("user_id",user.id)
+      ? await supabase.from("alteva_profils_clients").update(payload).eq("user_id",user.id)
       : await supabase.from("alteva_profils_clients").insert({user_id:user.id,...payload});
     if (result.error) throw result.error;
     $("#client-name").textContent = "Bonjour " + fullName + ".";
