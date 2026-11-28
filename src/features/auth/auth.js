@@ -104,6 +104,8 @@ if (registerForm) {
         if (passwordInput) passwordInput.required = false;
         const intro = $(".intro");
         if (intro) intro.textContent = "Vous êtes connecté en tant que fondateur ADDIBA. Enregistrez une entreprise avec votre session actuelle : aucun nouveau compte ne sera créé.";
+        const submitButton = registerForm.querySelector("button[type=submit]");
+        if (submitButton) submitButton.textContent = "Enregistrer l'entreprise";
       }
     }
   } catch (error) {
