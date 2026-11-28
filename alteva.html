@@ -26,12 +26,36 @@ footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font
 @media(max-width:760px){.nav{min-height:68px;flex-wrap:wrap}.menu-toggle{display:block;margin-left:auto}.nav nav{display:none;flex:0 0 100%;width:100%;padding:0 0 15px;flex-direction:column;align-items:stretch;gap:4px}.nav nav.open{display:flex}.nav nav a{padding:10px 12px;border-radius:7px}.nav nav a:hover{background:rgba(255,255,255,.08)}.nav-back{text-align:center}.hero{padding:65px 0}.hero-grid{gap:30px}section{padding:58px 0}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.hero h1{font-size:41px;letter-spacing:-1.3px}.hero-copy>p{font-size:15px}.visual{min-height:235px}.visual-core{width:115px;height:115px;font-size:47px}.visual:before{width:190px;height:190px}.visual:after{width:240px;height:240px}.card{padding:23px}}
 </style>
-</head>
+
+<style>
+.request-section{background:#f3f6fb;padding:82px 0}
+.request-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:52px;align-items:start}
+.request-intro{position:sticky;top:110px}
+.request-intro h2{font-size:clamp(30px,4vw,44px);line-height:1.15;color:#101f3c;margin:16px 0}
+.request-intro>p{color:#647087}
+.request-points{list-style:none;margin:25px 0;padding:0;display:grid;gap:12px}
+.request-points li{padding-left:28px;position:relative;color:#24344d;font-weight:650}
+.request-points li:before{content:"✓";position:absolute;left:0;color:#14996d;font-weight:900}
+.request-private{font-size:12px;background:#e6f5ef;border-left:3px solid #20bd83;padding:12px 14px;border-radius:0 8px 8px 0}
+.request-form{background:#fff;padding:clamp(22px,4vw,36px);border:1px solid #e1e8f0;border-radius:18px;box-shadow:0 18px 48px rgba(16,31,60,.08)}
+.request-form h3{font-size:24px;color:#101f3c;margin-bottom:4px}.form-subtitle{color:#718096;font-size:13px;margin-bottom:18px}
+.request-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.request-fields label{display:block;font-weight:700;font-size:13px;color:#26364d;margin:12px 0}
+.request-fields input,.request-fields select,.request-fields textarea{display:block;width:100%;margin-top:6px;padding:12px 13px;border:1px solid #d9e1eb;border-radius:9px;font:inherit;font-size:14px;color:#18263e;background:#fff}
+.request-fields input:focus,.request-fields select:focus,.request-fields textarea:focus{outline:3px solid #20bd8325;border-color:#20bd83}
+.request-wide{grid-column:1/-1}
+.request-account-note{font-size:12px;color:#647087;margin:12px 0}
+.request-submit{border:0;cursor:pointer;gap:12px}.request-submit:disabled{opacity:.6;cursor:wait}
+.request-feedback{display:none;padding:12px 14px;margin:12px 0;border-radius:9px;font-size:13px;line-height:1.5}
+.request-feedback.show{display:block}.request-feedback.error{background:#fff0f0;color:#9d2020}.request-feedback.success{background:#eaf8f1;color:#126244}
+@media(max-width:850px){.request-layout{grid-template-columns:1fr;gap:28px}.request-intro{position:static}}
+@media(max-width:560px){.request-section{padding:58px 0}.request-fields{grid-template-columns:1fr}.request-wide{grid-column:auto}.request-form{padding:21px}}
+</style>\n</head>
 <body>
 <header><div class="wrap nav">
 <a class="logo" href="#accueil">ALT<span>EVA</span></a>
 <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav aria-label="Navigation ALTEVA"><a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#domaines">Domaines</a><a href="#vision">Vision</a><a class="nav-back" href="index.html">← Groupe ADDIBA</a></nav>
+<nav aria-label="Navigation ALTEVA"><a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#domaines">Domaines</a><a href="#vision">Vision</a><a href="#demande">Faire une demande</a><a class="nav-back" href="index.html">← Groupe ADDIBA</a></nav>
 </div></header>
 <main>
 <section class="hero" id="accueil"><div class="wrap hero-grid">
@@ -48,7 +72,37 @@ footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font
 <article class="card"><div class="icon">◎</div><h3>Recherche & innovation</h3><p>Étude de nouvelles idées, technologies émergentes et prototypes utiles.</p></article>
 </div></div></section>
 <section class="statement" id="vision"><div class="wrap"><span class="eyebrow">Notre vision</span><h2>Rendre l'innovation utile et accessible.</h2><p>Contribuer à faire du numérique un levier d'opportunités, de créativité et de progrès, avec des solutions pensées depuis l'Afrique et ouvertes sur le monde.</p></div></section>
-<section class="contact"><div class="wrap"><div class="section-head"><span class="eyebrow">Entrons en contact</span><h2>Une idée, une question, un partenariat ?</h2></div><p>Pour toute demande d'information ou proposition concernant ALTEVA, prenez contact avec le groupe ADDIBA.</p><a class="btn" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=ALTEVA%20-%20Prise%20de%20contact">Contacter ADDIBA&nbsp; →</a></div></section>
+
+<section class="request-section" id="demande">
+  <div class="wrap request-layout">
+    <div class="request-intro">
+      <span class="eyebrow">Parlons de votre projet</span>
+      <h2>Présentez-nous votre besoin.</h2>
+      <p>Décrivez votre idée ou votre difficulté. L'équipe ALTEVA pourra examiner votre demande et vous recontacter.</p>
+      <ul class="request-points"><li>Développement web et plateformes</li><li>Applications mobiles et intelligence artificielle</li><li>Cybersécurité et transformation numérique</li><li>Recherche, innovation et partenariats</li></ul>
+      <p class="request-private">Vos informations sont utilisées pour traiter votre demande. Ne transmettez aucun mot de passe ni donnée bancaire dans ce formulaire.</p>
+    </div>
+    <form id="alteva-request-form" class="request-form">
+      <h3>Envoyer une demande à ALTEVA</h3>
+      <p class="form-subtitle">Les champs marqués * sont obligatoires.</p>
+      <div class="request-fields">
+        <label>Nom complet *<input name="nom_complet" autocomplete="name" maxlength="120" required></label>
+        <label>E-mail *<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label>Organisation / entreprise<input name="organisation" maxlength="160"></label>
+        <label>Pays *<input name="pays" value="Burkina Faso" maxlength="100" required></label>
+        <label>Domaine concerné *<select name="domaine" required><option value="">Choisir un domaine</option><option value="developpement_web">Développement web</option><option value="applications_mobiles">Applications mobiles</option><option value="intelligence_artificielle">Intelligence artificielle</option><option value="cybersecurite">Cybersécurité</option><option value="transformation_numerique">Transformation numérique</option><option value="recherche_innovation">Recherche & innovation</option><option value="autre">Autre besoin</option></select></label>
+        <label>Type de demande *<select name="type_demande" required><option value="devis">Demande de devis</option><option value="information">Demande d'information</option><option value="partenariat">Partenariat</option><option value="assistance">Assistance</option></select></label>
+        <label>Niveau d'urgence<select name="urgence"><option value="faible">Faible</option><option value="normale" selected>Normal</option><option value="haute">Élevé</option></select></label>
+        <label class="request-wide">Décrivez votre besoin *<textarea name="description" rows="5" minlength="10" maxlength="5000" required placeholder="Expliquez votre projet, vos objectifs et ce que vous attendez d'ALTEVA…"></textarea></label>
+      </div>
+      <p class="request-account-note" id="request-account-note">Vous pouvez envoyer une demande sans créer de compte. Si vous êtes connecté à ADDIBA, votre demande sera associée à votre compte.</p>
+      <div id="request-feedback" class="request-feedback" role="status" aria-live="polite"></div>
+      <button class="btn request-submit" type="submit">Envoyer ma demande <span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+</section>
+\n<section class="contact"><div class="wrap"><div class="section-head"><span class="eyebrow">Entrons en contact</span><h2>Une idée, une question, un partenariat ?</h2></div><p>Pour toute demande d'information ou proposition concernant ALTEVA, prenez contact avec le groupe ADDIBA.</p><a class="btn" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=ALTEVA%20-%20Prise%20de%20contact">Contacter ADDIBA&nbsp; →</a></div></section>
 </main>
 <footer><p>© 2026 <strong>ALTEVA</strong>. Une marque du groupe ADDIBA.</p><p>Un groupe. Plusieurs marques. Une vision commune.</p></footer>
 <script>(()=>{const b=document.querySelector('.menu-toggle'),n=document.querySelector('.nav nav');if(!b||!n)return;b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));b.setAttribute('aria-label',o?'Ouvrir le menu':'Fermer le menu');n.classList.toggle('open',!o)});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{b.setAttribute('aria-expanded','false');n.classList.remove('open')}))})();</script>
