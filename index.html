@@ -230,6 +230,12 @@ footer {
   padding: 30px 15px;
   font-size: 14px;
 }
+.footer-access { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px 24px; margin:18px auto; }
+.footer-access a { display:inline-flex; align-items:center; gap:8px; color:#dce5f3; text-decoration:none; font-weight:700; }
+.footer-access a:hover { color:#20bd83; }
+.footer-access svg { width:19px; height:19px; color:#20bd83; }
+.access-link { display:inline-flex; align-items:center; justify-content:center; gap:10px; margin:25px auto 0; padding:13px 22px; border-radius:8px; background:#20bd83; color:#10213c; text-decoration:none; font-weight:800; }
+.access-icon { font-size:21px; line-height:1; }
 
 footer strong {
   color: #20bd83;
@@ -347,9 +353,9 @@ footer strong {
     <a href="#marques">Nos marques</a>
     <a href="#mission">Notre mission</a>
     <a href="projets.html">Projets</a>
-    <a href="#fondateur">Fondateur</a>
+    <a href="#fondateur">Espace fondateur</a>
+    <a href="connexion.html">Espace entreprise</a>
     <a href="contact.html">Contact</a>
-    <a href="connexion.html">Connexion</a>
     <a href="inscription.html">Inscrire mon entreprise</a>
   </nav>
 </header>
@@ -491,11 +497,13 @@ footer strong {
   </div>
 
   <p>
-    Derrière ADDIBA se trouve une vision ambitieuse :
-    bâtir un groupe durable, développer des entreprises
-    innovantes et créer des opportunités pour les
-    générations futures.
+    Un espace réservé à l’administration et au pilotage du groupe ADDIBA.
+    Connectez-vous pour accéder à votre espace sécurisé de fondateur.
   </p>
+  <a class="access-link founder-access" href="connexion.html">
+    <span class="access-icon" aria-hidden="true">♙</span>
+    Accéder à l’espace fondateur
+  </a>
 </section>
 
 </main>
@@ -503,6 +511,11 @@ footer strong {
 <footer>
   <p>© 2026 <strong>ADDIBA</strong>. Tous droits réservés.</p>
   <p>Un groupe. Plusieurs marques. Une vision commune.</p>
+  <nav class="footer-access" aria-label="Accès aux espaces ADDIBA">
+    <a href="connexion.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Espace fondateur</a>
+    <a href="connexion.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg>Espace entreprise</a>
+    <a href="inscription.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Inscrire mon entreprise</a>
+  </nav>
 </footer>
 
 </body>
