@@ -1,0 +1,203 @@
+import { supabase } from "../../lib/supabase-client.js";
+
+const $ = (selector) => document.querySelector(selector);
+const authPanel = $("#auth-panel");
+const dashboard = $("#dashboard");
+const loginMessage = $("#login-message");
+const registerMessage = $("#register-message");
+const clientMessage = $("#client-message");
+const statusLabels = {
+  nouvelle:"Nouvelle demande",
+  en_examen:"En cours d'examen",
+  besoin_precision:"Informations complémentaires demandées",
+  acceptee:"Demande acceptée",
+  en_cours:"Travail en cours",
+  terminee:"Terminée",
+  refusee:"Demande non retenue"
+};
+const domainLabels = {
+  developpement_web:"Développement web",
+  applications_mobiles:"Applications mobiles",
+  intelligence_artificielle:"Intelligence artificielle",
+  cybersecurite:"Cybersécurité",
+  transformation_numerique:"Transformation numérique",
+  recherche_innovation:"Recherche & innovation",
+  autre:"Autre besoin"
+};
+const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+const formatDate = (value) => new Date(value).toLocaleString("fr-FR", {
+  dateStyle:"medium", timeStyle:"short"
+});
+function message(target, text, type="error") {
+  target.textContent = text;
+  target.className = `message show ${type}`;
+}
+function setBusy(button, busy, normalText) {
+  button.disabled = busy;
+  button.textContent = busy ? "Veuillez patienter…" : normalText;
+}
+function switchTab(tab) {
+  const login = tab === "login";
+  $("#tab-login").classList.toggle("active", login);
+  $("#tab-register").classList.toggle("active", !login);
+  $("#login-panel").classList.toggle("hidden", !login);
+  $("#register-panel").classList.toggle("hidden", login);
+}
+function showDashboard(user, profile) {
+  authPanel.classList.add("hidden");
+  dashboard.classList.add("show");
+  $("#client-name").textContent = `Bonjour ${profile?.nom_complet || user.user_metadata?.nomResponsable || user.email || ""}.`;
+  loadRequests();
+}
+async function loadRequests() {
+  const container = $("#client-requests");
+  container.innerHTML = '<p class="intro">Chargement de vos demandes…</p>';
+  const { data, error } = await supabase
+    .from("alteva_demandes")
+    .select("id,reference,domaine,type_demande,description,statut,created_at,updated_at")
+    .order("created_at", { ascending:false })
+    .limit(100);
+  if (error) {
+    console.error("Chargement espace client ALTEVA", error);
+    message(clientMessage, "Impossible de charger vos demandes. Vérifiez votre connexion puis actualisez la page.");
+    container.innerHTML = "";
+    return;
+  }
+  if (!data?.length) {
+    container.innerHTML = '<div class="request"><strong>Aucune demande rattachée à votre compte.</strong><p>Pour retrouver une demande dans cet espace, connectez-vous avant de l’envoyer depuis le formulaire ALTEVA.</p></div>';
+    return;
+  }
+  container.innerHTML = data.map(item => `
+    <article class="request">
+      <div class="request-top">
+        <strong>Référence : ${esc(item.reference)}</strong>
+        <span class="pill">${esc(statusLabels[item.statut] || item.statut)}</span>
+      </div>
+      <p><strong>Domaine :</strong> ${esc(domainLabels[item.domaine] || item.domaine)}<br>
+      <strong>Type :</strong> ${esc(item.type_demande)}<br>
+      <strong>Envoyée le :</strong> ${formatDate(item.created_at)}</p>
+      <p>${esc(item.description)}</p>
+      <small>Dernière mise à jour : ${formatDate(item.updated_at || item.created_at)}</small>
+    </article>
+  `).join("");
+}
+
+$("#tab-login").addEventListener("click", () => switchTab("login"));
+$("#tab-register").addEventListener("click", () => switchTab("register"));
+
+$("#register-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const values = new FormData(form);
+  const name = String(values.get("name") || "").trim();
+  const email = String(values.get("email") || "").trim().toLowerCase();
+  const password = String(values.get("password") || "");
+  const confirm = String(values.get("confirm") || "");
+  registerMessage.classList.remove("show");
+
+  if (name.length < 2) return message(registerMessage, "Saisissez votre nom complet.");
+  if (password.length < 8) return message(registerMessage, "Le mot de passe doit contenir au moins 8 caractères.");
+  if (password !== confirm) return message(registerMessage, "Les deux mots de passe ne correspondent pas.");
+
+  setBusy(button, true, "Créer mon compte");
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { nomResponsable:name } }
+    });
+    if (error) throw error;
+
+    if (data.session && data.user) {
+      const { data: profile, error: profileError } = await supabase
+        .from("profils").select("id,nom_complet,role").eq("id", data.user.id).maybeSingle();
+      if (profileError) throw profileError;
+      showDashboard(data.user, profile);
+      return;
+    }
+
+    form.reset();
+    switchTab("login");
+    message(loginMessage, "Votre compte a été créé. Consultez votre boîte e-mail pour confirmer votre adresse, puis connectez-vous ici.", "success");
+  } catch (error) {
+    console.error("Inscription client ALTEVA", error);
+    const detail = String(error?.message || "").toLowerCase();
+    if (detail.includes("already registered") || detail.includes("already been registered")) {
+      message(registerMessage, "Un compte existe déjà avec cette adresse e-mail. Essayez de vous connecter.");
+    } else if (detail.includes("password")) {
+      message(registerMessage, "Le mot de passe ne respecte pas les exigences de sécurité.");
+    } else {
+      message(registerMessage, "La création du compte a échoué. Vérifiez les informations et réessayez.");
+    }
+  } finally {
+    setBusy(button, false, "Créer mon compte");
+  }
+});
+
+$("#login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const values = new FormData(form);
+  const email = String(values.get("email") || "").trim().toLowerCase();
+  const password = String(values.get("password") || "");
+  loginMessage.classList.remove("show");
+  setBusy(button, true, "Se connecter");
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    const { data: profile, error: profileError } = await supabase
+      .from("profils").select("id,nom_complet,role").eq("id", data.user.id).maybeSingle();
+    if (profileError) throw profileError;
+    if (profile?.role === "fondateur") {
+      await supabase.auth.signOut();
+      throw new Error("founder_account");
+    }
+    showDashboard(data.user, profile);
+  } catch (error) {
+    console.error("Connexion espace client ALTEVA", error);
+    const detail = String(error?.message || "").toLowerCase();
+    if (detail.includes("founder_account")) {
+      message(loginMessage, "Ce compte est réservé à l'administration ADDIBA. Utilisez l'espace fondateur.");
+    } else if (detail.includes("invalid login credentials")) {
+      message(loginMessage, "Adresse e-mail ou mot de passe incorrect.");
+    } else if (detail.includes("email not confirmed")) {
+      message(loginMessage, "Confirmez votre adresse e-mail avant de vous connecter.");
+    } else {
+      message(loginMessage, "Connexion impossible pour le moment. Vérifiez vos informations puis réessayez.");
+    }
+  } finally {
+    setBusy(button, false, "Se connecter");
+  }
+});
+
+$("#logout").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    message(clientMessage, "La déconnexion a échoué. Réessayez.");
+    return;
+  }
+  window.location.reload();
+});
+
+async function init() {
+  // Le client doit rester dans son propre portail, sans ouvrir l'administration.
+  const { data: { user }, error } = await supabase.auth.getUser();
+  if (error || !user) return;
+  const { data: profile, error: profileError } = await supabase
+    .from("profils").select("id,nom_complet,role").eq("id", user.id).maybeSingle();
+  if (profileError) {
+    console.error("Lecture du profil client ALTEVA", profileError);
+    return;
+  }
+  if (profile?.role === "fondateur") {
+    await supabase.auth.signOut();
+    return;
+  }
+  showDashboard(user, profile);
+}
+
+init().catch(error => console.error("Initialisation espace client ALTEVA", error));
