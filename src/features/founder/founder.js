@@ -24,15 +24,20 @@ function bindNav(){
 async function openView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#view-title").textContent=({overview:"Vue générale",companies:"Gestion des entreprises",brands:"Gestion des marques",projects:"Gestion des projets",finance:"Suivi financier",documents:"Documents",messages:"Messages reçus",login:"Connexion",reports:"Rapports",security:"Sécurité",direction:"Direction du groupe",rh:"Ressources humaines"})[name]||name;await loadView(name);}
 async function loadView(name){try{if(name==="overview")await loadOverview();if(name==="companies")await loadCompanies();if(name==="brands")await loadBrands();if(name==="direction")await loadLeaders();if(name==="rh")await loadEmployees();if(name==="projects")await loadProjects();if(name==="finance")await loadFinance();if(name==="documents")await loadDocuments();if(name==="messages")await loadMessages();if(name==="login")await loadLogin();if(name==="reports")await loadReports();if(name==="security")await loadSecurity();}catch(e){fail(e);}}
 async function loadOverview(){
- const [c,b,p,t]=await Promise.all([
+ const [c,b,p,t,e,d,msg]=await Promise.all([
   supabase.from("entreprises").select("id,nom,statut,created_at").order("created_at",{ascending:false}),
   supabase.from("marques").select("id"),
   supabase.from("projets").select("id,nom,statut,created_at").eq("public_visible",true).order("created_at",{ascending:false}),
-  supabase.from("transactions_financieres").select("id,libelle,type,montant,date_operation,created_at").order("date_operation",{ascending:false}).limit(500)
+  supabase.from("transactions_financieres").select("id,libelle,type,montant,date_operation,created_at").order("date_operation",{ascending:false}).limit(500),
+  supabase.from("employes").select("id"),
+  supabase.from("documents").select("id"),
+  supabase.from("messages_contact").select("id").eq("statut","nouveau")
  ]);
- for(const r of [c,b,p,t])if(r.error)throw r.error;
+ for(const r of [c,b,p,t,e,d,msg])if(r.error)throw r.error;
  const pending=c.data.filter(x=>x.statut==="en_attente");
  $("#stat-companies").textContent=c.data.length;$("#stat-pending").textContent=pending.length;$("#stat-brands").textContent=b.data.length;$("#stat-projects").textContent=p.data.length;
+ const groupCounts={companies:c.data.length,brands:b.data.length,projects:p.data.length,employees:e.data.length,documents:d.data.length,messages:msg.data.length};
+ const groupNode=$("#central-group-indicators");if(groupNode)groupNode.innerHTML=[["Entreprises",groupCounts.companies,"companies"],["Marques",groupCounts.brands,"brands"],["Projets publics",groupCounts.projects,"projects"],["Employés",groupCounts.employees,"rh"],["Documents",groupCounts.documents,"documents"],["Messages non lus",groupCounts.messages,"messages"]].map(x=>'<button class="group-indicator" data-go="'+x[2]+'"><span>'+x[0]+'</span><strong>'+x[1]+'</strong><small>Ouvrir le module →</small></button>').join("");
  $("#overview-pending").innerHTML=pending.length?pending.slice(0,5).map(x=>'<div class="row-item"><strong>'+esc(x.nom)+'</strong><span>'+date(String(x.created_at).slice(0,10))+'</span><button class="action approve" data-approve="'+x.id+'">Approuver</button></div>').join(""):'<div class="empty">Aucune demande en attente.</div>';
  $("#overview-pending").querySelectorAll("[data-approve]").forEach(btn=>btn.onclick=()=>setCompanyStatus(btn.dataset.approve,"approuvee"));
  const sum=(type)=>t.data.filter(x=>x.type===type).reduce((n,x)=>n+Number(x.montant||0),0);
@@ -40,7 +45,7 @@ async function loadOverview(){
  const months=Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-(5-i));return {key:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),label:d.toLocaleDateString("fr-FR",{month:"short"}),income:0,out:0};});
  t.data.forEach(x=>{const m=months.find(v=>v.key===String(x.date_operation).slice(0,7));if(m&&x.type==="revenu")m.income+=Number(x.montant||0);if(m&&x.type==="depense")m.out+=Number(x.montant||0);});
  const peak=Math.max(1,...months.flatMap(m=>[m.income,m.out]));
- $("#overview-finance").innerHTML='<div class="finance-totals"><div><span>Revenus cumulés</span><strong>'+money(revenue)+'</strong></div><div><span>Dépenses cumulées</span><strong>'+money(expense)+'</strong></div><div><span>Solde indicatif</span><strong>'+money(revenue-expense)+'</strong></div></div><div class="chart-legend"><span><i class="legend-income"></i>Revenus</span><span><i class="legend-expense"></i>Dépenses</span></div><div class="mini-chart">'+months.map(m=>'<div class="chart-month"><div class="bar-pair"><i class="bar-income" style="height:'+Math.max(2,m.income/peak*100)+'%"></i><i class="bar-expense" style="height:'+Math.max(2,m.out/peak*100)+'%"></i></div><small>'+esc(m.label)+'</small></div>').join("")+'</div><p class="chart-footnote">Aperçu calculé à partir des opérations enregistrées. Il ne constitue pas un relevé bancaire.</p>';
+ $("#overview-finance").innerHTML='<div class="finance-totals"><div><span>Revenus (500 dernières opérations)</span><strong>'+money(revenue)+'</strong></div><div><span>Dépenses (500 dernières opérations)</span><strong>'+money(expense)+'</strong></div><div><span>Solde indicatif</span><strong>'+money(revenue-expense)+'</strong></div></div><div class="chart-legend"><span><i class="legend-income"></i>Revenus</span><span><i class="legend-expense"></i>Dépenses</span></div><div class="mini-chart">'+months.map(m=>'<div class="chart-month"><div class="bar-pair"><i class="bar-income" style="height:'+(m.income?Math.max(2,m.income/peak*100):0)+'%"></i><i class="bar-expense" style="height:'+(m.out?Math.max(2,m.out/peak*100):0)+'%"></i></div><small>'+esc(m.label)+'</small></div>').join("")+'</div><p class="chart-footnote">Aperçu calculé sur les 500 dernières opérations chargées. Il ne constitue pas un relevé bancaire.</p>';
  const activity=[
   ...c.data.slice(0,4).map(x=>({label:x.nom,kind:"Entreprise",date:x.created_at,status:x.statut})),
   ...p.data.slice(0,4).map(x=>({label:x.nom,kind:"Projet public",date:x.created_at,status:x.statut}))
