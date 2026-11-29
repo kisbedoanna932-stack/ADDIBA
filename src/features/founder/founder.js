@@ -24,6 +24,14 @@ function bindNav(){
 async function openView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#view-title").textContent=({overview:"Vue générale",companies:"Gestion des entreprises",brands:"Gestion des marques",projects:"Gestion des projets",finance:"Suivi financier",documents:"Documents",messages:"Messages reçus",login:"Connexion",reports:"Rapports",security:"Sécurité",direction:"Direction du groupe",rh:"Ressources humaines"})[name]||name;await loadView(name);}
 async function loadView(name){try{if(name==="overview")await loadOverview();if(name==="companies")await loadCompanies();if(name==="brands")await loadBrands();if(name==="direction")await loadLeaders();if(name==="rh")await loadEmployees();if(name==="projects")await loadProjects();if(name==="finance")await loadFinance();if(name==="documents")await loadDocuments();if(name==="messages")await loadMessages();if(name==="login")await loadLogin();if(name==="reports")await loadReports();if(name==="security")await loadSecurity();}catch(e){fail(e);}}
 async function loadOverview(){
+ const [allProjectsResult]=await Promise.all([supabase.from("projets").select("id,statut")]);
+ if(allProjectsResult.error)throw allProjectsResult.error;
+ const projectStatusRows=[["Idée","idee"],["En préparation","en_preparation"],["En cours","en_cours"],["Suspendu","suspendu"],["Terminé","termine"],["Annulé","annule"]];
+ const projectStatusCounts=Object.fromEntries(projectStatusRows.map(([,key])=>[key,allProjectsResult.data.filter(x=>x.statut===key).length]));
+ const projectTotal=allProjectsResult.data.length;
+ const projectStatusNode=$("#overview-project-status");
+ if(projectStatusNode)projectStatusNode.innerHTML=projectTotal?'<div class="project-status-summary"><strong>'+projectTotal+'</strong><span>projet(s) au total</span></div><div class="project-status-list">'+projectStatusRows.map(([label,key])=>{const count=projectStatusCounts[key]||0;const pct=Math.round(count/projectTotal*100);return '<div class="project-status-row"><div class="project-status-label"><span>'+label+'</span><strong>'+count+'</strong></div><div class="project-status-track"><i style="width:'+pct+'%"></i></div></div>';}).join("")+'</div>':'<div class="empty">Aucun projet enregistré. Les statuts apparaîtront ici dès la création du premier projet.</div>';
+
  const [c,b,p,t,e,d,msg]=await Promise.all([
   supabase.from("entreprises").select("id,nom,statut,created_at").order("created_at",{ascending:false}),
   supabase.from("marques").select("id"),
