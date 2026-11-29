@@ -50,7 +50,12 @@ footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font
 .request-feedback.show{display:block}.request-feedback.error{background:#fff0f0;color:#9d2020}.request-feedback.success{background:#eaf8f1;color:#126244}
 @media(max-width:850px){.request-layout{grid-template-columns:1fr;gap:28px}.request-intro{position:static}}
 @media(max-width:560px){.request-section{padding:58px 0}.request-fields{grid-template-columns:1fr}.request-wide{grid-column:auto}.request-form{padding:21px}}
-</style></head>
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/addiba-192.svg">
+<link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
+</head>
 <body>
 <header><div class="wrap nav">
 <a class="logo" href="#accueil">ALT<span>EVA</span></a>
@@ -106,4 +111,5 @@ footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font
 </main>
 <footer><p>© 2026 <strong>ALTEVA</strong>. Une marque du groupe ADDIBA.</p><p>Un groupe. Plusieurs marques. Une vision commune.</p></footer>
 <script>(()=>{const b=document.querySelector('.menu-toggle'),n=document.querySelector('.nav nav');if(!b||!n)return;b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));b.setAttribute('aria-label',o?'Ouvrir le menu':'Fermer le menu');n.classList.toggle('open',!o)});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{b.setAttribute('aria-expanded','false');n.classList.remove('open')}))})();</script>
-<script type="module" src="src/features/alteva/requests.js"></script></body></html>
+<script type="module" src="src/features/alteva/requests.js"></script><script src="./src/pwa/addiba-pwa.js" defer></script>
+</body></html>
