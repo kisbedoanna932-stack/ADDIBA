@@ -70,21 +70,34 @@ async function getAccountState(userId) {
 
   const { data: membershipRows, error: membershipError } = await supabase
     .from("membres_entreprises").select("entreprise_id,role,statut")
-    .eq("user_id", userId).order("created_at", { ascending: true }).limit(50);
+    .eq("user_id", userId).order("created_at", { ascending: true }).limit(100);
   if (membershipError) throw membershipError;
-  const membership = (membershipRows || []).find(row => row.statut === "actif") || (membershipRows || [])[0] || null;
+  const activeMemberships = (membershipRows || []).filter(row => row.statut === "actif");
 
-  if (membership) {
-    if (membership.statut !== "actif") return { kind: "company_suspended", profile, membership };
-    const { data: memberCompany, error: memberCompanyError } = await supabase
-      .from("entreprises").select("id,nom,statut").eq("id", membership.entreprise_id).maybeSingle();
-    if (memberCompanyError) throw memberCompanyError;
-    if (memberCompany?.statut === "approuvee") return { kind: "company_approved", profile, company: memberCompany, membership };
-    if (memberCompany?.statut === "en_attente") return { kind: "company_pending", profile, company: memberCompany, membership };
-    if (memberCompany?.statut === "refusee") return { kind: "company_refused", profile, company: memberCompany, membership };
-    if (memberCompany?.statut === "suspendue") return { kind: "company_suspended", profile, company: memberCompany, membership };
-    return { kind: "company_unavailable", profile, membership };
+  if (activeMemberships.length) {
+    const companyIds = [...new Set(activeMemberships.map(row => row.entreprise_id))];
+    const { data: memberCompanies, error: memberCompaniesError } = await supabase
+      .from("entreprises").select("id,nom,statut").in("id", companyIds);
+    if (memberCompaniesError) throw memberCompaniesError;
+    const approvedCompany = (memberCompanies || []).find(row => row.statut === "approuvee");
+    if (approvedCompany) {
+      const membership = activeMemberships.find(row => row.entreprise_id === approvedCompany.id);
+      return { kind: "company_approved", profile, company: approvedCompany, membership };
+    }
+    const pendingCompany = (memberCompanies || []).find(row => row.statut === "en_attente");
+    if (pendingCompany) {
+      const membership = activeMemberships.find(row => row.entreprise_id === pendingCompany.id);
+      return { kind: "company_pending", profile, company: pendingCompany, membership };
+    }
+    const refusedCompany = (memberCompanies || []).find(row => row.statut === "refusee");
+    if (refusedCompany) return { kind: "company_refused", profile, company: refusedCompany };
+    const suspendedCompany = (memberCompanies || []).find(row => row.statut === "suspendue");
+    if (suspendedCompany) return { kind: "company_suspended", profile, company: suspendedCompany };
+    return { kind: "company_unavailable", profile };
   }
+
+  const inactiveMembership = (membershipRows || [])[0];
+  if (inactiveMembership) return { kind: "company_suspended", profile, membership: inactiveMembership };
 
   const { data: company, error: companyError } = await supabase
     .from("entreprises").select("id,nom,statut")
