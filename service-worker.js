@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v2";
+const CACHE_NAME = "addiba-shell-v3";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const CORE_FILES = [
   "./inscription.html",
   "./demande-attente.html",
   "./espace-fondateur.html",
+  "./espace-entreprise.html",
   "./zaamarket.html",
   "./alteva.html",
   "./turinex.html",
@@ -23,6 +24,8 @@ const CORE_FILES = [
   "./src/features/auth/auth.css",
   "./src/features/projects/projects.css",
   "./src/features/founder/founder.css",
+  "./src/features/company/company.css",
+  "./src/features/company/company.js",
   "./icons/addiba-192.svg",
   "./icons/addiba-512.svg",
   "./icons/addiba-192.png",
