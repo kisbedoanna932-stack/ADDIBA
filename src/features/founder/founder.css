@@ -124,3 +124,20 @@ body{background:linear-gradient(135deg,#f3f6fb 0%,#edf2f8 100%)}
   .topbar-home{width:100%}
 }
 @media(min-width:901px){.sidebar-toggle{display:none}}
+
+
+/* Sur téléphone, conserver le graphique à gauche et le cercle financier à droite */
+@media(max-width:700px){
+  .finance-dashboard-layout{grid-template-columns:minmax(0,1fr) minmax(104px,118px);gap:8px;align-items:start}
+  .finance-ring-side{grid-row:auto;min-width:0;min-height:0;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:9px 6px}
+  .finance-ring-side .finance-ring{width:96px;height:96px;flex:none}
+  .finance-ring-side .finance-ring:before{inset:9px}
+  .finance-ring-side .finance-ring-center strong{font-size:11px}
+  .finance-ring-side .finance-ring-center span{font-size:8px}
+  .finance-ring-side .finance-ring-legend{width:100%;max-width:none;font-size:10px}
+  .finance-ring-side .finance-ring-legend>div{gap:4px;flex-wrap:wrap}
+}
+@media(max-width:360px){
+  .finance-dashboard-layout{grid-template-columns:minmax(0,1fr) 104px;gap:6px}
+  .finance-ring-side .finance-ring{width:88px;height:88px}
+}
