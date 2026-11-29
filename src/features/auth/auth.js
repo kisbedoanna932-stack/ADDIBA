@@ -66,15 +66,33 @@ async function getAccountState(userId) {
     .from("profils").select("id,nom_complet,role").eq("id", userId).maybeSingle();
   if (profileError) throw profileError;
   if (!profile) return { kind: "profile_missing" };
-
   if (profile.role === "fondateur") return { kind: "founder", profile };
+
+  const { data: membership, error: membershipError } = await supabase
+    .from("membres_entreprises").select("entreprise_id,role,statut")
+    .eq("user_id", userId).order("created_at", { ascending: true }).limit(1).maybeSingle();
+  if (membershipError) throw membershipError;
+
+  if (membership) {
+    if (membership.statut !== "actif") return { kind: "company_suspended", profile, membership };
+    const { data: memberCompany, error: memberCompanyError } = await supabase
+      .from("entreprises").select("id,nom,statut").eq("id", membership.entreprise_id).maybeSingle();
+    if (memberCompanyError) throw memberCompanyError;
+    if (memberCompany?.statut === "approuvee") return { kind: "company_approved", profile, company: memberCompany, membership };
+    if (memberCompany?.statut === "en_attente") return { kind: "company_pending", profile, company: memberCompany, membership };
+    if (memberCompany?.statut === "refusee") return { kind: "company_refused", profile, company: memberCompany, membership };
+    if (memberCompany?.statut === "suspendue") return { kind: "company_suspended", profile, company: memberCompany, membership };
+    return { kind: "company_unavailable", profile, membership };
+  }
 
   const { data: company, error: companyError } = await supabase
     .from("entreprises").select("id,nom,statut")
-    .eq("created_by", userId).limit(1).maybeSingle();
+    .eq("created_by", userId).order("created_at", { ascending: false }).limit(1).maybeSingle();
   if (companyError) throw companyError;
-
-  if (company) return { kind: company.statut === "approuvee" ? "company_approved" : "company_pending", profile, company };
+  if (company?.statut === "approuvee") return { kind: "company_approved", profile, company };
+  if (company?.statut === "en_attente") return { kind: "company_pending", profile, company };
+  if (company?.statut === "refusee") return { kind: "company_refused", profile, company };
+  if (company?.statut === "suspendue") return { kind: "company_suspended", profile, company };
   return { kind: "no_company", profile };
 }
 
@@ -224,7 +242,9 @@ if (loginForm) {
       const state = await getAccountState(data.user.id);
       if (state.kind === "company_pending") window.location.href = "demande-attente.html";
       else if (state.kind === "founder") window.location.href = "espace-fondateur.html";
-      else if (state.kind === "company_approved") showNotice("Entreprise approuvée. L'espace professionnel sera activé dans une prochaine version.", "success");
+      else if (state.kind === "company_approved") window.location.href = "espace-entreprise.html";
+      else if (state.kind === "company_refused") showNotice("La demande de votre entreprise a été refusée. Contactez l’administration ADDIBA.");
+      else if (state.kind === "company_suspended" || state.kind === "company_unavailable") showNotice("L’accès professionnel de votre entreprise n’est pas actif. Contactez l’administration ADDIBA.");
       else if (state.kind === "no_company") showNotice("Compte connecté. Aucun dossier entreprise n'est associé à ce compte.", "success");
       else showNotice("Compte connecté, mais le profil n'est pas encore disponible. Contactez l'administration ADDIBA.");
     } catch (error) {
@@ -247,7 +267,13 @@ if (waitingStatus) {
       if (state.kind === "company_pending") {
         waitingStatus.textContent = `Votre demande pour « ${state.company.nom} » est enregistrée et en attente de validation par ADDIBA.`;
       } else if (state.kind === "company_approved") {
-        waitingStatus.textContent = `L'entreprise « ${state.company.nom} » est approuvée. L'accès professionnel sera activé dans l'espace dédié.`;
+        waitingStatus.textContent = "L’entreprise « " + state.company.nom + " » est approuvée. Votre espace professionnel est disponible.";
+        const access = document.querySelector("#company-workspace-link");
+        if (access) access.hidden = false;
+      } else if (state.kind === "company_refused") {
+        waitingStatus.textContent = "La demande de votre entreprise a été refusée. Contactez l’administration ADDIBA.";
+      } else if (state.kind === "company_suspended" || state.kind === "company_unavailable") {
+        waitingStatus.textContent = "L’accès professionnel de votre entreprise n’est pas actif. Contactez l’administration ADDIBA.";
       } else if (state.kind === "founder") {
         waitingStatus.textContent = "Vous êtes connecté en tant que fondateur ADDIBA.";
       } else {
