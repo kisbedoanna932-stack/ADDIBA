@@ -48,3 +48,37 @@ body{background:linear-gradient(135deg,#f3f6fb 0%,#edf2f8 100%)}
 
 /* Centre de pilotage unique du groupe ADDIBA */
 .group-brand-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.group-brand-line span{font-size:10px;font-weight:800;letter-spacing:.7px;padding:7px 10px;border:1px solid #ffffff38;border-radius:30px;color:#e8f4f2;background:#ffffff0c}.central-heading{display:flex;justify-content:space-between;align-items:end;margin:20px 0 12px}.central-heading h2{font-size:20px;color:var(--navy);margin:4px 0}.central-heading p:last-child{margin:4px 0;color:var(--muted);font-size:13px}.central-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:16px}.central-pillar{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:0 7px 22px #1b365c08}.pillar-number{font-size:10px;font-weight:900;letter-spacing:1px;color:#168b67}.central-pillar h3{margin:9px 0 6px;color:var(--navy);font-size:16px}.central-pillar p{min-height:42px;color:var(--muted);font-size:12px;line-height:1.5}.central-indicators{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 20px}.group-indicator{min-width:0;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px;cursor:pointer}.group-indicator span,.group-indicator small{display:block;color:var(--muted);font-size:11px}.group-indicator strong{display:block;color:var(--navy);font-size:25px;margin:6px 0}.group-indicator small{color:#168b67}.group-indicator:hover{border-color:var(--green);transform:translateY(-1px)}@media(max-width:1000px){.central-indicators{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.central-pillars{grid-template-columns:1fr}.central-pillar p{min-height:0}.central-indicators{grid-template-columns:repeat(2,minmax(0,1fr))}.central-heading h2{font-size:18px}}
+
+/* Vue générale : fusion visuelle des trois modèles dans un seul centre */
+.executive-unified{position:relative;overflow:hidden;margin:0 0 20px;padding:17px 20px 13px;border:1px solid #263b5d;border-radius:17px;color:#eef5ff;background:radial-gradient(circle at 50% 48%,#243d63 0,#152b4b 44%,#101f3c 100%);box-shadow:0 18px 42px #101f3c20}
+.executive-topline,.executive-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#a9bad2;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.executive-core{height:340px;max-width:850px;margin:8px auto 0;position:relative;display:flex;align-items:center;justify-content:center}
+.core-orbit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #8ca5c833;border-radius:50%;aspect-ratio:1}
+.orbit-one{width:275px;box-shadow:0 0 0 12px #ffffff04,0 0 0 32px #ffffff03}
+.orbit-two{width:205px;border-style:dashed;border-color:#20bd8366}
+.core-center{position:relative;z-index:2;width:142px;height:142px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#20bd83,#087d68);border:7px solid #ffffff18;box-shadow:0 0 0 9px #20bd8320,0 12px 34px #06172b80}
+.core-center span,.core-center small{font-size:8px;font-weight:800;letter-spacing:1px;color:#eafff6}
+.core-center strong{font-size:25px;letter-spacing:1.5px;color:#fff;margin:6px 0}
+.model-node{position:absolute;z-index:3;width:210px;padding:14px;border:1px solid #ffffff26;border-radius:12px;background:#ffffff12;backdrop-filter:blur(8px);box-shadow:0 9px 24px #06172b35}
+.model-node strong,.model-node small{display:block}
+.model-node strong{font-size:11px;letter-spacing:.5px;color:#fff;margin:4px 0}
+.model-node small{font-size:10px;line-height:1.45;color:#c2d0e3}
+.node-index{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#20bd8326;color:#65e6b5;font-size:10px;font-weight:900}
+.model-node button{margin-top:10px;border:1px solid #ffffff32;border-radius:7px;padding:7px 9px;color:#eafff6;background:#ffffff0c;font-size:10px;font-weight:800;cursor:pointer}
+.model-node button:hover{background:#20bd8330;border-color:#20bd83}
+.node-analytics{left:2%;top:28px}.node-admin{right:2%;top:28px}.node-corporate{left:50%;bottom:8px;transform:translateX(-50%)}
+.executive-foot{padding-top:12px;border-top:1px solid #ffffff18;letter-spacing:.4px;text-transform:none;font-weight:700}
+.status-dot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#20bd83;box-shadow:0 0 0 4px #20bd8325}
+.finance-ring-layout{display:flex;align-items:center;gap:20px;margin:4px 0 14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f8fafd}
+.finance-ring{width:132px;height:132px;flex:none;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#20bd83 0deg 0deg,#e4a64a 0deg 0deg,#e8edf4 0deg 360deg);position:relative}
+.finance-ring:before{content:"";position:absolute;inset:13px;border-radius:50%;background:#fff}
+.finance-ring-center{position:relative;z-index:1;text-align:center;max-width:100px}
+.finance-ring-center strong,.finance-ring-center span{display:block}
+.finance-ring-center strong{font-size:13px;color:var(--navy);overflow-wrap:anywhere}
+.finance-ring-center span{font-size:9px;color:var(--muted);margin-top:4px}
+.finance-ring-legend{flex:1;min-width:0;display:grid;gap:13px}
+.finance-ring-legend div{display:grid;grid-template-columns:10px 1fr;gap:4px 8px;align-items:center}
+.finance-ring-legend i{width:9px;height:9px;border-radius:3px;grid-row:span 2}
+.finance-ring-legend span{font-size:11px;color:var(--muted)}
+.finance-ring-legend strong{font-size:13px;color:var(--navy);overflow-wrap:anywhere}
+@media(max-width:700px){.executive-unified{padding:14px 12px}.executive-core{height:auto;min-height:490px;display:flex;flex-direction:column;gap:12px;padding:12px 0}.core-orbit{display:none}.core-center{width:118px;height:118px;order:0;margin-bottom:3px}.core-center strong{font-size:22px}.model-node{position:relative;inset:auto;transform:none;width:min(100%,320px);order:1}.node-corporate{left:auto;bottom:auto;transform:none}.executive-foot{font-size:8px}.finance-ring-layout{gap:12px}.finance-ring{width:112px;height:112px}.finance-ring:before{inset:11px}}
