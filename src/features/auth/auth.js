@@ -68,10 +68,11 @@ async function getAccountState(userId) {
   if (!profile) return { kind: "profile_missing" };
   if (profile.role === "fondateur") return { kind: "founder", profile };
 
-  const { data: membership, error: membershipError } = await supabase
+  const { data: membershipRows, error: membershipError } = await supabase
     .from("membres_entreprises").select("entreprise_id,role,statut")
-    .eq("user_id", userId).order("created_at", { ascending: true }).limit(1).maybeSingle();
+    .eq("user_id", userId).order("created_at", { ascending: true }).limit(50);
   if (membershipError) throw membershipError;
+  const membership = (membershipRows || []).find(row => row.statut === "actif") || (membershipRows || [])[0] || null;
 
   if (membership) {
     if (membership.statut !== "actif") return { kind: "company_suspended", profile, membership };
