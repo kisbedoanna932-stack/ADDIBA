@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v3";
+const CACHE_NAME = "addiba-shell-v4";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -28,8 +28,6 @@ const CORE_FILES = [
   "./src/features/company/company.js",
   "./icons/addiba-192.svg",
   "./icons/addiba-512.svg",
-  "./icons/addiba-192.png",
-  "./icons/addiba-512.png"
 ];
 
 self.addEventListener("install", (event) => {

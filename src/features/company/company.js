@@ -96,9 +96,11 @@ async function loadContext() {
       .select("id,nom,secteur,pays,ville,adresse,email,telephone,description,statut,created_by")
       .in("id", ids);
     if (companyError) throw companyError;
-    companies = companyRows || [];
+    companies = (companyRows || []).filter(row => row.statut === "approuvee");
     if (!companies.length) {
-      say("Aucune entreprise approuvée n’est accessible avec ce compte. Contactez le fondateur ADDIBA.");
+      const pending = (companyRows || []).some(row => row.statut === "en_attente");
+      if (pending) location.replace("demande-attente.html");
+      else say("Aucune entreprise approuvée n’est accessible avec ce compte. Contactez le fondateur ADDIBA.");
       return false;
     }
     currentCompany = companies[0];
@@ -258,7 +260,7 @@ async function loadDocuments() {
   const {data,error}=await supabase.from("documents").select("id,nom,description,storage_path,type_mime,taille_octets,uploaded_by,visibilite,created_at")
     .eq("entreprise_id",currentCompany.id).order("created_at",{ascending:false}).limit(100);
   if(error)throw error;
-  $("#company-documents-list").innerHTML=data.length?'<table><thead><tr><th>Document</th><th>Visibilité</th><th>Taille</th><th>Date</th><th>Accès</th></tr></thead><tbody>'+data.map(row=>'<tr><td><strong>'+esc(row.nom)+'</strong><br><small>'+esc(row.description||"")+'</small></td><td>'+esc(row.visibilite)+'</td><td>'+esc(row.taille_octets?Math.round(row.taille_octets/1024)+" Ko":"—")+'</td><td>'+new Date(row.created_at).toLocaleDateString("fr-FR")+'</td><td>'+(row.uploaded_by===currentUser.id?'<button class="company-secondary" data-document="'+esc(row.storage_path)+'">Ouvrir</button>':'<span>Partagé · accès fichier limité</span>')+'</td></tr>').join("")+'</tbody></table>':'<div class="company-empty">Aucun document disponible.</div>';
+  $("#company-documents-list").innerHTML=data.length?'<table><thead><tr><th>Document</th><th>Visibilité</th><th>Taille</th><th>Date</th><th>Accès</th></tr></thead><tbody>'+data.map(row=>'<tr><td><strong>'+esc(row.nom)+'</strong><br><small>'+esc(row.description||"")+'</small></td><td>'+esc(row.visibilite)+'</td><td>'+esc(row.taille_octets?Math.round(row.taille_octets/1024)+" Ko":"—")+'</td><td>'+new Date(row.created_at).toLocaleDateString("fr-FR")+'</td><td>'+'<button class="company-secondary" data-document="'+esc(row.storage_path)+'">Ouvrir</button>'+'</td></tr>').join("")+'</tbody></table>':'<div class="company-empty">Aucun document disponible.</div>';
   $("#company-documents-list").querySelectorAll("[data-document]").forEach(button=>button.addEventListener("click",async()=>{const {data:link,error:linkError}=await supabase.storage.from("addiba-documents").createSignedUrl(button.dataset.document,60);if(linkError)return fail(linkError);window.open(link.signedUrl,"_blank","noopener");}));
 }
 $("#company-document-form").addEventListener("submit",async event=>{
