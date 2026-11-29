@@ -89,3 +89,12 @@ body{background:linear-gradient(135deg,#f3f6fb 0%,#edf2f8 100%)}
 
 /* Accès direct au site public depuis toutes les vues du fondateur */
 .topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}.topbar-home{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 13px;border:1px solid #cbd7e5;border-radius:9px;background:#fff;color:var(--navy);text-decoration:none;font-size:12px;font-weight:800;transition:background .2s,border-color .2s}.topbar-home:hover{background:#eaf8f1;border-color:var(--green)}@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column}.topbar-actions{width:100%;justify-content:space-between}.topbar-home{flex:1}.user-chip{white-space:nowrap}}
+
+/* Tableau financier : graphique à gauche, cercle à droite */
+.finance-dashboard-layout{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:18px;align-items:center}
+.finance-dashboard-main{min-width:0}
+.finance-ring-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;min-height:210px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#f8fafd}
+.finance-ring-side .finance-ring{width:148px;height:148px}
+.finance-ring-side .finance-ring:before{inset:14px}
+.finance-ring-side .finance-ring-legend{width:100%}
+@media(max-width:700px){.finance-dashboard-layout{grid-template-columns:1fr}.finance-ring-side{grid-row:1;min-height:0;flex-direction:row;align-items:center;gap:18px}.finance-ring-side .finance-ring{width:118px;height:118px;flex:none}.finance-ring-side .finance-ring:before{inset:11px}.finance-ring-side .finance-ring-legend{max-width:220px}}
