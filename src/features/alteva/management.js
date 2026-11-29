@@ -7,6 +7,7 @@ let requests = [];
 let messages = [];
 let clients = [];
 let clientProfiles = new Map();
+let clientManagement = new Map();
 
 let founderUser = null;
 
@@ -42,6 +43,8 @@ async function init() {
   $("#refresh").addEventListener("click",load);
   $("#filter").addEventListener("change",render);
   $("#client-search").addEventListener("input",renderClients);
+  $("#client-status-filter").addEventListener("change",renderClients);
+  $("#client-country-filter").addEventListener("change",renderClients);
   $("#search").addEventListener("input",render);
   await load();
 }
@@ -63,6 +66,13 @@ async function load() {
     if (extended.error) { console.error("Profils ALTEVA",extended.error); say("Les demandes sont chargées, mais les profils détaillés ne sont pas tous accessibles.",true); }
     else (extended.data || []).forEach(item=>clientProfiles.set(item.user_id,item));
   }
+  if (accountIds.length) {
+    const managed = await supabase.from("alteva_gestion_clients")
+      .select("user_id,statut_relation,note_privee")
+      .in("user_id",accountIds);
+    if (managed.error) { console.error("Suivi privé ALTEVA",managed.error); say("Les profils sont chargés, mais le suivi privé est indisponible.",true); }
+    else clientManagement = new Map((managed.data || []).map(item=>[item.user_id,item]));
+  } else clientManagement = new Map();
   if (requests.length) {
     const {data:messageRows,error:messageError} = await supabase.from("alteva_messages")
       .select("id,demande_id,message,created_at")
@@ -101,11 +111,25 @@ function renderClients() {
   const target = $("#clients-list");
   if (!target) return;
   const term = ($("#client-search")?.value || "").trim().toLocaleLowerCase("fr");
+  const statusFilter = $("#client-status-filter")?.value || "";
+  const countryFilter = $("#client-country-filter")?.value || "";
   const filtered = clients.filter(client => {
     const profile = client.userId ? clientProfiles.get(client.userId) : null;
-    return !term || [profile?.nom_contact,client.name,client.email,profile?.organisation,client.organization,profile?.pays,client.country]
-      .some(v=>String(v||"").toLocaleLowerCase("fr").includes(term));
+    const managed = client.userId ? clientManagement.get(client.userId) : null;
+    const country = profile?.pays || client.country || "";
+    const relation = managed?.statut_relation || "prospect";
+    return (!statusFilter || relation === statusFilter) &&
+      (!countryFilter || country === countryFilter) &&
+      (!term || [profile?.nom_contact,client.name,client.email,profile?.organisation,client.organization,country]
+      .some(v=>String(v||"").toLocaleLowerCase("fr").includes(term)));
   });
+  const countrySelect = $("#client-country-filter");
+  if (countrySelect) {
+    const selectedCountry = countrySelect.value;
+    const countries = [...new Set(clients.map(c => (c.userId ? clientProfiles.get(c.userId)?.pays : null) || c.country).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
+    countrySelect.innerHTML = '<option value="">Tous les pays</option>' + countries.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
+    countrySelect.value = countries.includes(selectedCountry) ? selectedCountry : "";
+  }
   $("#client-count").textContent = clients.length;
   if (!filtered.length) { target.innerHTML = '<div class="empty">Aucun client ne correspond à cette recherche.</div>'; return; }
   target.innerHTML = filtered.map(client => {
@@ -116,7 +140,9 @@ function renderClients() {
     const country = extended?.pays || client.country || "Pays non renseigné";
     const language = extended?.langue_preferee || "—";
     const timezone = extended?.fuseau_horaire || "—";
-    const relation = extended?.statut_relation || "prospect";
+    const managed = client.userId ? clientManagement.get(client.userId) : null;
+    const relation = managed?.statut_relation || "prospect";
+    const privateNote = managed?.note_privee || "";
     const relationLabel = ({prospect:"Prospect",actif:"Client actif",inactif:"Inactif"})[relation] || relation;
     const profileFields = [
       ["Type de profil", extended?.type_client === "entreprise" ? "Entreprise" : extended?.type_client === "particulier" ? "Particulier" : "Non renseigné"],
@@ -143,9 +169,11 @@ function renderClients() {
       '<button type="button" class="client-open" data-client-key="'+esc(client.key)+'" aria-expanded="false">Consulter la fiche</button>'+
       '</article><section class="client-profile-panel" data-profile-key="'+esc(client.key)+'" hidden>'+
       '<h3>Profil complet du client</h3><div class="profile-grid">'+profileHtml+'</div>'+
+      '<section class="crm-private"><h3>Suivi interne confidentiel</h3><form class="client-crm-form" data-user-id="'+esc(client.userId || "")+'"><label>Statut relationnel</label><select name="statut_relation"><option value="prospect" '+(relation==="prospect"?"selected":"")+'>Prospect</option><option value="actif" '+(relation==="actif"?"selected":"")+'>Client actif</option><option value="inactif" '+(relation==="inactif"?"selected":"")+'>Inactif</option></select><label>Notes privées du fondateur</label><textarea name="note_privee" maxlength="5000" placeholder="Notes de suivi confidentielles…">'+esc(privateNote)+'</textarea><button class="save" type="submit" '+(!client.userId?'disabled':'')+'>Enregistrer le suivi</button>'+(client.userId?'':'<small>Un compte client est nécessaire pour enregistrer ce suivi.</small>')+'</form></section>'+
       '<div class="history-title"><h3>Historique des demandes et échanges</h3><span>'+client.requests.length+' demande(s)</span></div>'+
       '<div class="client-history">'+historyHtml+'</div></section></div>';
   }).join("");
+  target.querySelectorAll(".client-crm-form[data-user-id]").forEach(form => form.addEventListener("submit", saveClientCrm));
   target.querySelectorAll(".client-open").forEach(button => button.addEventListener("click", () => {
     const panel = [...target.querySelectorAll(".client-profile-panel")].find(item=>item.dataset.profileKey===button.dataset.clientKey);
     if (!panel) return;
@@ -188,6 +216,34 @@ function render() {
   </article>`).join("");
   list.querySelectorAll("form.manage[data-id]").forEach(form => form.addEventListener("submit",save));
   list.querySelectorAll("form.client-message-form[data-id]").forEach(form => form.addEventListener("submit",sendClientMessage));
+}
+async function saveClientCrm(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const userId = form.dataset.userId;
+  const button = form.querySelector("button");
+  if (!userId) return;
+  button.disabled = true;
+  try {
+    const values = new FormData(form);
+    const payload = {
+      user_id:userId,
+      statut_relation:String(values.get("statut_relation")),
+      note_privee:String(values.get("note_privee") || "").trim() || null,
+      created_by:founderUser.id,
+      updated_by:founderUser.id,
+      updated_at:new Date().toISOString()
+    };
+    const {error} = await supabase.from("alteva_gestion_clients").upsert(payload,{onConflict:"user_id"});
+    if (error) throw error;
+    say("Le suivi confidentiel du client a été enregistré.");
+    await load();
+  } catch(error) {
+    console.error(error);
+    say("Enregistrement du suivi impossible. Vérifie les autorisations et la connexion.",true);
+  } finally {
+    button.disabled = false;
+  }
 }
 async function sendClientMessage(event) {
   event.preventDefault();
