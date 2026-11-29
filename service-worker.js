@@ -22,7 +22,9 @@ const CORE_FILES = [
   "./src/features/projects/projects.css",
   "./src/features/founder/founder.css",
   "./icons/addiba-192.svg",
-  "./icons/addiba-512.svg"
+  "./icons/addiba-512.svg",
+  "./icons/addiba-192.png",
+  "./icons/addiba-512.png"
 ];
 
 self.addEventListener("install", (event) => {
