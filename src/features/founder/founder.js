@@ -85,4 +85,5 @@ async function loadSecurity(){
  const {data:{session},error:se}=await supabase.auth.getSession();if(se)throw se;
  $("#security-content").innerHTML='<div class="security-grid"><article class="info-card"><span>Authentification</span><strong class="status-online">Active</strong><small>Compte : '+esc(user?.email||"—")+'</small></article><article class="info-card"><span>Rôle applicatif</span><strong>Fondateur</strong><small>Le rôle est vérifié depuis la table profils à l’ouverture de cet espace.</small></article><article class="info-card"><span>Jeton de session</span><strong>'+(session?.access_token?"Présent":"Absent")+'</strong><small>Ne partagez jamais vos jetons ni vos clés secrètes.</small></article></div><div class="security-note"><strong>Contrôles à maintenir</strong><ul><li>Conserver les politiques RLS activées sur les tables exposées.</li><li>Ne jamais placer une clé service_role dans le navigateur.</li><li>Protéger le compte fondateur avec un mot de passe unique et la MFA si elle est activée sur le projet.</li><li>Vérifier régulièrement les politiques d’accès et les journaux Auth dans le tableau de bord Supabase.</li></ul><p>Cette page ne prétend pas afficher l’historique complet des connexions : celui-ci doit être consulté dans les journaux Auth de Supabase.</p></div>';
 }
-\ninit().catch(fail);
+
+init().catch(fail);
