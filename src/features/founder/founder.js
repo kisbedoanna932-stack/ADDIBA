@@ -31,7 +31,7 @@ async function loadOverview(){
   supabase.from("transactions_financieres").select("id,libelle,type,montant,date_operation,created_at").order("date_operation",{ascending:false}).limit(500),
   supabase.from("employes").select("id"),
   supabase.from("documents").select("id"),
-  supabase.from("messages_contact").select("id").eq("statut","nouveau")
+  supabase.from("messages_contact").select("id").eq("statut","non_lu")
  ]);
  for(const r of [c,b,p,t,e,d,msg])if(r.error)throw r.error;
  const pending=c.data.filter(x=>x.statut==="en_attente");
