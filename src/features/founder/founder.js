@@ -16,7 +16,12 @@ async function init(){
  bindNav(); bindPeopleForms({ founderId, say, fail }); await loadOverview();
 }
 function bindNav(){
- document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>openView(b.dataset.view)));
+ const sidebar=document.querySelector(".sidebar");
+ const menuToggle=$("#sidebar-toggle");
+ const closeMobileMenu=()=>{if(!sidebar||!menuToggle)return;sidebar.classList.remove("is-open");menuToggle.setAttribute("aria-expanded","false");menuToggle.querySelector(".toggle-icon").textContent="☰";};
+ menuToggle?.addEventListener("click",()=>{const open=sidebar.classList.toggle("is-open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.querySelector(".toggle-icon").textContent=open?"×":"☰";});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMobileMenu();});
+ document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{openView(b.dataset.view);closeMobileMenu();}));
  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>openView(b.dataset.go)));
  document.querySelectorAll("[data-refresh]").forEach(b=>b.addEventListener("click",()=>loadView(b.dataset.refresh)));
  $("#logout-button").addEventListener("click",async()=>{await supabase.auth.signOut();location.href="connexion.html";});
