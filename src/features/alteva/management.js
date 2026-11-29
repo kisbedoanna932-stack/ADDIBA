@@ -101,7 +101,11 @@ function renderClients() {
   const target = $("#clients-list");
   if (!target) return;
   const term = ($("#client-search")?.value || "").trim().toLocaleLowerCase("fr");
-  const filtered = clients.filter(client => !term || [client.name,client.email,client.organization,client.country].some(v=>String(v||"").toLocaleLowerCase("fr").includes(term)));
+  const filtered = clients.filter(client => {
+    const profile = client.userId ? clientProfiles.get(client.userId) : null;
+    return !term || [profile?.nom_contact,client.name,client.email,profile?.organisation,client.organization,profile?.pays,client.country]
+      .some(v=>String(v||"").toLocaleLowerCase("fr").includes(term));
+  });
   $("#client-count").textContent = clients.length;
   if (!filtered.length) { target.innerHTML = '<div class="empty">Aucun client ne correspond à cette recherche.</div>'; return; }
   target.innerHTML = filtered.map(client => {
@@ -114,16 +118,41 @@ function renderClients() {
     const timezone = extended?.fuseau_horaire || "—";
     const relation = extended?.statut_relation || "prospect";
     const relationLabel = ({prospect:"Prospect",actif:"Client actif",inactif:"Inactif"})[relation] || relation;
-    return '<article class="client-row client-row-detail">' +
-      '<div><strong>' + esc(name) + '</strong><div class="client-sub">' + esc(client.email) + '</div><div class="client-sub">' + esc(organization) + ' · ' + esc(country) + '</div><div class="client-sub">' + esc(phone) + ' · Langue : ' + esc(language) + ' · Fuseau : ' + esc(timezone) + '</div><span class="client-relation ' + esc(relation) + '">' + esc(relationLabel) + '</span></div>' +
-      '<div class="client-stats"><strong>' + client.requests.length + '</strong><span>demande(s)</span><small>Dernière : ' + date(client.latest.created_at) + '</small></div>' +
-      '<button type="button" class="client-open" data-email="' + esc(client.email) + '">Voir les demandes</button>' +
-    '</article>';
+    const profileFields = [
+      ["Type de profil", extended?.type_client === "entreprise" ? "Entreprise" : extended?.type_client === "particulier" ? "Particulier" : "Non renseigné"],
+      ["Nom du contact", name], ["Organisation", organization], ["E-mail", client.email],
+      ["Téléphone", phone], ["Pays", country], ["Langue préférée", language],
+      ["Fuseau horaire", timezone], ["Site web", extended?.site_web],
+      ["Adresse", extended?.adresse], ["Ville", extended?.ville],
+      ["Région / province", extended?.region], ["Code postal", extended?.code_postal]
+    ];
+    const profileHtml = profileFields.map(([label,value]) =>
+      '<div class="profile-field"><span>'+esc(label)+'</span><strong>'+esc(value || "Non renseigné")+'</strong></div>'
+    ).join("");
+    const historyHtml = client.requests.map(request => {
+      const requestMessages = messages.filter(message=>message.demande_id===request.id);
+      return '<article class="history-item"><div class="history-head"><strong>'+esc(request.reference)+'</strong><span class="pill '+esc(request.statut)+'">'+esc(labels[request.statut]||request.statut)+'</span></div>'+
+        '<div class="client-sub">'+date(request.created_at)+' · '+esc(types[request.type_demande]||request.type_demande)+' · '+esc(domains[request.domaine]||request.domaine)+'</div>'+
+        '<p>'+esc(request.description)+'</p><div class="history-messages"><strong>Échanges avec ALTEVA</strong>'+
+        (requestMessages.length ? requestMessages.map(message=>'<div class="history-message"><p>'+esc(message.message)+'</p><small>'+date(message.created_at)+'</small></div>').join("") : '<p class="client-sub">Aucun message enregistré pour cette demande.</p>')+
+        '</div></article>';
+    }).join("");
+    return '<div class="client-card-wrap"><article class="client-row client-row-detail">'+
+      '<div><strong>'+esc(name)+'</strong><div class="client-sub">'+esc(client.email)+'</div><div class="client-sub">'+esc(organization)+' · '+esc(country)+'</div><div class="client-sub">'+esc(phone)+' · Langue : '+esc(language)+' · Fuseau : '+esc(timezone)+'</div><span class="client-relation '+esc(relation)+'">'+esc(relationLabel)+'</span></div>'+
+      '<div class="client-stats"><strong>'+client.requests.length+'</strong><span>demande(s)</span><small>Dernière : '+date(client.latest.created_at)+'</small></div>'+
+      '<button type="button" class="client-open" data-client-key="'+esc(client.key)+'" aria-expanded="false">Consulter la fiche</button>'+
+      '</article><section class="client-profile-panel" data-profile-key="'+esc(client.key)+'" hidden>'+
+      '<h3>Profil complet du client</h3><div class="profile-grid">'+profileHtml+'</div>'+
+      '<div class="history-title"><h3>Historique des demandes et échanges</h3><span>'+client.requests.length+' demande(s)</span></div>'+
+      '<div class="client-history">'+historyHtml+'</div></section></div>';
   }).join("");
   target.querySelectorAll(".client-open").forEach(button => button.addEventListener("click", () => {
-    $("#search").value = button.dataset.email || "";
-    render();
-    $("#requests").scrollIntoView({behavior:"smooth",block:"start"});
+    const panel = [...target.querySelectorAll(".client-profile-panel")].find(item=>item.dataset.profileKey===button.dataset.clientKey);
+    if (!panel) return;
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    button.setAttribute("aria-expanded",String(opening));
+    button.textContent = opening ? "Fermer la fiche" : "Consulter la fiche";
   }));
 }
 function render() {
