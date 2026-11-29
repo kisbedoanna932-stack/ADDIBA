@@ -64,6 +64,8 @@
     }
     .main-nav a:hover,
     .main-nav a:focus-visible { color: var(--orange); }
+    .market-menu-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff10;color:#fff;font-size:21px;cursor:pointer}
+    .market-menu-toggle:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
     .hero {
       color: var(--white);
@@ -202,8 +204,12 @@
       .feature-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 650px) {
-      .header-inner { justify-content: center; }
-      .main-nav { justify-content: center; gap: 12px 16px; }
+      .header-inner { justify-content: space-between; gap:12px; }
+      .market-menu-toggle{display:inline-flex}
+      .main-nav { display:none; flex:0 0 100%; width:100%; flex-direction:column; align-items:stretch; gap:0; padding-top:8px; }
+      .main-nav.is-open{display:flex}
+      .main-nav a{min-height:44px;display:flex;align-items:center;padding:9px 12px;border-radius:8px}
+      .main-nav a:hover{background:#ffffff12}
       .hero { padding: 72px 0; }
       .hero-copy { font-size: 16px; }
       section { padding: 56px 0; }
@@ -229,7 +235,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="#accueil" aria-label="ZAAMARKET, accueil">ZAA<span>MARKET</span></a>
-      <nav class="main-nav" aria-label="Navigation principale">
+      <button class="market-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="zaamarket-navigation">☰</button>
+      <nav class="main-nav" id="zaamarket-navigation" aria-label="Navigation principale">
         <a href="#accueil">Accueil</a>
         <a href="#apropos">À propos</a>
         <a href="#categories">Catégories</a>
@@ -359,6 +366,7 @@
       <p>© 2026 ZAAMARKET. Une marque du groupe <a href="index.html">ADDIBA</a>.</p>
     </div>
   </footer>
+<script>(()=>{const b=document.querySelector(".market-menu-toggle"),n=document.querySelector("#zaamarket-navigation");if(!b||!n)return;const close=()=>{n.classList.remove("is-open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Ouvrir le menu");b.textContent="☰"};b.addEventListener("click",()=>{const open=n.classList.toggle("is-open");b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");b.textContent=open?"×":"☰"});n.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape")close()})})();</script>
 <script src="./src/pwa/addiba-pwa.js" defer></script>
 </body>
 </html>
