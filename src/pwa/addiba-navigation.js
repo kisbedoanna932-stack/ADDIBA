@@ -61,7 +61,7 @@
     loadStyle("addiba-brand-polish.css");
 
     const header = document.querySelector("body > header, body > .site-header");
-    if (!header || PRIVATE.has(page)) return;
+    if (!header || (PRIVATE.has(page) && brand !== "ALTEVA" && brand !== "TURINEX")) return;
 
     header.classList.add("addiba-global-header");
     const container = header.querySelector(":scope > .wrap.nav, :scope > .nav, :scope > .container, :scope > .header-inner")
