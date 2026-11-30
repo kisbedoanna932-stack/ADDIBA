@@ -107,3 +107,17 @@ body.zaamarket-page :focus-visible {
     background: rgba(245, 166, 35, .10) !important;
   }
 }
+
+
+/* Correctif final : la charte ADDIBA prévaut sur les anciens thèmes de marque. */
+body.zaamarket-page{--zaa-orange:#20bd83;--zaa-light:#20bd83;background:#f5f7fb!important}
+body.zaamarket-page header,body.zaamarket-page .site-header{background:#101f3c!important;border-color:rgba(255,255,255,.12)!important}
+body.zaamarket-page .site-footer,body.zaamarket-page footer{background:#101f3c!important;color:#dce5f3!important}
+body.zaamarket-page header .market-menu-toggle,body.zaamarket-page header .toggle,body.zaamarket-page header #menuToggle{color:#20bd83!important;border-color:rgba(32,189,131,.6)!important;background:rgba(32,189,131,.08)!important}
+body.zaamarket-page header nav.is-open,body.zaamarket-page header nav.open{background:#101f3c!important}
+body.zaamarket-page header nav a[aria-current="page"],body.zaamarket-page header nav a.is-current{color:#20bd83!important}
+body.turinex-page{--layout-green:#20bd83!important;--layout-orange:#20bd83!important}
+body.turinex-page .logo>span,body.turinex-page header nav a[aria-current="page"]{color:#20bd83!important}
+body.turinex-page .eyebrow{color:#8de8c4!important}
+body.turinex-page .btn:not(.secondary):not(.alt){background:#20bd83!important;color:#082b20!important}
+body.turinex-page .card-icon,body.turinex-page .icon{background:#e6f8f1!important;color:#087c57!important}
