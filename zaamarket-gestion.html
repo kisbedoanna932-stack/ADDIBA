@@ -267,5 +267,5 @@ $("bulkImportButton").addEventListener("click",async()=>{
 $("refreshButton").addEventListener("click",async()=>{const b=$("refreshButton");b.disabled=true;b.textContent="Actualisation…";try{await loadProducts();message("Catalogue actualisé.","success")}catch(e){message(e.message||"Erreur de chargement.","error")}finally{b.disabled=false;b.textContent="Actualiser"}});
 try{if(await authorize()){await loadCategories();await loadProducts()}}catch(e){console.error(e);message(e.message||"Initialisation impossible.","error")}
 </script>
-<script src="./src/pwa/addiba-navigation.js" defer></script>
+<script src="./src/pwa/addiba-navigation.js?v=20261130-menu-5" defer></script>
 </body></html>
