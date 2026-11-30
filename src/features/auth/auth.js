@@ -254,10 +254,30 @@ if (loginForm) {
       if (error) throw error;
 
       const requestedNext = new URLSearchParams(window.location.search).get("next");
-      const allowedAltevaReturn = /^alteva-outils\.html\?outil=(developpement_web|applications_mobiles|intelligence_artificielle|cybersecurite|transformation_numerique|recherche_innovation)$/.test(requestedNext || "");
-      if (allowedAltevaReturn) {
-        window.location.href = requestedNext;
-        return;
+      // Ne reprendre qu'une destination interne explicitement autorisée.
+      // Le paramètre de version utilisé pour le cache reste compatible.
+      if (requestedNext) {
+        try {
+          const destination = new URL(requestedNext, window.location.href);
+          const allowedTools = new Set([
+            "developpement_web",
+            "applications_mobiles",
+            "intelligence_artificielle",
+            "cybersecurite",
+            "transformation_numerique",
+            "recherche_innovation"
+          ]);
+          const safeAltevaDestination =
+            destination.origin === window.location.origin &&
+            destination.pathname === "/alteva-outils.html" &&
+            allowedTools.has(destination.searchParams.get("outil"));
+          if (safeAltevaDestination) {
+            window.location.assign(destination.pathname + destination.search);
+            return;
+          }
+        } catch {
+          // Une destination mal formée ne doit pas interrompre la connexion.
+        }
       }
 
       const state = await getAccountState(data.user.id);

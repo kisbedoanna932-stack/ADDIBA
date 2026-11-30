@@ -1,0 +1,26 @@
+name: ADDIBA quality checks
+# Contrôles statiques sans accès aux secrets ni à la base de production.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier les références HTML locales
+        run: node scripts/audit-static.mjs
+      - name: Vérifier la syntaxe JavaScript
+        run: node scripts/check-js-syntax.mjs

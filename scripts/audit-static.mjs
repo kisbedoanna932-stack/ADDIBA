@@ -33,7 +33,8 @@ for (const file of htmlFiles) {
   }
   for (const match of source.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
     let target = match[1].trim();
-    if (!target || target.startsWith("#") || ignoredSchemes.test(target)) continue;
+    // Les attributs construits dynamiquement dans un template literal ne sont pas des chemins statiques.
+    if (!target || target.includes("${") || target.startsWith("#") || ignoredSchemes.test(target)) continue;
     try { target = decodeURIComponent(target); } catch {}
     target = target.split(/[?#]/, 1)[0];
     if (!target) continue;
