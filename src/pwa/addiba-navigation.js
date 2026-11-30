@@ -114,6 +114,11 @@
       nav.setAttribute("aria-hidden", "true");
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Ouvrir le menu");
+      if (window.innerWidth <= 1100) {
+        nav.style.setProperty("display", "none", "important");
+      } else {
+        nav.style.removeProperty("display");
+      }
       if (restoreFocus) toggle.focus();
     };
 
@@ -126,6 +131,10 @@
         const opening = toggle.getAttribute("aria-expanded") !== "true";
         if (opening) {
           nav.classList.add("is-open", "open");
+          nav.style.setProperty("display", "flex", "important");
+          nav.style.setProperty("visibility", "visible", "important");
+          nav.style.setProperty("opacity", "1", "important");
+          nav.style.setProperty("pointer-events", "auto", "important");
           toggle.setAttribute("aria-expanded", "true");
           nav.setAttribute("aria-hidden", "false");
           toggle.setAttribute("aria-label", "Fermer le menu");
@@ -149,6 +158,9 @@
 
       window.addEventListener("resize", () => {
         if (window.matchMedia("(min-width: 1101px)").matches) close();
+        else if (toggle.getAttribute("aria-expanded") === "true") {
+          nav.style.setProperty("display", "flex", "important");
+        }
       });
     }
   }
