@@ -269,6 +269,7 @@
         setImportant(inner, "gap", "0 12px");
         setImportant(inner, "width", "min(1160px,90%)");
         setImportant(inner, "height", "100%");
+        setImportant(inner, "min-height", "76px");
         setImportant(inner, "min-height", "0");
         setImportant(inner, "margin", "0 auto");
         setImportant(logo, "display", "inline-flex");
@@ -289,13 +290,13 @@
         setImportant(nav, "position", "static");
         setImportant(nav, "inset", "auto");
         setImportant(nav, "display", "flex");
-        setImportant(nav, "flex", "0 0 100%");
+        setImportant(nav, "flex", "0 0 calc(100% - 90px)");
         setImportant(nav, "flex-direction", "column");
         setImportant(nav, "align-items", "stretch");
         setImportant(nav, "justify-content", "flex-start");
         setImportant(nav, "width", "100%");
-        setImportant(nav, "height", "calc(100% - 76px)");
-        setImportant(nav, "max-height", "calc(100% - 76px)");
+        setImportant(nav, "height", "calc(100% - 90px)");
+        setImportant(nav, "max-height", "calc(100% - 90px)");
         setImportant(nav, "min-height", "0");
         setImportant(nav, "margin", "14px 0 0");
         setImportant(nav, "padding", "18px 0 28px");
