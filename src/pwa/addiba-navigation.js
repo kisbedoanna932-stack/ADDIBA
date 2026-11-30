@@ -48,13 +48,17 @@
     : page.startsWith("turinex-") || page === "turinex.html" ? "TURINEX" : null;
 
   function loadStyle(path) {
-    const versionedHref = "./src/pwa/" + path +
-      (path === "zaamarket-addiba-theme.css" ? "?v=20261130-5" : "");
+    const versions = {
+      "addiba-navigation.css": "20261130-menu-2",
+      "addiba-mobile.css": "20261130-menu-2",
+      "addiba-brand-polish.css": "20261130-menu-2",
+      "zaamarket-addiba-theme.css": "20261130-5"
+    };
+    const versionedHref = "./src/pwa/" + path + (versions[path] ? "?v=" + versions[path] : "");
     const existing = [...document.querySelectorAll('link[rel="stylesheet"]')]
       .find(link => link.getAttribute("href")?.includes(path));
     if (existing) {
-      if (path === "zaamarket-addiba-theme.css" &&
-          !existing.getAttribute("href")?.includes("v=20261130-5")) {
+      if (versions[path] && !existing.getAttribute("href")?.includes("v=" + versions[path])) {
         existing.setAttribute("href", versionedHref);
       }
       return;
@@ -73,6 +77,7 @@
       return;
     }
 
+    document.body.classList.toggle("addiba-brand-turinex", brand === "TURINEX");
     loadStyle("addiba-navigation.css");
     loadStyle("addiba-mobile.css");
     loadStyle("addiba-brand-polish.css");
@@ -126,6 +131,11 @@
     } else if (toggle.parentElement !== container) {
       container.insertBefore(toggle, nav);
     }
+
+    // Un seul contrôle de menu doit exister dans cet en-tête.
+    header.querySelectorAll(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle, .toggle").forEach(candidate => {
+      if (candidate !== toggle) candidate.remove();
+    });
 
     toggle.classList.add("addiba-global-toggle");
     toggle.type = "button";
