@@ -22,5 +22,7 @@ jobs:
           node-version: 22
       - name: Vérifier les références HTML locales
         run: node scripts/audit-static.mjs
+      - name: Vérifier que le script SQL d'audit reste strictement en lecture seule
+        run: node scripts/audit-supabase-sql.mjs
       - name: Vérifier la syntaxe JavaScript
         run: node scripts/check-js-syntax.mjs
