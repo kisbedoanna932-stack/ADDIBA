@@ -113,18 +113,32 @@ async function loadLogin(){
  $("#login-content").innerHTML='<article class="info-card"><span>Compte connecté</span><strong>'+esc(user?.email||"—")+'</strong><small>Identifiant : '+esc(user?.id||"—")+'</small></article><article class="info-card"><span>État de session</span><strong class="status-online">Session active</strong><small>Expiration estimée : '+esc(expiry)+'</small></article><article class="info-card"><span>Compte créé le</span><strong>'+esc(created)+'</strong><small>Authentification gérée par Supabase Auth</small></article>';
 }
 async function loadReports(){
- const [co,br,pr,em,tx]=await Promise.all([
+ const [co,br,pr,em]=await Promise.all([
   supabase.from("entreprises").select("id,statut"),
   supabase.from("marques").select("id,statut"),
   supabase.from("projets").select("id,statut,est_public"),
-  supabase.from("employes").select("id,statut"),
-  supabase.from("transactions_financieres").select("type,montant")
+  supabase.from("employes").select("id,statut")
  ]);
- for(const x of [co,br,pr,em,tx])if(x.error)throw x.error;
- const total=(type)=>tx.data.filter(x=>x.type===type).reduce((s,x)=>s+Number(x.montant||0),0);
+ for(const x of [co,br,pr,em])if(x.error)throw x.error;
+
+ // Les rapports financiers parcourent tout l'historique, sans dépendre de la limite
+ // implicite de lignes renvoyées par une seule requête PostgREST.
+ const pageSize=1000;let transactions=[];let from=0;
+ while(true){
+  const {data:page,error}=await supabase.from("transactions_financieres")
+   .select("type,montant")
+   .order("created_at",{ascending:true})
+   .range(from,from+pageSize-1);
+  if(error)throw error;
+  transactions=transactions.concat(page||[]);
+  if(!page||page.length<pageSize)break;
+  from+=pageSize;
+ }
+ const total=(type)=>transactions.filter(x=>x.type===type).reduce((s,x)=>s+Number(x.montant||0),0);
  const cards=[["Entreprises",co.data.length],["Marques actives",br.data.filter(x=>x.statut==="active").length],["Projets publics",pr.data.filter(x=>x.est_public).length],["Employés",em.data.length],["Revenus enregistrés",money(total("revenu"))],["Dépenses enregistrées",money(total("depense"))]];
- $("#reports-content").innerHTML='<div class="stats report-stats">'+cards.map(x=>'<article><span>'+esc(x[0])+'</span><strong>'+esc(x[1])+'</strong><small>Données actuellement enregistrées</small></article>').join("")+'</div><div class="empty">Ces indicateurs sont un aperçu de gestion et ne constituent pas des états financiers certifiés.</div>';
+ $("#reports-content").innerHTML='<div class="stats report-stats">'+cards.map(x=>'<article><span>'+esc(x[0])+'</span><strong>'+esc(x[1])+'</strong><small>Données actuellement enregistrées</small></article>').join("")+'</div><div class="empty">Rapport calculé à partir de '+transactions.length.toLocaleString("fr-FR")+' opérations financières. Ces indicateurs sont un aperçu de gestion et ne constituent pas des états financiers certifiés.</div>';
 }
+
 async function loadSecurity(){
  const {data:{user},error}=await supabase.auth.getUser();if(error)throw error;
  const {data:{session},error:se}=await supabase.auth.getSession();if(se)throw se;
