@@ -350,7 +350,7 @@ $("#company-document-form").addEventListener("submit", async event => {
     return say("Format non accepté. Utilisez PDF, Office, image, TXT ou CSV.");
 
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-  const objectPath = currentUser.id + "/" + crypto.randomUUID() + "-" + safeName;
+  const objectPath = currentCompany.id + "/" + crypto.randomUUID() + "-" + safeName;
   const button = form.querySelector('button[type="submit"]');
   setBusy(button, true, "Téléverser un document");
   let uploaded = false;
