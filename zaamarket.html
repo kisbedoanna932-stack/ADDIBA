@@ -8,8 +8,7 @@
   <title>ZAAMARKET | Le commerce sans frontières</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./src/pwa/addiba-mobile.css">\n  <link rel="stylesheet" href="./src/pwa/zaamarket-addiba-theme.css?v=20261130-4">
-  <style>
+  <link rel="stylesheet" href="./src/pwa/addiba-mobile.css">\n  <link rel="stylesheet" href="./src/pwa/zaamarket-addiba-theme.css?v=20261130-4">\n  <link rel="stylesheet" href="./src/pwa/zaamarket-home.css?v=20261130-1">\n  <style>
     :root {
       --zaa-navy:#101f3c;
       --zaa-blue:#1b365c;
@@ -120,7 +119,7 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
   </style>
 </head>
-<body class="zaamarket-page">
+<body class="zaamarket-page zaamarket-home-page">
   <header class="site-header">
     <div class="header-inner">
       <a class="logo" href="zaamarket.html" aria-label="ZAAMARKET, accueil">ZAA<span>MARKET</span></a>
@@ -139,71 +138,61 @@
   </header>
 
   <main>
-    <section class="zaa-hero" id="accueil">
-      <div class="zaa-container zaa-hero-content">
-        <p class="zaa-eyebrow">Une marque du groupe ADDIBA</p>
-        <h1>Le commerce <span>sans frontières.</span></h1>
-        <p class="zaa-hero-copy">Une marketplace pensée au Burkina Faso pour rapprocher progressivement les vendeurs et les acheteurs en Afrique de l’Ouest.</p>
-        <div class="zaa-actions">
-          <a class="zaa-button" href="zaamarket-categories.html">Explorer les catégories</a>
-          <a class="zaa-button zaa-button-secondary" href="zaamarket-vendeurs.html">Devenir vendeur</a>
+    <section class="home-hero">
+      <div class="home-wrap home-grid">
+        <div>
+          <p class="home-kicker">Une marque du groupe ADDIBA</p>
+          <h1>Le commerce <span>sans frontières.</span></h1>
+          <p class="home-lead">ZAAMARKET prépare une nouvelle expérience de découverte et de mise en relation entre vendeurs et acheteurs, en commençant au Burkina Faso avec une ambition tournée vers l’Afrique de l’Ouest.</p>
+          <div class="home-actions">
+            <a class="home-btn" href="zaamarket-categories.html">Découvrir les catégories</a>
+            <a class="home-btn alt" href="zaamarket-vendeurs.html">Devenir vendeur</a>
+          </div>
+          <p class="home-status">Projet en préparation · Lancement envisagé à partir de 2027</p>
         </div>
-        <p class="zaa-project-note">Projet en préparation · Lancement envisagé à partir de 2027</p>
+        <aside class="home-showcase" aria-label="Les univers ZAAMARKET">
+          <h2>Les univers ZAAMARKET · En préparation</h2>
+          <article><b>01 · Mode & vêtements</b><p>Des styles et essentiels pour le quotidien.</p></article>
+          <article><b>02 · Chaussures</b><p>Des modèles adaptés à différents usages.</p></article>
+          <article><b>03 · Beauté & cosmétiques</b><p>Un univers dédié aux produits de soin et de beauté.</p></article>
+          <article><b>04 · Accessoires téléphone</b><p>Des accessoires utiles pour les appareils mobiles.</p></article>
+        </aside>
       </div>
     </section>
-
-    <section class="zaa-section">
-      <div class="zaa-container">
-        <div class="zaa-section-heading">
-          <p class="zaa-eyebrow">Notre ambition</p>
-          <h2>Une nouvelle façon de découvrir le commerce</h2>
-          <p>ZAAMARKET veut rapprocher vendeurs et acheteurs grâce à une expérience de découverte simple, organisée et adaptée aux usages locaux.</p>
-        </div>
-        <div class="zaa-category-grid">
-          <a class="zaa-category-card" href="zaamarket-categories.html"><span class="zaa-category-number">01</span><h3>Vêtements</h3><p>Un univers dédié à l’habillement et aux styles du quotidien.</p><span class="zaa-category-link">Explorer →</span></a>
-          <a class="zaa-category-card" href="zaamarket-categories.html"><span class="zaa-category-number">02</span><h3>Chaussures</h3><p>Des modèles et des styles pour différents usages.</p><span class="zaa-category-link">Explorer →</span></a>
-          <a class="zaa-category-card" href="zaamarket-categories.html"><span class="zaa-category-number">03</span><h3>Cosmétiques</h3><p>Un espace consacré aux produits de beauté et de soin.</p><span class="zaa-category-link">Explorer →</span></a>
-          <a class="zaa-category-card" href="zaamarket-categories.html"><span class="zaa-category-number">04</span><h3>Accessoires téléphone</h3><p>Des accessoires utiles pour les appareils mobiles.</p><span class="zaa-category-link">Explorer →</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="zaa-section zaa-section-soft">
-      <div class="zaa-container zaa-approach-grid">
-        <div class="zaa-approach-copy">
-          <p class="zaa-eyebrow">Notre approche</p>
-          <h2>Une vision locale, une ambition régionale.</h2>
-          <p>Développée au sein du groupe ADDIBA, ZAAMARKET commence au Burkina Faso avec l’ambition de construire progressivement un espace de commerce adapté aux réalités de l’Afrique de l’Ouest.</p>
-          <div class="zaa-actions"><a class="zaa-button" href="zaamarket-approche.html">Découvrir notre approche</a></div>
-        </div>
-        <div class="zaa-approach-panel">
-          <h3>Les principes du projet</h3>
-          <ul class="zaa-approach-list">
-            <li>Un point de départ au Burkina Faso.</li>
-            <li>Une mise en relation progressive des vendeurs et des acheteurs.</li>
-            <li>Une expérience pensée pour les usages mobiles.</li>
-            <li>Une ambition de développement en Afrique de l’Ouest.</li>
-          </ul>
+    <section class="home-section">
+      <div class="home-wrap">
+        <div class="home-heading"><p class="home-kicker">Explorer ZAAMARKET</p><h2>Les univers qui vous rapprochent de l’essentiel</h2><p>Une organisation claire pour découvrir progressivement les catégories prévues sur la future marketplace.</p></div>
+        <div class="home-categories">
+          <a class="home-category" href="zaamarket-categories.html"><small>01</small><h3>Vêtements</h3><p>Habillement et styles du quotidien.</p></a>
+          <a class="home-category" href="zaamarket-categories.html"><small>02</small><h3>Chaussures</h3><p>Des modèles pour différents moments de vie.</p></a>
+          <a class="home-category" href="zaamarket-categories.html"><small>03</small><h3>Cosmétiques</h3><p>Beauté, soins et produits cosmétiques.</p></a>
+          <a class="home-category" href="zaamarket-categories.html"><small>04</small><h3>Accessoires téléphone</h3><p>Des accessoires pour accompagner vos appareils.</p></a>
         </div>
       </div>
     </section>
-
-    <section class="zaa-cta">
-      <div class="zaa-container">
-        <p class="zaa-eyebrow">L’écosystème ADDIBA</p>
-        <h2>ZAAMARKET, une marque portée par une vision commune.</h2>
-        <p>Découvrez le groupe ADDIBA et les autres initiatives qui composent son écosystème.</p>
-        <div class="zaa-actions">
-          <a class="zaa-button" href="index.html">Découvrir le groupe ADDIBA</a>
-          <a class="zaa-button zaa-button-secondary" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=Demande%20d'information%20-%20ZAAMARKET">Contacter ADDIBA</a>
+    <section class="home-section home-soft">
+      <div class="home-wrap">
+        <div class="home-heading"><p class="home-kicker">Notre engagement</p><h2>Une marketplace pensée pour les réalités locales</h2><p>Le projet se construit étape par étape, en tenant compte des besoins des vendeurs et des habitudes des acheteurs.</p></div>
+        <div class="home-three">
+          <article><h3>Une expérience simple</h3><p>Des catégories organisées et des informations faciles à consulter, avec une attention particulière portée à l’usage mobile.</p></article>
+          <article><h3>La place des vendeurs</h3><p>Un espace destiné aux vendeurs et partenaires, avec un parcours d’intégration progressif et encadré.</p></article>
+          <article><h3>Une ambition régionale</h3><p>Un point de départ au Burkina Faso et une vision de développement à l’échelle de l’Afrique de l’Ouest.</p></article>
         </div>
       </div>
     </section>
+    <section class="home-section">
+      <div class="home-wrap">
+        <div class="home-heading"><p class="home-kicker">Le projet, étape par étape</p><h2>Construire la confiance avant le lancement</h2><p>ZAAMARKET est actuellement en préparation. Les services commerciaux seront annoncés lorsqu’ils seront effectivement disponibles.</p></div>
+        <div class="home-three">
+          <article><h3>01 · Préparer la plateforme</h3><p>Structurer les catégories, les parcours et les outils nécessaires au fonctionnement de la marketplace.</p></article>
+          <article><h3>02 · Accueillir les partenaires</h3><p>Préparer l’intégration des vendeurs et des partenaires selon des règles clairement définies.</p></article>
+          <article><h3>03 · Ouvrir progressivement</h3><p>Déployer les fonctionnalités après vérification des services, des paiements et des solutions de livraison.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="home-seller"><div class="home-wrap"><div><p class="home-kicker">Vous êtes vendeur ou partenaire ?</p><h2>Préparez votre activité avec ZAAMARKET.</h2><p>Découvrez les informations destinées aux vendeurs et les possibilités de partenariat pour la préparation du projet.</p></div><a class="home-btn" href="zaamarket-vendeurs.html">Espace vendeurs</a></div></section>
   </main>
-
-  <footer class="site-footer">
-    <div class="zaa-container"><p>© 2026 ZAAMARKET · Une marque du groupe <a href="index.html">ADDIBA</a>.</p></div>
-  </footer>
+  <footer class="home-footer"><div class="home-wrap"><span>© 2026 ZAAMARKET · Une marque du groupe ADDIBA.</span><span><a href="zaamarket-apropos.html">À propos</a> · <a href="zaamarket-services.html">Services</a> · <a href="index.html">Groupe ADDIBA</a></span></div></footer>
 
   <script>
     (() => {
