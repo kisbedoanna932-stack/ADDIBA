@@ -64,21 +64,30 @@ function render(rows) {
     host.append(card);
   }
 }
-async async function loadRequests(user) {
+async function loadRequests(user) {
   const host = $("#client-requests");
   host.replaceChildren();
   const loading = document.createElement("p");
   loading.className = "empty";
   loading.textContent = "Chargement de vos demandes…";
   host.append(loading);
-  const { data, error } = await supabase.from("addiba_service_requests")
-    .select("reference,service_type,description,status,created_at,origin,destination")
-    .eq("brand", "TURINEX")
-    .eq("created_by", user.id)
-    .order("created_at", { ascending: false })
-    .limit(100);
-  if (error) throw error;
-  render(data || []);
+  const pageSize = 500;
+  let from = 0;
+  const rows = [];
+  while (true) {
+    const { data, error } = await supabase.from("addiba_service_requests")
+      .select("reference,service_type,description,status,created_at,origin,destination")
+      .eq("brand", "TURINEX")
+      .eq("created_by", user.id)
+      .order("created_at", { ascending: false })
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    const page = data || [];
+    rows.push(...page);
+    if (page.length < pageSize) break;
+    from += pageSize;
+  }
+  render(rows);
 }
 async function showDashboard(user) {
   currentUser = user;
