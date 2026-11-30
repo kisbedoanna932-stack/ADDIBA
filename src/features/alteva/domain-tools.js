@@ -130,11 +130,66 @@ $("#web-copy").onclick=()=>{editingRecordId=null;if(!title.value.trim())title.va
 $("#web-export").onclick=()=>download(title.value||"projet-web",build(),"text/html");
 }
 function renderMobile(root){
-root.innerHTML='<div class="cols">'+field("Nom du prototype","mobile-title","","Ex. Application de réservation")+field("Nom de l'écran","screen-name","","Accueil")+'</div>'+field("Contenu de l'écran","screen-body","","Décris le contenu ou les actions visibles",true)+'<div class="row"><button class="btn" id="add-screen">Ajouter cet écran</button><button class="btn secondary" id="save-mobile">Enregistrer le prototype</button></div><div class="cols"><div><h3>Écrans du prototype</h3><div id="screen-list"></div></div><div><h3>Aperçu mobile interactif</h3><div class="screen-preview" id="screen-preview"></div></div></div><p class="notice">Cet atelier crée un prototype navigable dans le navigateur. Il ne compile pas encore un APK Android ou une application iOS.</p>';
-mobileScreens=[];const draw=()=>{const list=$("#screen-list");list.replaceChildren();mobileScreens.forEach((s,i)=>{const b=button((i+1)+". "+s.name,()=>preview(i),"secondary");list.append(b);});if(mobileScreens.length)preview(0);else $("#screen-preview").textContent="Ajoute un écran pour afficher l'aperçu.";};
-const preview=i=>{const s=mobileScreens[i];if(!s)return;const p=$("#screen-preview");p.replaceChildren();const h=document.createElement("h3");h.textContent=s.name;p.append(h);const body=document.createElement("p");body.textContent=s.body;p.append(body);mobileScreens.forEach((x,j)=>{if(j!==i){const b=button("Aller à "+x.name,()=>preview(j),"secondary");p.append(b);}});};
-$("#add-screen").onclick=()=>{const name=$("#screen-name").value.trim();if(!name){msg("Donne un nom à l'écran.",true);return;}mobileScreens.push({name,body:$("#screen-body").value.trim()});$("#screen-name").value="";$("#screen-body").value="";draw();msg("Écran ajouté au prototype.");};
-$("#save-mobile").onclick=()=>saveRecord("mobile_prototype",$("#mobile-title").value||"Prototype mobile",{screens:mobileScreens});
+root.innerHTML='<div class="cols">'+field("Nom du prototype","mobile-title","","Ex. Application de réservation")+'<label>Écran sélectionné<select id="mobile-screen-select"><option value="">Nouvel écran</option></select></label></div><div class="tool-grid"><div class="tool-card"><h3>Éditeur d’écran</h3>'+field("Nom de l’écran","screen-name","","Ex. Accueil")+field("Contenu de l’écran","screen-body","","Décris les éléments visibles…",true)+'<div class="row"><button class="btn" id="mobile-add">Ajouter</button><button class="btn secondary" id="mobile-update" disabled>Modifier</button><button class="btn danger" id="mobile-delete" disabled>Supprimer</button></div><div class="row"><button class="btn secondary" id="mobile-up" disabled>Monter</button><button class="btn secondary" id="mobile-down" disabled>Descendre</button></div><div id="screen-list"></div></div><div class="tool-card"><h3>Aperçu du téléphone</h3><div id="screen-preview" class="screen-preview" style="max-width:390px;min-height:390px;margin:auto;background:white"></div><label>Largeur<select id="mobile-preview-size"><option value="320px">Petit téléphone</option><option value="390px" selected>Téléphone standard</option><option value="430px">Grand téléphone</option></select></label><button class="btn secondary" id="mobile-save">Enregistrer le prototype</button></div></div><p class="notice">Prototype interactif dans le navigateur. La génération d’APK Android et d’application iOS n’est pas encore disponible.</p>';
+mobileScreens=[];let selected=-1,previewIndex=-1;
+const list=$("#screen-list"),picker=$("#mobile-screen-select"),preview=$("#screen-preview");
+const showPreview=i=>{
+ previewIndex=i;preview.replaceChildren();
+ const screen=mobileScreens[i];if(!screen){preview.textContent="Ajoute un écran pour voir ton prototype.";return;}
+ const bar=document.createElement("div");bar.textContent=$("#mobile-title").value||"Mon application";bar.style.cssText="background:#101f3c;color:white;padding:12px;font-weight:bold";preview.append(bar);
+ const h=document.createElement("h2");h.textContent=screen.name;h.style.cssText="padding:12px 12px 0;color:#101f3c";preview.append(h);
+ const p=document.createElement("p");p.textContent=screen.body||"Écran sans contenu";p.style.cssText="padding:0 12px;white-space:pre-wrap;line-height:1.5";preview.append(p);
+ mobileScreens.forEach((target,j)=>{if(j===i)return;const nav=button("Ouvrir "+target.name,()=>{selectScreen(j);},"secondary");nav.style.display="block";nav.style.margin="8px 12px";preview.append(nav);});
+};
+const selectScreen=i=>{
+ selected=i;const s=mobileScreens[i];
+ $("#screen-name").value=s?.name||"";$("#screen-body").value=s?.body||"";
+ $("#mobile-add").disabled=!!s;$("#mobile-update").disabled=!s;$("#mobile-delete").disabled=!s;
+ $("#mobile-up").disabled=!s||i===0;$("#mobile-down").disabled=!s||i===mobileScreens.length-1;
+ picker.value=s?String(i):"";showPreview(s?i:-1);drawList();
+};
+const drawList=()=>{
+ list.replaceChildren();picker.replaceChildren();
+ const none=document.createElement("option");none.value="";none.textContent="Nouvel écran";picker.append(none);
+ mobileScreens.forEach((s,i)=>{
+  const opt=document.createElement("option");opt.value=String(i);opt.textContent=(i+1)+". "+s.name;picker.append(opt);
+  const item=document.createElement("div");item.className="saved";
+  const choose=button((i+1)+". "+s.name,()=>selectScreen(i),"secondary");choose.style.marginRight="8px";item.append(choose);
+  const up=button("↑",()=>move(i,-1),"secondary");up.disabled=i===0;item.append(up);
+  const down=button("↓",()=>move(i,1),"secondary");down.disabled=i===mobileScreens.length-1;item.append(down);
+  list.append(item);
+ });
+};
+const move=(i,d)=>{
+ const j=i+d;if(j<0||j>=mobileScreens.length)return;
+ const temp=mobileScreens[i];mobileScreens[i]=mobileScreens[j];mobileScreens[j]=temp;
+ selectScreen(j);msg("Ordre des écrans modifié.");
+};
+$("#mobile-add").onclick=()=>{
+ const name=$("#screen-name").value.trim();if(!name){msg("Donne un nom à l’écran.",true);return;}
+ if(mobileScreens.some(s=>s.name.toLowerCase()===name.toLowerCase())){msg("Ce nom d’écran existe déjà.",true);return;}
+ mobileScreens.push({name,body:$("#screen-body").value.trim()});selectScreen(mobileScreens.length-1);msg("Écran ajouté.");
+};
+$("#mobile-update").onclick=()=>{
+ if(selected<0)return;const name=$("#screen-name").value.trim();if(!name){msg("Le nom est obligatoire.",true);return;}
+ if(mobileScreens.some((s,i)=>i!==selected&&s.name.toLowerCase()===name.toLowerCase())){msg("Ce nom d’écran existe déjà.",true);return;}
+ mobileScreens[selected]={name,body:$("#screen-body").value.trim()};selectScreen(selected);msg("Écran modifié.");
+};
+$("#mobile-delete").onclick=()=>{
+ if(selected<0)return;if(!confirm("Supprimer cet écran ?"))return;
+ mobileScreens.splice(selected,1);selectScreen(-1);msg("Écran supprimé.");
+};
+$("#mobile-up").onclick=()=>move(selected,-1);$("#mobile-down").onclick=()=>move(selected,1);
+picker.onchange=()=>selectScreen(picker.value===""?-1:Number(picker.value));
+$("#mobile-preview-size").onchange=e=>{preview.style.width=e.target.value;preview.style.maxWidth="100%";};
+$("#mobile-title").addEventListener("input",()=>{if(previewIndex>=0)showPreview(previewIndex);});
+$("#mobile-save").onclick=()=>saveRecord("mobile_prototype",$("#mobile-title").value||"Prototype mobile",{screens:mobileScreens});
+window.__altevaLoadMobile=(title,screens)=>{
+ $("#mobile-title").value=title||"Prototype mobile";
+ mobileScreens=Array.isArray(screens)?screens.map(s=>({name:String(s.name||"Écran"),body:String(s.body||"")})):[];
+ drawList();selectScreen(mobileScreens.length?0:-1);
+};
+drawList();selectScreen(-1);
 }
 function renderAI(root){
 root.innerHTML=field("Nom du cas d'usage","ai-title","","Ex. Assistant de support client")+field("Rôle / instructions","ai-role","","Tu es un assistant professionnel…",true)+field("Contexte","ai-context","","Décris le contexte de travail…",true)+field("Entrée à tester","ai-input","","Texte transmis au futur modèle",true)+'<div class="row"><button class="btn" id="ai-build">Construire le prompt final</button><button class="btn secondary" id="ai-save">Enregistrer le cas d’usage</button></div><label>Prompt assemblé<textarea id="ai-output" readonly></textarea></label><p class="notice">Le bouton assemble et vérifie le prompt. Il ne génère pas de réponse IA : aucun fournisseur de modèle ni aucune clé API n&#39;est encore relié à cet espace.</p>';
@@ -192,17 +247,8 @@ function openSavedRecord(r){
  editingRecordId=r.id;const p=r.payload||{};
  if(r.record_type==="web_project"&&p.files){window.__altevaWebFiles=p.files;renderTool();$("#web-title").value=r.title;msg("Projet chargé. Modifie les fichiers puis enregistre.");}
  else if(r.record_type==="mobile_prototype"){
-  $("#mobile-title").value=r.title;
-  mobileScreens=Array.isArray(p.screens)?p.screens:[];
-  const list=$("#screen-list");list.replaceChildren();
-  mobileScreens.forEach((s,i)=>list.append(button((i+1)+". "+s.name,()=>{
-   const preview=$("#screen-preview");preview.replaceChildren();
-   const heading=document.createElement("h3");heading.textContent=s.name;preview.append(heading);
-   const body=document.createElement("p");body.textContent=s.body||"";preview.append(body);
-   mobileScreens.forEach((target,j)=>{if(j!==i)preview.append(button("Aller à "+target.name,()=>list.children[j]?.click(),"secondary"));});
-  },"secondary")));
-  if(mobileScreens.length)list.children[0].click();else $("#screen-preview").textContent="Ce prototype ne contient encore aucun écran.";
-  msg("Prototype chargé. Tu peux le modifier puis l'enregistrer.");
+  window.__altevaLoadMobile?.(r.title,p.screens);
+  msg("Prototype chargé. Tu peux modifier, réorganiser et enregistrer ses écrans.");
  }
  else {const map={ai_prompt:[["ai-title",r.title],["ai-role",p.role],["ai-context",p.context],["ai-input",p.input],["ai-output",p.assembled]],security_audit:[["cyber-title",r.title],["cyber-findings",p.findings],["cyber-actions",p.actions]],process_map:[["process-title",r.title],["process-owner",p.owner],["process-current",p.current],["process-target",p.target],["process-kpi",p.kpi]],research_experiment:[["research-title",r.title],["research-hypothesis",p.hypothesis],["research-method",p.method],["research-results",p.results],["research-conclusion",p.conclusion]]};(map[r.record_type]||[]).forEach(([id,v])=>{const el=$("#"+id);if(el)el.value=v||"";});if(r.record_type==="security_audit")(p.checks||[]).forEach(k=>{const el=document.querySelector('[data-check="'+k+'"]');if(el)el.checked=true;});msg("Travail chargé. Tu peux le modifier puis l'enregistrer.");}
  window.scrollTo({top:0,behavior:"smooth"});
