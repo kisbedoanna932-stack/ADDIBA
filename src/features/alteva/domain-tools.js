@@ -192,9 +192,78 @@ window.__altevaLoadMobile=(title,screens)=>{
 drawList();selectScreen(-1);
 }
 function renderAI(root){
-root.innerHTML=field("Nom du cas d'usage","ai-title","","Ex. Assistant de support client")+field("Rôle / instructions","ai-role","","Tu es un assistant professionnel…",true)+field("Contexte","ai-context","","Décris le contexte de travail…",true)+field("Entrée à tester","ai-input","","Texte transmis au futur modèle",true)+'<div class="row"><button class="btn" id="ai-build">Construire le prompt final</button><button class="btn secondary" id="ai-save">Enregistrer le cas d’usage</button></div><label>Prompt assemblé<textarea id="ai-output" readonly></textarea></label><p class="notice">Le bouton assemble et vérifie le prompt. Il ne génère pas de réponse IA : aucun fournisseur de modèle ni aucune clé API n&#39;est encore relié à cet espace.</p>';
-$("#ai-build").onclick=()=>{$("#ai-output").value=$("#ai-role").value.trim()+"\n\nContexte :\n"+$("#ai-context").value.trim()+"\n\nEntrée :\n"+$("#ai-input").value.trim();msg("Prompt assemblé. Vérifie les instructions avant utilisation.");};
-$("#ai-save").onclick=()=>saveRecord("ai_prompt",$("#ai-title").value||"Cas d’usage IA",{role:$("#ai-role").value,context:$("#ai-context").value,input:$("#ai-input").value,assembled:$("#ai-output").value});
+root.innerHTML='<div class="cols">'+field("Nom du cas d’usage","ai-title","","Ex. Assistant de support client")+'<label>Modèle de départ<select id="ai-template"><option value="">Partir de zéro</option><option value="support">Support client</option><option value="marketing">Rédaction marketing</option><option value="analysis">Analyse de données</option><option value="dev">Assistant développeur</option><option value="research">Assistant de recherche</option></select></label></div>'+field("Rôle et instructions","ai-role","","Définis le rôle, les objectifs et les règles…",true)+field("Contexte","ai-context","","Décris le contexte, les utilisateurs et les contraintes…",true)+field("Entrée de test","ai-input","","Exemple de demande ou de données à traiter…",true)+'<div class="tool-card"><h3>Variables dynamiques</h3><p class="muted">Dans les instructions ou le contexte, écris des variables comme {{nom_client}} ou {{langue}}. Elles apparaîtront ci-dessous pour tes essais.</p><div id="ai-variables" class="cols"></div></div><div class="row"><button class="btn" id="ai-build">Assembler le prompt</button><button class="btn secondary" id="ai-test">Tester la qualité</button><button class="btn secondary" id="ai-save">Enregistrer</button><button class="btn secondary" id="ai-version">Créer une version</button></div><label>Prompt final<textarea id="ai-output" readonly></textarea></label><div class="tool-card"><h3>Résultat du contrôle</h3><div id="ai-test-result" class="muted">Assemble ton prompt puis lance le contrôle.</div></div><div class="tool-card"><h3>Versions enregistrées</h3><div id="ai-versions" class="muted">Aucune version locale dans cette session.</div></div><p class="notice">Cet espace prépare, teste et versionne les instructions. Il ne produit pas encore de réponse générée : aucun fournisseur IA n’est connecté. Les tests évaluent la structure du prompt, pas la qualité d’une réponse de modèle.</p>';
+const templates={
+ support:{title:"Assistant de support client",role:"Tu es un assistant de support client professionnel. Réponds avec empathie, clarté et précision. N’invente jamais une information. Si une donnée manque, pose une question.",context:"Entreprise : {{entreprise}}\nLangue de réponse : {{langue}}\nPolitique : propose une solution adaptée et indique quand une intervention humaine est nécessaire.",input:"Demande du client : {{message_client}}"},
+ marketing:{title:"Assistant de rédaction marketing",role:"Tu es un spécialiste de la rédaction marketing. Produis un texte clair, convaincant et adapté au public cible. Évite les promesses non vérifiées.",context:"Marque : {{marque}}\nPublic cible : {{public_cible}}\nTon : {{ton}}",input:"Produit ou service : {{produit}}\nObjectif : {{objectif}}"},
+ analysis:{title:"Assistant d’analyse de données",role:"Tu es un analyste rigoureux. Sépare les faits, les hypothèses et les limites. N’invente aucun chiffre et signale les données manquantes.",context:"Organisation : {{organisation}}\nIndicateur principal : {{indicateur}}",input:"Données à analyser : {{donnees}}"},
+ dev:{title:"Assistant développeur",role:"Tu es un ingénieur logiciel senior. Propose une solution maintenable, explique les hypothèses et signale les risques de sécurité. N’expose jamais de secrets.",context:"Technologie : {{technologie}}\nEnvironnement : {{environnement}}\nContraintes : {{contraintes}}",input:"Problème ou fonctionnalité : {{besoin}}"},
+ research:{title:"Assistant de recherche",role:"Tu es un assistant de recherche méthodique. Distingue observations, interprétations et incertitudes. Ne fabrique ni source ni référence.",context:"Sujet : {{sujet}}\nNiveau : {{niveau}}\nMéthode : {{methode}}",input:"Question de recherche : {{question}}"}
+};
+let versions=[];
+const snapshot=()=>({role:$("#ai-role").value,context:$("#ai-context").value,input:$("#ai-input").value,assembled:$("#ai-output").value,created_at:new Date().toISOString()});
+const findVars=()=>{
+ const all=$("#ai-role").value+"\n"+$("#ai-context").value+"\n"+$("#ai-input").value;
+ return [...new Set([...all.matchAll(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g)].map(m=>m[1]))];
+};
+const drawVars=()=>{
+ const box=$("#ai-variables");box.replaceChildren();
+ findVars().forEach(name=>{
+  const label=document.createElement("label");label.textContent=name.replace(/_/g," ");
+  const input=document.createElement("input");input.dataset.aiVariable=name;input.placeholder="Valeur pour "+name;
+  label.append(input);box.append(label);
+ });
+};
+["ai-role","ai-context","ai-input"].forEach(id=>$("#"+id).addEventListener("input",drawVars));
+$("#ai-template").onchange=e=>{
+ const t=templates[e.target.value];if(!t)return;
+ $("#ai-title").value=t.title;$("#ai-role").value=t.role;$("#ai-context").value=t.context;$("#ai-input").value=t.input;
+ $("#ai-output").value="";versions=[];drawVars();drawVersions();msg("Modèle chargé. Personnalise les consignes et les variables.");
+};
+const substitute=text=>{
+ const values={};document.querySelectorAll("[data-ai-variable]").forEach(el=>values[el.dataset.aiVariable]=el.value.trim());
+ return text.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g,(match,key)=>values[key]||match);
+};
+const assemble=()=>{
+ const role=substitute($("#ai-role").value.trim()),context=substitute($("#ai-context").value.trim()),input=substitute($("#ai-input").value.trim());
+ const final=[role,context?"CONTEXTE :\n"+context:"",input?"ENTRÉE :\n"+input:""].filter(Boolean).join("\n\n");
+ $("#ai-output").value=final;return final;
+};
+$("#ai-build").onclick=()=>{const result=assemble();msg(result?"Prompt assemblé.":"Ajoute des instructions ou un contexte avant de continuer.",!result);};
+$("#ai-test").onclick=()=>{
+ const result=assemble(),issues=[];
+ if($("#ai-role").value.trim().length<20)issues.push("Les instructions sont très courtes : précise le rôle et les règles.");
+ if(!$("#ai-context").value.trim())issues.push("Le contexte est vide.");
+ if(!$("#ai-input").value.trim())issues.push("Aucune entrée de test n’est définie.");
+ if(/\{\{\s*[a-zA-Z0-9_]+\s*\}\}/.test(result))issues.push("Certaines variables n’ont pas encore de valeur.");
+ if(result.length>12000)issues.push("Le prompt dépasse 12 000 caractères ; envisage de le simplifier.");
+ const box=$("#ai-test-result");box.replaceChildren();
+ const summary=document.createElement("p");summary.textContent=issues.length?issues.length+" point(s) à examiner":"Structure de base vérifiée. Aucun problème simple détecté.";box.append(summary);
+ issues.forEach(item=>{const p=document.createElement("p");p.textContent="• "+item;box.append(p);});
+ msg("Contrôle de structure terminé. Ce test ne remplace pas un essai avec un véritable modèle IA.");
+};
+const drawVersions=()=>{
+ const box=$("#ai-versions");box.replaceChildren();
+ if(!versions.length){box.textContent="Aucune version enregistrée dans ce projet.";return;}
+ versions.forEach((v,i)=>{
+  const row=document.createElement("div");row.className="saved";
+  const label=document.createElement("strong");label.textContent="Version "+(i+1)+" · "+new Date(v.created_at).toLocaleString("fr-FR");row.append(label);
+  const restore=button("Restaurer",()=>{applySnapshot(v);msg("Version "+(i+1)+" restaurée dans l’éditeur.");},"secondary");row.append(restore);box.append(row);
+ });
+};
+const applySnapshot=v=>{
+ $("#ai-role").value=v.role||"";$("#ai-context").value=v.context||"";$("#ai-input").value=v.input||"";$("#ai-output").value=v.assembled||"";drawVars();
+};
+$("#ai-version").onclick=()=>{
+ const snap=snapshot();if(!snap.role.trim()&&!snap.context.trim()&&!snap.input.trim()){msg("Prépare un prompt avant de créer une version.",true);return;}
+ versions.push(snap);drawVersions();msg("Version "+versions.length+" créée. Enregistre le cas d’usage pour la conserver dans ton compte.");
+};
+$("#ai-save").onclick=()=>saveRecord("ai_prompt",$("#ai-title").value||"Cas d’usage IA",{role:$("#ai-role").value,context:$("#ai-context").value,input:$("#ai-input").value,assembled:$("#ai-output").value,versions});
+window.__altevaLoadAI=(title,payload)=>{
+ $("#ai-title").value=title||"Cas d’usage IA";$("#ai-role").value=payload.role||"";$("#ai-context").value=payload.context||"";$("#ai-input").value=payload.input||"";$("#ai-output").value=payload.assembled||"";
+ versions=Array.isArray(payload.versions)?payload.versions:[];drawVars();drawVersions();
+};
+drawVars();drawVersions();
 }
 function renderCyber(root){
 const checks=[["mfa","Authentification multifacteur activée sur les comptes sensibles"],["unique","Mots de passe uniques et gestionnaire de mots de passe"],["backup","Sauvegardes récentes et procédure de restauration testée"],["updates","Systèmes, dépendances et logiciels maintenus à jour"],["least","Droits d'accès limités au besoin réel"],["secrets","Aucune clé secrète dans le code public ou le navigateur"],["https","HTTPS activé et certificats valides"],["logs","Journaux de sécurité consultables et surveillés"],["restore","Procédure de réponse aux incidents connue"],["data","Données sensibles minimisées et protégées"]];
@@ -250,7 +319,8 @@ function openSavedRecord(r){
   window.__altevaLoadMobile?.(r.title,p.screens);
   msg("Prototype chargé. Tu peux modifier, réorganiser et enregistrer ses écrans.");
  }
- else {const map={ai_prompt:[["ai-title",r.title],["ai-role",p.role],["ai-context",p.context],["ai-input",p.input],["ai-output",p.assembled]],security_audit:[["cyber-title",r.title],["cyber-findings",p.findings],["cyber-actions",p.actions]],process_map:[["process-title",r.title],["process-owner",p.owner],["process-current",p.current],["process-target",p.target],["process-kpi",p.kpi]],research_experiment:[["research-title",r.title],["research-hypothesis",p.hypothesis],["research-method",p.method],["research-results",p.results],["research-conclusion",p.conclusion]]};(map[r.record_type]||[]).forEach(([id,v])=>{const el=$("#"+id);if(el)el.value=v||"";});if(r.record_type==="security_audit")(p.checks||[]).forEach(k=>{const el=document.querySelector('[data-check="'+k+'"]');if(el)el.checked=true;});msg("Travail chargé. Tu peux le modifier puis l'enregistrer.");}
+ else if(r.record_type==="ai_prompt"){window.__altevaLoadAI?.(r.title,p);msg("Cas d’usage IA chargé avec ses versions.");}
+ else {const map={security_audit:[["cyber-title",r.title],["cyber-findings",p.findings],["cyber-actions",p.actions]],process_map:[["process-title",r.title],["process-owner",p.owner],["process-current",p.current],["process-target",p.target],["process-kpi",p.kpi]],research_experiment:[["research-title",r.title],["research-hypothesis",p.hypothesis],["research-method",p.method],["research-results",p.results],["research-conclusion",p.conclusion]]};(map[r.record_type]||[]).forEach(([id,v])=>{const el=$("#"+id);if(el)el.value=v||"";});if(r.record_type==="security_audit")(p.checks||[]).forEach(k=>{const el=document.querySelector('[data-check="'+k+'"]');if(el)el.checked=true;});msg("Travail chargé. Tu peux le modifier puis l'enregistrer.");}
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name.toLowerCase().replace(/[^a-z0-9-_]+/g,"-")+".html";a.click();URL.revokeObjectURL(url);}
