@@ -1,10 +1,61 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f3c"><title>Nos projets | ADDIBA</title><link rel="stylesheet" href="src/features/projects/projects.css">
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c">
+<title>Nos projets | ADDIBA</title>
+<meta name="description" content="Découvrez les projets publiés par ADDIBA, ses axes de développement et sa feuille de route.">
+<link rel="stylesheet" href="src/features/projects/projects.css">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
 <link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
 </head>
-<body><header><a class="logo" href="index.html">ADDIBA</a><nav><a href="index.html">Accueil</a><a href="index.html#marques">Nos marques</a><a href="projets.html">Projets</a><a href="contact.html">Contact</a><a href="connexion.html">Connexion</a></nav></header><main><section class="hero"><p class="eyebrow">NOTRE DÉVELOPPEMENT</p><h1>Les projets ADDIBA</h1><p>Découvrez les initiatives sélectionnées et publiées par la direction du groupe.</p></section><section class="content"><div id="projects-state" class="state">Chargement des projets…</div><div id="projects-grid" class="grid"></div></section></main><footer>© 2026 ADDIBA · Un groupe. Plusieurs marques. Une vision commune.</footer><script type="module" src="src/features/projects/public.js"></script><script src="./src/pwa/addiba-pwa.js" defer></script>
+<body>
+<header><a class="logo" href="index.html">ADDI<span>BA</span></a><nav aria-label="Navigation ADDIBA"></nav></header>
+<main>
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">NOTRE DÉVELOPPEMENT · NOS INITIATIVES</p>
+    <h1>Des idées aux réalisations,<br><span>construire l'avenir.</span></h1>
+    <p>ADDIBA structure un portefeuille de projets tournés vers l'innovation, les services et le développement économique. Retrouvez ici les initiatives officiellement publiées par la direction du groupe.</p>
+    <a class="hero-link" href="#projets-publies">Découvrir nos projets <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="hero-mark" aria-hidden="true">A<span>.</span></div>
+</section>
+<section class="section projects-section" id="projets-publies">
+  <div class="section-heading"><div><p class="eyebrow">PORTEFEUILLE DU GROUPE</p><h2>Projets publiés</h2><p class="section-intro">Seules les initiatives validées et publiées par le fondateur apparaissent dans cet espace.</p></div><span class="section-index">01 / PROJETS</span></div>
+  <div id="projects-state" class="state" role="status" aria-live="polite">Chargement des projets…</div>
+  <div id="projects-grid" class="grid"></div>
+</section>
+<section class="section domains-section" id="axes">
+ <div class="section-heading"><div><p class="eyebrow">CHAMPS D'EXPLORATION</p><h2>Nos axes de développement</h2><p class="section-intro">Des domaines complémentaires qui pourront accueillir les initiatives du groupe au fil de leur structuration.</p></div><span class="section-index">02 / DOMAINES</span></div>
+ <div class="domain-grid">
+  <article class="domain-card"><span>01</span><h3>Technologies & numérique</h3><p>Plateformes digitales, logiciels, services numériques et transformation des organisations.</p></article>
+  <article class="domain-card"><span>02</span><h3>Intelligence artificielle</h3><p>Exploration de solutions intelligentes, automatisation et outils d'aide à la décision.</p></article>
+  <article class="domain-card"><span>03</span><h3>Cybersécurité</h3><p>Culture de la sécurité, protection des systèmes et sensibilisation aux risques numériques.</p></article>
+  <article class="domain-card"><span>04</span><h3>Commerce & services</h3><p>Solutions facilitant les échanges, l'accès aux marchés et les services aux entreprises.</p></article>
+  <article class="domain-card"><span>05</span><h3>Finance & gestion</h3><p>Outils de suivi, d'organisation et de pilotage financier, dans le respect des cadres applicables.</p></article>
+  <article class="domain-card"><span>06</span><h3>Éducation & innovation</h3><p>Apprentissage, partage de compétences et expérimentation de nouvelles approches.</p></article>
+ </div>
+</section>
+<section class="section roadmap-section" id="feuille-de-route">
+ <div class="section-heading"><div><p class="eyebrow">PROGRESSION DU GROUPE</p><h2>Notre feuille de route</h2><p class="section-intro">Une trajectoire indicative, qui évoluera selon les capacités, les résultats et les opportunités.</p></div><span class="section-index">03 / TRAJECTOIRE</span></div>
+ <div class="roadmap">
+  <article class="roadmap-step"><span class="step-number">01</span><div><h3>Structurer les fondations</h3><p>Clarifier la vision, organiser les outils, définir les priorités et consolider les bases opérationnelles.</p></div><span class="step-state">Fondations</span></article>
+  <article class="roadmap-step"><span class="step-number">02</span><div><h3>Développer les premières activités</h3><p>Faire progresser les projets prioritaires, tester les usages et améliorer les premières solutions.</p></div><span class="step-state">Développement</span></article>
+  <article class="roadmap-step"><span class="step-number">03</span><div><h3>Construire des partenariats</h3><p>Identifier des partenaires techniques, commerciaux, institutionnels et financiers pertinents.</p></div><span class="step-state">Coopération</span></article>
+  <article class="roadmap-step"><span class="step-number">04</span><div><h3>Élargir la présence</h3><p>Étudier progressivement de nouveaux marchés et renforcer la présence du groupe en Afrique et à l'international.</p></div><span class="step-state">Expansion</span></article>
+ </div>
+</section>
+<section class="opportunity-section" id="partenariats">
+ <div class="opportunity-copy"><p class="eyebrow">OUVERTURE & COOPÉRATION</p><h2>Construisons des opportunités utiles.</h2><p>ADDIBA souhaite étudier des collaborations avec des acteurs partageant ses ambitions : expertise, accompagnement, expérimentation, distribution, financement ou développement technologique.</p><p class="note">Ces pistes représentent des opportunités de collaboration. Elles ne constituent pas une annonce de partenariat ou de financement déjà obtenu.</p><a href="contact.html" class="contact-link">Proposer une collaboration <span aria-hidden="true">→</span></a></div>
+ <div class="opportunity-side"><div><strong>Expertise</strong><span>Apports techniques et conseils</span></div><div><strong>Accompagnement</strong><span>Incubation et structuration</span></div><div><strong>Développement</strong><span>Coopération commerciale et technologique</span></div></div>
+</section>
+<section class="vision-section"><p class="eyebrow">AMBITION À LONG TERME</p><h2>Développer des solutions utiles, depuis l'Afrique vers le monde.</h2><p>La vision d'ADDIBA est de faire grandir un ensemble cohérent de marques et de projets, avec une approche progressive, responsable et ouverte sur les marchés internationaux.</p><a href="a-propos.html">En savoir plus sur ADDIBA <span aria-hidden="true">→</span></a></section>
+</main>
+<footer><div><strong>ADDIBA</strong><span>Un groupe. Plusieurs marques. Une vision commune.</span></div><p>© 2026 ADDIBA · Tous droits réservés.</p><a href="contact.html">Nous contacter</a></footer>
+<script type="module" src="src/features/projects/public.js"></script>
+<script src="./src/pwa/addiba-pwa.js" defer></script>
 <script src="./src/pwa/addiba-navigation.js" defer></script>
 </body></html>
