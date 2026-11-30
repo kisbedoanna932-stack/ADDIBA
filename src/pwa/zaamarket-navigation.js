@@ -136,6 +136,12 @@
       body.zaamarket-page > header.zaamarket-site-header nav.main-nav a[aria-current="page"] {
         color:#fff!important; background:transparent!important;
       }
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:hover,
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:focus-visible,
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a:hover,
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a:focus-visible {
+        color:#fff!important;
+      }
       body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle {
         width:44px!important; min-width:44px!important; height:44px!important;
         min-height:44px!important; flex-basis:44px!important;
