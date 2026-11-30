@@ -17,7 +17,7 @@ function msg(text,error=false){const box=$("#tool-message");if(!box)return;box.t
 function button(label,fn,kind=""){const b=document.createElement("button");b.className="btn "+kind;b.type="button";b.textContent=label;b.addEventListener("click",fn);return b;}
 function current(){return domains.find(d=>d.key===active);}
 function drawDomains(){const root=$("#domains");root.replaceChildren();domains.forEach(d=>{const b=button(d.name,()=>selectDomain(d.key),active===d.key?"":"secondary");b.classList.add("domain");if(active===d.key)b.classList.add("active");root.append(b);});}
-function selectDomain(key){active=key;drawDomains();const d=current();$("#domain-tag").textContent=d.name.toUpperCase();$("#tool-title").textContent=({developpement_web:"Studio Web",applications_mobiles:"Atelier mobile",intelligence_artificielle:"Laboratoire IA",cybersecurite:"Audit cybersécurité",transformation_numerique:"Atelier processus",recherche_innovation:"Carnet de recherche"})[key];$("#tool-desc").textContent=d.desc;renderTool();loadRecords().catch(e=>msg("Impossible de charger les travaux : "+e.message,true));}
+function selectDomain(key,preserveEditing=false){if(!preserveEditing)editingRecordId=null;active=key;drawDomains();const d=current();$("#domain-tag").textContent=d.name.toUpperCase();$("#tool-title").textContent=({developpement_web:"Studio Web",applications_mobiles:"Atelier mobile",intelligence_artificielle:"Laboratoire IA",cybersecurite:"Audit cybersécurité",transformation_numerique:"Atelier processus",recherche_innovation:"Carnet de recherche"})[key];$("#tool-desc").textContent=d.desc;renderTool();loadRecords().catch(e=>msg("Impossible de charger les travaux : "+e.message,true));}
 function field(label,id,value="",placeholder="",area=false){return '<label>'+label+(area?'<textarea id="'+id+'" placeholder="'+esc(placeholder)+'">'+esc(value)+'</textarea>':'<input id="'+id+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'">')+'</label>';}
 function renderTool(){const root=$("#tool-area");root.replaceChildren();const shell=document.createElement("div");shell.innerHTML='<div id="tool-message" aria-live="polite"></div><div id="tool-form"></div>';root.append(shell);const form=$("#tool-form");
 if(active==="developpement_web")renderWeb(form);
@@ -130,13 +130,51 @@ function renderResearch(root){
 root.innerHTML=field("Titre de l'expérience","research-title","","Ex. Évaluer une interface hors ligne")+field("Question de recherche / hypothèse","research-hypothesis","","Je suppose que…",true)+field("Méthode et protocole","research-method","","Étapes, matériel, participants ou données…",true)+field("Observations et résultats","research-results","","Données observées, résultats mesurés…",true)+field("Conclusion et prochaine décision","research-conclusion","","Hypothèse validée, rejetée ou à approfondir…",true)+'<button class="btn" id="research-save">Enregistrer l&#39;expérience</button>';
 $("#research-save").onclick=()=>saveRecord("research_experiment",$("#research-title").value||"Expérience",{hypothesis:$("#research-hypothesis").value,method:$("#research-method").value,results:$("#research-results").value,conclusion:$("#research-conclusion").value});
 }
-async function saveRecord(type,title,payload){if(!user)return;const b=$("#tool-area").querySelector("button.btn");if(b)b.disabled=true;const row={owner_id:user.id,domain_key:active,record_type:type,title:title.trim().slice(0,180),payload,status:"brouillon",updated_at:new Date().toISOString()};let result;if(editingRecordId){result=await supabase.from("alteva_tool_records").update(row).eq("id",editingRecordId).eq("owner_id",user.id).select("id").single();}else{result=await supabase.from("alteva_tool_records").insert(row).select("id").single();}if(b)b.disabled=false;if(result.error){msg("Enregistrement impossible : "+result.error.message,true);return;}if(result.data?.id)editingRecordId=result.data.id;msg("Projet enregistré. Les prochains enregistrements mettront à jour ce même projet.");await loadRecords();}
-async function loadRecords(){const {data,error}=await supabase.from("alteva_tool_records").select("id,domain_key,record_type,title,payload,status,created_at,updated_at").eq("owner_id",user.id).eq("domain_key",active).order("updated_at",{ascending:false});if(error)throw error;records=data||[];const root=$("#saved-list");root.replaceChildren();$("#saved-count").textContent=records.length+" élément(s)";if(!records.length){root.textContent="Aucun travail enregistré dans ce laboratoire.";return;}records.forEach(r=>{const card=document.createElement("div");card.className="saved";const title=document.createElement("strong");title.textContent=r.title;const meta=document.createElement("small");meta.textContent=r.record_type+" · Modifié le "+new Date(r.updated_at||r.created_at).toLocaleString("fr-FR");const actions=document.createElement("div");actions.className="row";actions.append(button("Ouvrir / modifier",()=>openSavedRecord(r),"secondary"),button("Voir les données",()=>{const pre=document.createElement("pre");pre.textContent=JSON.stringify(r.payload,null,2);card.append(pre);},"secondary"),button("Supprimer",async()=>{if(!confirm("Supprimer définitivement ce travail ?"))return;const {error}=await supabase.from("alteva_tool_records").delete().eq("id",r.id).eq("owner_id",user.id);if(error){msg("Suppression impossible.",true);return;}loadRecords();},"danger"));card.append(title,meta,actions);root.append(card);});}
+async function saveRecord(type,title,payload){
+ if(!user){msg("Connecte-toi pour enregistrer ce travail.",true);return;}
+ const cleanTitle=String(title||"").trim().slice(0,180);
+ if(!cleanTitle){msg("Donne un titre à ce travail avant de l'enregistrer.",true);return;}
+ const b=$("#tool-area").querySelector("button.btn");
+ if(b)b.disabled=true;
+ try{
+  const row={owner_id:user.id,domain_key:active,record_type:type,title:cleanTitle,payload,status:"brouillon",updated_at:new Date().toISOString()};
+  let result;
+  if(editingRecordId){
+   result=await supabase.from("alteva_tool_records").update(row)
+    .eq("id",editingRecordId).eq("owner_id",user.id).eq("domain_key",active).select("id").single();
+  }else{
+   result=await supabase.from("alteva_tool_records").insert(row).select("id").single();
+  }
+  if(result.error)throw result.error;
+  if(!result.data?.id)throw new Error("Aucun enregistrement confirmé par la base de données.");
+  editingRecordId=result.data.id;
+  msg("Travail enregistré dans le domaine "+current().name+".");
+  await loadRecords();
+ }catch(error){
+  msg("Enregistrement impossible : "+(error?.message||"erreur inconnue"),true);
+ }finally{
+  if(b)b.disabled=false;
+ }
+}
+async function loadRecords(){if(!user)return;const domainAtRequest=active;const {data,error}=await supabase.from("alteva_tool_records").select("id,domain_key,record_type,title,payload,status,created_at,updated_at").eq("owner_id",user.id).eq("domain_key",domainAtRequest).order("updated_at",{ascending:false});if(error)throw error;if(domainAtRequest!==active)return;records=data||[];const root=$("#saved-list");root.replaceChildren();$("#saved-count").textContent=records.length+" élément(s)";if(!records.length){root.textContent="Aucun travail enregistré dans ce laboratoire.";return;}records.forEach(r=>{const card=document.createElement("div");card.className="saved";const title=document.createElement("strong");title.textContent=r.title;const meta=document.createElement("small");meta.textContent=r.record_type+" · Modifié le "+new Date(r.updated_at||r.created_at).toLocaleString("fr-FR");const actions=document.createElement("div");actions.className="row";actions.append(button("Ouvrir / modifier",()=>openSavedRecord(r),"secondary"),button("Voir les données",()=>{const pre=document.createElement("pre");pre.textContent=JSON.stringify(r.payload,null,2);card.append(pre);},"secondary"),button("Supprimer",async()=>{if(!confirm("Supprimer définitivement ce travail ?"))return;const {error}=await supabase.from("alteva_tool_records").delete().eq("id",r.id).eq("owner_id",user.id).eq("domain_key",active);if(error){msg("Suppression impossible : "+error.message,true);return;}if(editingRecordId===r.id)editingRecordId=null;await loadRecords();},"danger"));card.append(title,meta,actions);root.append(card);});}
 function openSavedRecord(r){
- if(r.domain_key!==active)selectDomain(r.domain_key);
+ if(!domains.some(d=>d.key===r.domain_key)){msg("Ce travail ne correspond à aucun domaine ALTEVA connu.",true);return;}
+ if(r.domain_key!==active)selectDomain(r.domain_key,true);
  editingRecordId=r.id;const p=r.payload||{};
  if(r.record_type==="web_project"&&p.files){window.__altevaWebFiles=p.files;renderTool();$("#web-title").value=r.title;msg("Projet chargé. Modifie les fichiers puis enregistre.");}
- else if(r.record_type==="mobile_prototype"){$("#mobile-title").value=r.title;mobileScreens=Array.isArray(p.screens)?p.screens:[];$("#screen-list").replaceChildren();mobileScreens.forEach((s,i)=>$("#screen-list").append(button((i+1)+". "+s.name,()=>{$("#screen-preview").textContent=s.name+" — "+s.body;},"secondary")));$("#screen-preview").textContent=mobileScreens.map(s=>s.name+" — "+s.body).join("\n");msg("Prototype chargé.");}
+ else if(r.record_type==="mobile_prototype"){
+  $("#mobile-title").value=r.title;
+  mobileScreens=Array.isArray(p.screens)?p.screens:[];
+  const list=$("#screen-list");list.replaceChildren();
+  mobileScreens.forEach((s,i)=>list.append(button((i+1)+". "+s.name,()=>{
+   const preview=$("#screen-preview");preview.replaceChildren();
+   const heading=document.createElement("h3");heading.textContent=s.name;preview.append(heading);
+   const body=document.createElement("p");body.textContent=s.body||"";preview.append(body);
+   mobileScreens.forEach((target,j)=>{if(j!==i)preview.append(button("Aller à "+target.name,()=>list.children[j]?.click(),"secondary"));});
+  },"secondary")));
+  if(mobileScreens.length)list.children[0].click();else $("#screen-preview").textContent="Ce prototype ne contient encore aucun écran.";
+  msg("Prototype chargé. Tu peux le modifier puis l'enregistrer.");
+ }
  else {const map={ai_prompt:[["ai-title",r.title],["ai-role",p.role],["ai-context",p.context],["ai-input",p.input],["ai-output",p.assembled]],security_audit:[["cyber-title",r.title],["cyber-findings",p.findings],["cyber-actions",p.actions]],process_map:[["process-title",r.title],["process-owner",p.owner],["process-current",p.current],["process-target",p.target],["process-kpi",p.kpi]],research_experiment:[["research-title",r.title],["research-hypothesis",p.hypothesis],["research-method",p.method],["research-results",p.results],["research-conclusion",p.conclusion]]};(map[r.record_type]||[]).forEach(([id,v])=>{const el=$("#"+id);if(el)el.value=v||"";});if(r.record_type==="security_audit")(p.checks||[]).forEach(k=>{const el=document.querySelector('[data-check="'+k+'"]');if(el)el.checked=true;});msg("Travail chargé. Tu peux le modifier puis l'enregistrer.");}
  window.scrollTo({top:0,behavior:"smooth"});
 }
