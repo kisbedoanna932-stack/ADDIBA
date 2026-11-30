@@ -158,6 +158,44 @@
         }
       }
     `;
+
+    style.textContent += `
+      /* Palette ADDIBA appliquée après les anciennes règles ZAAMARKET. */
+      body.zaamarket-page > header.zaamarket-site-header,
+      body.zaamarket-page > header.zaamarket-site-header.menu-open{
+        background:#101f3c!important;
+        border-bottom:1px solid rgba(32,189,131,.28)!important;
+        box-shadow:0 8px 24px rgba(7,20,42,.14)!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle{
+        border:1px solid #20bd83!important;
+        background:#20bd83!important;
+        color:#101f3c!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle span{
+        background:#101f3c!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a[aria-current="page"]{
+        color:#20bd83!important;
+        -webkit-text-fill-color:#20bd83!important;
+        background:rgba(32,189,131,.12)!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:hover,
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:focus-visible{
+        color:#20bd83!important;
+        -webkit-text-fill-color:#20bd83!important;
+        background:rgba(32,189,131,.10)!important;
+      }
+      @media(max-width:1050px){
+        body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a{
+          color:#fff!important;-webkit-text-fill-color:#fff!important;
+        }
+        body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a[aria-current="page"]{
+          color:#20bd83!important;-webkit-text-fill-color:#20bd83!important;
+          background:rgba(32,189,131,.12)!important;
+        }
+      }
+    `;
     document.head.append(style);
   }
 
