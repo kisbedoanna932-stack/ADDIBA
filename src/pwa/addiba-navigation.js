@@ -20,13 +20,13 @@
       ["Outils","alteva-outils.html"],["Studio web","alteva-studio-web.html"],
       ["Laboratoire IA","alteva-laboratoire-ia.html"],["Cybersécurité","alteva-audit-cybersecurite.html"],
       ["Atelier mobile","alteva-atelier-mobile.html"],["Processus atelier","alteva-atelier-processus.html"],["Recherche","alteva-carnet-recherche.html"],
-      ["Demande de service","alteva-demande.html"],["Groupe ADDIBA","index.html"]
+      ["Demande de service","alteva-demande.html"],["Espace client","alteva-espace-client.html"],["Groupe ADDIBA","index.html"]
     ],
     TURINEX: [
       ["Accueil TURINEX","turinex.html"],["À propos","turinex-apropos.html"],
       ["Solutions","turinex-solutions.html"],["Activités","turinex-activites.html"],
       ["Opérations","turinex-operations.html"],["Engagements","turinex-engagement.html"],
-      ["Parcours","turinex-parcours.html"],["Groupe ADDIBA","index.html"]
+      ["Parcours & demandes","turinex-parcours.html"],["Espace client","turinex-espace-client.html"],["Groupe ADDIBA","index.html"]
     ]
   };
   const PRIVATE = new Set([
