@@ -84,7 +84,7 @@
     /* Le bouton d'installation PWA reste fonctionnel, avec la palette de cette marque. */
     body.zaamarket-page .addiba-install{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:46px;padding:0 17px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:#1b365c;color:#fff;box-shadow:0 8px 24px rgba(8,20,40,.24);font-weight:750}
     body.zaamarket-page .addiba-install:hover{background:#294a73}
-    body.zaamarket-page :focus-visible{outline:3px solid #a9c9ed;outline-offset:3px}
+    body.zaamarket-page :focus-visible{outline:3px solid #a9c9ed!important;outline-offset:3px!important}
 
     @media(max-width:1000px){.zaa-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:760px){
@@ -229,6 +229,5 @@
     })();
   </script>
   <script src="./src/pwa/addiba-pwa.js" defer></script>
-  <script src="./src/pwa/addiba-navigation.js" defer></script>
 </body>
 </html>
