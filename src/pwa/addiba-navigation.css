@@ -61,10 +61,14 @@
   white-space: nowrap;
   border-radius: 6px;
 }
-.addiba-global-header nav.addiba-global-nav a:hover,
 .addiba-global-header nav.addiba-global-nav a.is-current,
 .addiba-global-header nav.addiba-global-nav a[aria-current="page"] {
   color: #20bd83;
+}
+@media (hover: hover) and (pointer: fine) {
+  .addiba-global-header nav.addiba-global-nav a:hover:not([href="inscription.html"]) {
+    color: #20bd83;
+  }
 }
 .addiba-global-header nav.addiba-global-nav a:focus-visible,
 .addiba-global-header .addiba-global-toggle:focus-visible {
