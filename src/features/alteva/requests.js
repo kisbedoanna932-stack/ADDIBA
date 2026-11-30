@@ -43,6 +43,7 @@ if (form) {
 
       const { data: reference, error } = await supabase.from("addiba_service_requests").insert({
         brand: "ALTEVA",
+        created_by: authData?.user?.id || null,
         service_type: payload.service_type,
         request_type: payload.request_type,
         full_name: payload.full_name,
