@@ -294,14 +294,17 @@
 /* Harmonisation finale des menus : tailles identiques et état Accueil lisible. */
 .addiba-global-header nav.addiba-global-nav a.is-current,
 .addiba-global-header nav.addiba-global-nav a[aria-current="page"] { color:#fff !important; background:transparent !important; }
-.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a.is-current,
-.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[aria-current="page"] { color:#20bd83 !important; }
+/* TURINEX : seul le lien Accueil reste vert, même lorsque l'utilisateur est sur une autre page. */
+.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[href="turinex.html"] { color:#20bd83 !important; }
+.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a.is-current:not([href="turinex.html"]),
+.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[aria-current="page"]:not([href="turinex.html"]) { color:#fff !important; }
 .addiba-global-header nav.addiba-global-nav a { min-height:44px; padding:10px 9px; }
 .addiba-global-header .addiba-global-toggle { width:44px !important; min-width:44px !important; height:44px !important; min-height:44px !important; }
 @media(max-width:1100px){
  .addiba-global-header nav.addiba-global-nav a { min-height:48px !important; padding:11px 14px !important; font-size:16px !important; }
  .addiba-global-header nav.addiba-global-nav a.is-current,
  .addiba-global-header nav.addiba-global-nav a[aria-current="page"] { color:#fff !important; background:transparent !important; }
- .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a.is-current,
- .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[aria-current="page"] { color:#20bd83 !important; }
+ .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[href="turinex.html"] { color:#20bd83 !important; }
+ .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a.is-current:not([href="turinex.html"]),
+ .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[aria-current="page"]:not([href="turinex.html"]) { color:#fff !important; }
 }
