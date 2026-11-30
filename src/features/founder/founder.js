@@ -43,7 +43,7 @@ async function loadOverview(){
   supabase.from("projets").select("id,nom,statut,created_at").eq("est_public",true).order("created_at",{ascending:false}),
   supabase.from("employes").select("id"),
   supabase.from("documents").select("id"),
-  supabase.from("contact_messages").select("id").eq("statut","non_lu")
+  supabase.from("contact_messages").select("id").eq("statut","nouveau")
  ]);
  for(const r of [c,b,p,e,d,msg])if(r.error)throw r.error;
  // L'aperçu financier utilise tout l'historique, comme le module Finances et les Rapports.
