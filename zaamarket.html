@@ -234,6 +234,27 @@
     }
       .actions .button-secondary{color:#fff;border-color:#777}
     @media(max-width:650px){.actions .button{width:100%;text-align:center}}
+
+    /* ZAAMARKET HOME: règles locales prioritaires, indépendantes du cache CSS externe */
+    body.zaamarket-page .site-header { background:#111!important; color:#fff!important; }
+    body.zaamarket-page .site-header #zaamarket-navigation {
+      background:#111!important; border-top:1px solid rgba(245,166,35,.35);
+    }
+    body.zaamarket-page .site-header #zaamarket-navigation a,
+    body.zaamarket-page .site-header #zaamarket-navigation a:link,
+    body.zaamarket-page .site-header #zaamarket-navigation a:visited {
+      color:#fff!important; background:transparent!important;
+    }
+    body.zaamarket-page .site-header #zaamarket-navigation a:hover,
+    body.zaamarket-page .site-header #zaamarket-navigation a:focus,
+    body.zaamarket-page .site-header #zaamarket-navigation a:focus-visible,
+    body.zaamarket-page .site-header #zaamarket-navigation a[aria-current="page"] {
+      color:#f5a623!important; background:rgba(245,166,35,.12)!important;
+    }
+    body.zaamarket-page .site-header .market-menu-toggle {
+      color:#f5a623!important; border:1px solid #f5a623!important;
+      background:rgba(245,166,35,.10)!important;
+    }
   </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
