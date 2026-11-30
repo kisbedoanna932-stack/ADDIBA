@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v24";
+const CACHE_NAME = "addiba-shell-v25";
 const CORE_FILES = [
   "./",
   "./index.html",
