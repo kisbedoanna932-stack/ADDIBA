@@ -14,4 +14,4 @@
 .addiba-global-header{box-sizing:border-box}
 .addiba-global-header .addiba-global-nav a[aria-current="page"]{color:#20bd83;text-decoration:underline;text-underline-offset:5px}
 .addiba-global-header .addiba-global-toggle{flex:0 0 44px}
-@media(max-width:1100px){.addiba-global-header .addiba-global-nav{max-height:min(72vh,620px);overflow-y:auto}.addiba-global-header .addiba-global-toggle{order:2}}
+@media(max-width:1100px){.addiba-global-header .addiba-global-nav{max-height:min(72vh,620px);overflow-y:auto}.addiba-global-header .addiba-global-toggle{order:0;position:relative;z-index:2;align-self:center}}
