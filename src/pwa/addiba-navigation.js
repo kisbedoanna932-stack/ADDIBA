@@ -52,7 +52,8 @@
       "addiba-navigation.css": "20261130-menu-4",
       "addiba-mobile.css": "20261130-menu-4",
       "addiba-brand-polish.css": "20261130-menu-4",
-      "zaamarket-addiba-theme.css": "20261130-5"
+      "zaamarket-addiba-theme.css": "20261130-6",
+      "addiba-alteva-layout.css": "20261130-brand-1"
     };
     const versionedHref = "./src/pwa/" + path + (versions[path] ? "?v=" + versions[path] : "");
     const existing = [...document.querySelectorAll('link[rel="stylesheet"]')]
@@ -74,6 +75,7 @@
     if (brand === "ZAAMARKET") {
       document.body.classList.add("zaamarket-page");
       loadStyle("zaamarket-addiba-theme.css");
+      loadStyle("addiba-alteva-layout.css");
       return;
     }
 
@@ -134,9 +136,13 @@
       container.insertBefore(toggle, nav);
     }
 
-    // Un seul contrôle de menu doit exister dans cet en-tête.
-    header.querySelectorAll(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle").forEach(candidate => {
-      if (candidate !== toggle) candidate.remove();
+    // Un seul contrôle de menu doit exister dans cet en-tête, même si une ancienne version en a injecté plusieurs.
+    header.querySelectorAll("button").forEach(candidate => {
+      const label = (candidate.getAttribute("aria-label") || "").toLowerCase();
+      const text = (candidate.textContent || "").trim();
+      const looksLikeMenu = candidate.matches(".addiba-global-toggle,.menu-toggle,.market-menu-toggle,#menuToggle") ||
+        /menu|navigation/.test(label) || /^(☰|≡|☷|\u2630)$/.test(text);
+      if (looksLikeMenu && candidate !== toggle) candidate.remove();
     });
 
     toggle.classList.add("addiba-global-toggle");
