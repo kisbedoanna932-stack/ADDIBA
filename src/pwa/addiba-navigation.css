@@ -102,3 +102,68 @@
     display:flex!important;
   }
 }
+
+/* Shared mobile brand header: anchor toggle to the sticky header, not the expanding nav row. */
+@media (max-width:760px){
+  header.addiba-global-header{
+    display:block!important;
+    position:sticky!important;
+    top:0!important;
+    min-height:68px;
+    padding:0!important;
+  }
+  header.addiba-global-header > .wrap.nav{
+    position:static!important;
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    width:90%!important;
+    min-height:68px!important;
+    margin:0 auto!important;
+    padding:0 58px 0 0!important;
+    gap:0!important;
+  }
+  header.addiba-global-header .wrap.nav > .menu-toggle,
+  header.addiba-global-header .wrap.nav > .addiba-global-toggle{
+    display:inline-flex!important;
+    position:absolute!important;
+    top:12px!important;
+    right:5%!important;
+    bottom:auto!important;
+    left:auto!important;
+    transform:none!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:44px!important;
+    height:44px!important;
+    min-width:44px!important;
+    min-height:44px!important;
+    margin:0!important;
+    padding:0!important;
+    z-index:1005!important;
+    color:#fff!important;
+    font-size:26px!important;
+    line-height:1!important;
+  }
+  header.addiba-global-header .wrap.nav > nav.addiba-global-nav{
+    display:none!important;
+    flex:0 0 100%!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:10px 0 15px!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:4px!important;
+  }
+  header.addiba-global-header .wrap.nav > nav.addiba-global-nav.is-open{
+    display:flex!important;
+  }
+  header.addiba-global-header .wrap.nav > nav.addiba-global-nav a{
+    display:flex!important;
+    align-items:center!important;
+    min-height:42px!important;
+    padding:10px 12px!important;
+  }
+}
