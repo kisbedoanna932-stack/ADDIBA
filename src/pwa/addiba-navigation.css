@@ -125,7 +125,8 @@
   .addiba-global-header > .wrap.nav,
   .addiba-global-header > .nav,
   .addiba-global-header > .container,
-  .addiba-global-header > .header-inner {
+  .addiba-global-header > .header-inner,
+  .addiba-global-header > .bar {
     min-height: 68px;
     flex-wrap: wrap;
     justify-content: space-between;
