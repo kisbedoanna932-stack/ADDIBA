@@ -263,6 +263,28 @@
   <link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
 <link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css?v=zaa-20261130-2">
   <link rel="stylesheet" href="./src/pwa/zaamarket-addiba-theme.css?v=20261130-3">
+<style>
+/* Nouvelle composition de la page d'accueil ZAAMARKET */
+.zaamarket-home .hero{padding:clamp(76px,11vw,132px) 0!important;text-align:left!important}
+.zaamarket-home .hero .container{max-width:980px}
+.zaamarket-home .hero h1{max-width:780px;margin:18px 0!important;font-size:clamp(42px,7vw,76px)!important}
+.zaamarket-home .hero-copy{max-width:680px;margin:0!important;font-size:clamp(16px,2vw,19px)!important}
+.zaamarket-home .hero .actions{justify-content:flex-start}
+.zaamarket-home .home-status{margin-top:24px;color:#d9e5f2;font-size:13px;font-weight:700;letter-spacing:.3px}
+.zaamarket-home .home-intro{padding:76px 0 84px}
+.zaamarket-home .section-heading{max-width:760px;margin:0 auto 34px}
+.zaamarket-home .section-heading .eyebrow{color:#168f68}
+.zaamarket-home .home-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.zaamarket-home .home-number{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin-bottom:14px;border-radius:10px;background:#e8f8f1;color:#117d5b;font-weight:900}
+.zaamarket-home .home-categories .actions{margin-top:28px}
+.zaamarket-home .home-local{padding:76px 0;background:#fff}
+.zaamarket-home .home-local-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.zaamarket-home .home-local h2{max-width:480px;font-size:clamp(28px,4vw,42px);line-height:1.2;color:#101f3c}
+.zaamarket-home .home-local p{color:#66758b}
+.zaamarket-home .text-link{display:inline-block;margin-top:16px;color:#168f68;font-weight:800;text-decoration:none}
+.zaamarket-home .cta{padding:68px 0}
+@media(max-width:700px){.zaamarket-home .home-pillars,.zaamarket-home .home-local-grid{grid-template-columns:1fr}.zaamarket-home .hero{padding:70px 0!important}.zaamarket-home .hero .actions{align-items:stretch}.zaamarket-home .home-intro{padding:58px 0}}
+</style>
 </head>
 <body class="zaamarket-page zaamarket-page">
   <header class="site-header">
@@ -281,120 +303,72 @@
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="accueil">
-      <div class="container">
-        <p class="eyebrow">Une marque du groupe ADDIBA</p>
-        <h1>Le commerce <span>sans frontières.</span></h1>
-        <p class="hero-copy">
-          ZAAMARKET est un projet de marketplace conçu au Burkina Faso,
-          avec l'ambition de rapprocher progressivement vendeurs et acheteurs
-          à travers l'Afrique de l'Ouest.
-        </p>
-        <div class="actions">
-          <a class="button" href="#categories">Découvrir les catégories</a>
-          <a class="button button-secondary" href="index.html">Découvrir ADDIBA</a>
-        </div>
+  <!-- ZAAMARKET_HOME_REDESIGN -->
+<main class="zaamarket-home">
+  <section class="hero" id="accueil">
+    <div class="container">
+      <p class="eyebrow">Une marque du groupe ADDIBA</p>
+      <h1>Le commerce <span>sans frontières.</span></h1>
+      <p class="hero-copy">Une marketplace pensée au Burkina Faso pour rapprocher progressivement les vendeurs et les acheteurs en Afrique de l’Ouest.</p>
+      <div class="actions">
+        <a class="button" href="zaamarket-categories.html">Explorer les catégories</a>
+        <a class="button button-secondary" href="zaamarket-vendeurs.html">Devenir vendeur</a>
       </div>
-    </section>
+      <p class="home-status">Projet en préparation · Lancement envisagé à partir de 2027</p>
+    </div>
+  </section>
 
-    <section id="apropos">
-      <div class="container">
-        <div class="section-heading">
-          <h2>À propos de ZAAMARKET</h2>
-        </div>
-        <p class="intro">
-          ZAAMARKET est un projet de marketplace porté par le groupe ADDIBA.
-          Sa vision est de faciliter la découverte de produits, de valoriser
-          les vendeurs et de simplifier la mise en relation avec les acheteurs,
-          en tenant compte des habitudes et des réalités du marché local.
-        </p>
-        <div class="project-status">
-          <strong>Statut du projet :</strong> conception et préparation.
-          Le lancement est envisagé à partir de 2027. Les fonctionnalités
-          commerciales ne sont pas encore annoncées comme disponibles.
-        </div>
+  <section class="home-intro">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Notre ambition</p>
+        <h2>Une nouvelle façon de découvrir le commerce</h2>
+        <p class="section-subtitle">ZAAMARKET veut faciliter la découverte de produits et donner de la visibilité aux vendeurs, avec une expérience simple et adaptée aux usages locaux.</p>
       </div>
-    </section>
-
-    <section class="soft-section" id="categories">
-      <div class="container">
-        <div class="section-heading">
-          <h2>Nos catégories prioritaires</h2>
-          <p class="section-subtitle">Les quatre univers prévus pour commencer.</p>
-        </div>
-        <div class="category-grid">
-          <article class="category-card">
-            <h3>Vêtements</h3>
-            <p>Mode, habillement et tenues pour différents styles.</p>
-          </article>
-          <article class="category-card">
-            <h3>Chaussures</h3>
-            <p>Chaussures et modèles adaptés au quotidien.</p>
-          </article>
-          <article class="category-card">
-            <h3>Cosmétiques</h3>
-            <p>Produits de beauté, soins et cosmétiques.</p>
-          </article>
-          <article class="category-card">
-            <h3>Accessoires téléphone</h3>
-            <p>Accessoires et équipements pour téléphones mobiles.</p>
-          </article>
-        </div>
+      <div class="home-pillars">
+        <article class="feature-card"><span class="home-number">01</span><h3>Découvrir</h3><p>Parcourir des univers de produits et trouver facilement ce qui vous intéresse.</p></article>
+        <article class="feature-card"><span class="home-number">02</span><h3>Vendre</h3><p>Préparer un espace pour présenter son activité et ses produits aux acheteurs.</p></article>
+        <article class="feature-card"><span class="home-number">03</span><h3>Grandir</h3><p>Construire progressivement un réseau commercial tourné vers l’Afrique de l’Ouest.</p></article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="approche">
-      <div class="container">
-        <div class="section-heading">
-          <h2>Une marketplace pensée pour les usages locaux</h2>
-          <p class="section-subtitle">Des orientations envisagées pour le futur service.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <h3>Vendeurs et acheteurs</h3>
-            <p>Créer un espace destiné à faciliter la présentation des produits et leur découverte par les acheteurs.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Solutions de paiement</h3>
-            <p>Le Mobile Money et le paiement à la livraison sont des options envisagées, sous réserve de leur intégration et de la validation des partenaires.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Développement progressif</h3>
-            <p>Construire le service par étapes, avec une attention particulière portée à la simplicité, à la confiance et à l'expérience utilisateur.</p>
-          </article>
-        </div>
+  <section class="soft-section home-categories">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Nos univers</p>
+        <h2>Les catégories prévues au lancement</h2>
+        <p class="section-subtitle">Quatre premiers univers pour organiser le futur catalogue ZAAMARKET.</p>
       </div>
-    </section>
-
-    
-    <section class="soft-section" id="parcours"><div class="container">
-      <div class="section-heading"><h2>Une expérience conçue pour chaque utilisateur</h2><p class="section-subtitle">Les parcours prévus pour la future marketplace.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card"><h3>Découvrir et comparer</h3><p>Explorer les catégories, consulter les fiches produits et comparer les informations utiles.</p></article>
-        <article class="feature-card"><h3>Commander simplement</h3><p>Un futur parcours avec panier, adresse de livraison, confirmation et suivi de commande.</p></article>
-        <article class="feature-card"><h3>Vendre en ligne</h3><p>Un espace vendeur envisagé pour présenter les produits, gérer les disponibilités et suivre les ventes.</p></article>
-        <article class="feature-card"><h3>Livraison</h3><p>Des options locales et interurbaines selon les partenaires et les zones réellement desservies.</p></article>
-        <article class="feature-card"><h3>Paiements adaptés</h3><p>Mobile Money et paiement à la livraison envisagés, après intégration et validation des prestataires.</p></article>
-        <article class="feature-card"><h3>Confiance et assistance</h3><p>Informations vendeurs, règles de retour, assistance client et traitement des réclamations à définir.</p></article>
-      </div></div></section>
-    <section id="vendeurs"><div class="container">
-      <div class="section-heading"><h2>Devenir vendeur ou partenaire</h2><p class="section-subtitle">Préparez votre activité pour le lancement de ZAAMARKET.</p></div>
-      <div class="project-status"><strong>Pré-lancement :</strong> les inscriptions commerciales, commandes et paiements ne sont pas encore ouverts. Cette page ne réalise aucune transaction.</div>
-      <div class="actions"><a class="button" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=Intérêt%20vendeur%20ZAAMARKET">Proposer ma boutique</a><a class="button button-secondary" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=Partenariat%20livraison%20ZAAMARKET">Partenariat livraison</a></div>
-    </div></section>
-
-    <section class="cta">
-      <div class="container">
-        <h2>Une ambition qui commence au Burkina Faso.</h2>
-        <p>ZAAMARKET, le commerce sans frontières. Un projet développé au sein du groupe ADDIBA, avec une vision tournée vers l'Afrique de l'Ouest.</p>
-        <div class="actions">
-          <a class="button" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=Demande%20d'information%20-%20ZAAMARKET">Contacter ADDIBA</a>
-          <a class="button button-secondary" href="index.html">Retour au groupe ADDIBA</a>
-        </div>
+      <div class="category-grid">
+        <article class="category-card"><h3>Vêtements</h3><p>Mode, habillement et tenues pour différents styles.</p></article>
+        <article class="category-card"><h3>Chaussures</h3><p>Des modèles adaptés aux besoins du quotidien.</p></article>
+        <article class="category-card"><h3>Cosmétiques</h3><p>Beauté, soins et produits cosmétiques.</p></article>
+        <article class="category-card"><h3>Accessoires téléphone</h3><p>Accessoires et équipements pour téléphones mobiles.</p></article>
       </div>
-    </section>
-  </main>
+      <div class="actions"><a class="button" href="zaamarket-categories.html">Voir les catégories</a></div>
+    </div>
+  </section>
+
+  <section class="home-local">
+    <div class="container home-local-grid">
+      <div><p class="eyebrow">Conçu au Burkina Faso</p><h2>Une vision locale, une ambition régionale.</h2></div>
+      <div><p>Le projet est développé au sein du groupe ADDIBA. Les parcours d’achat, de paiement, de livraison et les espaces vendeurs seront ouverts progressivement, après leur mise en place et leur validation.</p><a class="text-link" href="zaamarket-approche.html">Découvrir notre approche →</a></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Vous souhaitez participer au projet ?</h2>
+      <p>Vendeurs, partenaires et futurs utilisateurs peuvent prendre contact avec l’équipe ADDIBA pendant la phase de préparation.</p>
+      <div class="actions">
+        <a class="button" href="zaamarket-vendeurs.html">Espace vendeurs</a>
+        <a class="button button-secondary" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=Contact%20ZAAMARKET">Contacter ADDIBA</a>
+      </div>
+    </div>
+  </section>
+</main>
+
 
   <footer class="site-footer">
     <div class="container">
