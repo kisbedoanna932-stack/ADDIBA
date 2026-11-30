@@ -70,12 +70,15 @@
   }
 
   function init() {
-    // Appliquer l'identité propre à ZAAMARKET sur toutes ses pages sans remplacer ses menus natifs.
+    // ZAAMARKET conserve son système de navigation de marque, harmonisé visuellement avec ADDIBA.
     if (brand === "ZAAMARKET") {
       document.body.classList.add("zaamarket-page");
       loadStyle("zaamarket-addiba-theme.css");
       return;
     }
+
+    // Les espaces privés gardent leurs menus et leurs contrôles propres.
+    if (PRIVATE.has(page)) return;
 
     document.body.classList.toggle("addiba-brand-group", brand === null);
     document.body.classList.toggle("addiba-brand-alteva", brand === "ALTEVA");
@@ -85,11 +88,27 @@
     loadStyle("addiba-brand-polish.css");
 
     const header = document.querySelector("body > header, body > .site-header");
-    if (!header || (PRIVATE.has(page) && brand !== "ALTEVA" && brand !== "TURINEX")) return;
+    if (!header) return;
 
     header.classList.add("addiba-global-header");
-    const container = header.querySelector(":scope > .wrap.nav, :scope > .nav, :scope > .container, :scope > .header-inner, :scope > .bar")
-      || header;
+    let container = header.querySelector(":scope > .wrap.nav, :scope > .nav, :scope > .container, :scope > .header-inner, :scope > .bar, :scope > .addiba-header-inner");
+    if (!container) {
+      container = document.createElement("div");
+      container.className = "addiba-header-inner";
+      while (header.firstChild) container.append(header.firstChild);
+      header.append(container);
+    } else {
+      container.classList.add("addiba-header-inner");
+    }
+
+    let logo = container.querySelector(":scope > .logo, :scope > .addiba-global-logo, :scope > a[aria-label*='accueil']");
+    if (!logo) {
+      logo = document.createElement("a");
+      logo.className = "logo";
+      logo.href = brand === "ALTEVA" ? "alteva.html" : brand === "TURINEX" ? "turinex.html" : "index.html";
+      logo.innerHTML = brand === "ALTEVA" ? 'ALT<span>EVA</span>' : brand === "TURINEX" ? 'TURIN<span>EX</span>' : 'ADDI<span>BA</span>';
+      container.insertBefore(logo, container.firstChild);
+    }
 
     let nav = container.querySelector(":scope > nav, nav.addiba-global-nav, .main-nav, #mainNav");
     if (!nav) {
@@ -97,14 +116,14 @@
       container.append(nav);
     }
 
-    /* Conserver impérativement les liens propres à chaque page.
-       Ne créer des liens de secours que si la page ne possède aucun lien de navigation. */
-    if (!nav.querySelector("a")) {
-      const links = brand ? BRAND[brand] : GLOBAL;
-      nav.innerHTML = links.map(([label, href]) =>
-        '<a href="' + href + '">' + label + "</a>"
-      ).join("");
-    }
+    // Toutes les pages publiques partagent une navigation cohérente et des liens vérifiés.
+    const links = brand ? BRAND[brand] : GLOBAL;
+    nav.replaceChildren(...links.map(([label, href]) => {
+      const link = document.createElement("a");
+      link.href = href;
+      link.textContent = label;
+      return link;
+    }));
     nav.querySelectorAll("a[href]").forEach(link => {
       const target = new URL(link.getAttribute("href"), location.href);
       const samePath = target.pathname.replace(/\/$/, "") === location.pathname.replace(/\/$/, "");
@@ -122,7 +141,7 @@
     });
     nav.classList.add("addiba-global-nav");
     nav.setAttribute("aria-label", brand ? "Navigation " + brand : "Navigation ADDIBA");
-    nav.setAttribute("aria-hidden", "true");
+    nav.setAttribute("aria-hidden", String(window.innerWidth <= 1100));
     if (!nav.id) nav.id = "addiba-global-menu";
 
     let toggle = container.querySelector(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle")
@@ -148,7 +167,7 @@
 
     const close = (restoreFocus = false) => {
       nav.classList.remove("is-open", "open");
-      nav.setAttribute("aria-hidden", "true");
+      nav.setAttribute("aria-hidden", String(window.innerWidth <= 1100));
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Ouvrir le menu");
       if (window.innerWidth <= 1100) {
