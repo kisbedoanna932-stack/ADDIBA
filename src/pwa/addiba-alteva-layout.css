@@ -1,164 +1,114 @@
-/* ADDIBA — système de présentation commun, adapté aux identités de chaque marque.
-   Référence mobile : ALTEVA (capture fournie). Les contenus et fonctions métier restent inchangés. */
+/* ADDIBA — couche responsive commune à toutes les pages.
+   Ne remplace jamais les couleurs, les héros, les composants métier ou l'identité d'une marque. */
 .addiba-alteva-layout{
-  --layout-navy:#101f3c;--layout-blue:#1b365c;--layout-green:#20bd83;
-  --layout-orange:#f5a623;--layout-gold:#e6a34d;--layout-ink:#17243c;
-  --layout-muted:#697386;--layout-line:#e7eaf0;--layout-paper:#f5f7fb;
-  color:var(--layout-ink);overflow-x:hidden
+  --layout-navy:#101f3c;
+  --layout-blue:#1b365c;
+  --layout-green:#20bd83;
+  --layout-orange:#f5a623;
+  --layout-paper:#f5f7fb;
+  --layout-ink:#17243c;
+  --layout-muted:#697386;
+  --layout-line:#e7eaf0;
+  box-sizing:border-box;
+  max-width:100%;
+  overflow-x:clip;
 }
-.addiba-alteva-layout *{box-sizing:border-box}
-.addiba-alteva-layout header,.addiba-alteva-layout .site-header{
-  background:var(--layout-navy)!important;color:#fff!important;
-  border-bottom:1px solid rgba(255,255,255,.12)!important;
-  box-shadow:0 7px 24px rgba(16,31,60,.10)
+.addiba-alteva-layout *,
+.addiba-alteva-layout *::before,
+.addiba-alteva-layout *::after{box-sizing:border-box}
+.addiba-alteva-layout img,
+.addiba-alteva-layout video,
+.addiba-alteva-layout iframe,
+.addiba-alteva-layout canvas{max-width:100%}
+.addiba-alteva-layout input,
+.addiba-alteva-layout select,
+.addiba-alteva-layout textarea,
+.addiba-alteva-layout button{font:inherit;max-width:100%}
+.addiba-alteva-layout a:focus-visible,
+.addiba-alteva-layout button:focus-visible,
+.addiba-alteva-layout input:focus-visible,
+.addiba-alteva-layout select:focus-visible,
+.addiba-alteva-layout textarea:focus-visible{
+  outline:3px solid var(--layout-green);
+  outline-offset:3px;
 }
-.addiba-alteva-layout .logo{color:#fff!important}
-.addiba-alteva-layout .logo>span{color:#fff!important}
-.addiba-alteva-layout .logo>span>span{color:var(--layout-green)!important}
-.addiba-alteva-layout header nav a,.addiba-alteva-layout .main-nav a{color:#f1f5fb}
-.addiba-alteva-layout header nav a:hover,.addiba-alteva-layout .main-nav a:hover,
-.addiba-alteva-layout header nav a[aria-current=page],
-.addiba-alteva-layout .main-nav a[aria-current=page]{color:var(--layout-green)!important}
-.addiba-alteva-layout .menu-toggle,.addiba-alteva-layout .toggle,
-.addiba-alteva-layout .market-menu-toggle{
-  min-width:46px!important;min-height:46px!important;
-  border:1px solid rgba(255,255,255,.32)!important;border-radius:11px!important;
-  background:rgba(255,255,255,.07)!important;color:#fff!important
+.addiba-alteva-layout header,
+.addiba-alteva-layout .site-header{
+  max-width:100%;
 }
-.addiba-alteva-layout a:focus-visible,.addiba-alteva-layout button:focus-visible,
-.addiba-alteva-layout input:focus-visible,.addiba-alteva-layout select:focus-visible,
-.addiba-alteva-layout textarea:focus-visible{outline:3px solid var(--layout-green);outline-offset:3px}
+.addiba-alteva-layout main{min-width:0;max-width:100%}
+.addiba-alteva-layout table{max-width:100%;border-collapse:collapse}
+.addiba-alteva-layout .table-wrap,
+.addiba-alteva-layout .table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.addiba-alteva-layout .table-wrap table,
+.addiba-alteva-layout .table-responsive table{min-width:560px}
+.addiba-alteva-layout .grid,
+.addiba-alteva-layout .content-grid,
+.addiba-alteva-layout .contact-grid,
+.addiba-alteva-layout .stats,
+.addiba-alteva-layout .brand-grid,
+.addiba-alteva-layout .portal-grid,
+.addiba-alteva-layout .feature-grid{min-width:0}
+.addiba-alteva-layout .card,
+.addiba-alteva-layout .panel,
+.addiba-alteva-layout .content-card,
+.addiba-alteva-layout .auth-card{min-width:0;max-width:100%}
 
-/* Accents par univers : ZAAMARKET orange/noir, ALTEVA vert, TURINEX doré. */
+/* Identités de marque : ces règles restent confinées à leurs propres pages. */
 body.zaamarket-page{--layout-green:#f5a623;--layout-orange:#f5a623}
-body.zaamarket-page header,body.zaamarket-page .site-header{background:#111!important}
-body.zaamarket-page .logo>span{color:#fff!important}
-body.zaamarket-page .logo>span>span{color:#f5a623!important}
-body:has(header .logo[href*="turinex"]) {--layout-green:#e6a34d}
+body.zaamarket-page header,
+body.zaamarket-page .site-header{background:#111!important;color:#fff!important}
+body.zaamarket-page .logo,
+body.zaamarket-page header .logo{color:#fff!important}
+body.zaamarket-page .logo>span,
+body.zaamarket-page header .logo>span{color:#f5a623!important}
+body:has(header .logo[href*="turinex"]){--layout-green:#e6a34d}
 body:has(header .logo[href*="turinex"]) .logo>span{color:#fff!important}
 body:has(header .logo[href*="turinex"]) .logo>span>span{color:#e6a34d!important}
 body:has(header .logo[href*="turinex"]) header nav a[aria-current=page]{color:#e6a34d!important}
 
-/* Titres de rubriques et cartes : même hiérarchie sur toutes les pages publiques. */
-.addiba-alteva-layout .section-head,.addiba-alteva-layout .section-title,
-.addiba-alteva-layout .section-heading{text-align:center}
-.addiba-alteva-layout .section-head h2,.addiba-alteva-layout .section-title h2,
-.addiba-alteva-layout .section-heading h2{color:var(--layout-navy)}
-.addiba-alteva-layout .section-head p,.addiba-alteva-layout .section-copy,
-.addiba-alteva-layout .section-subtitle{color:var(--layout-muted)}
-.addiba-alteva-layout .card,.addiba-alteva-layout .category,
-.addiba-alteva-layout .product,.addiba-alteva-layout .brand-card,
-.addiba-alteva-layout .portal-card,.addiba-alteva-layout .feature-card,
-.addiba-alteva-layout .content-card{
-  border:1px solid var(--layout-line);border-radius:18px;
-  box-shadow:0 8px 26px rgba(16,31,60,.045);background:#fff
-}
-.addiba-alteva-layout .card h3,.addiba-alteva-layout .category h3,
-.addiba-alteva-layout .product h3,.addiba-alteva-layout .brand-card h3{color:var(--layout-navy)}
-.addiba-alteva-layout .card p,.addiba-alteva-layout .category p,
-.addiba-alteva-layout .product p,.addiba-alteva-layout .brand-card p{color:var(--layout-muted)}
-.addiba-alteva-layout .card-icon,.addiba-alteva-layout .icon,
-.addiba-alteva-layout .brand-mark,.addiba-alteva-layout .portal-number{
-  border-radius:13px
-}
+/* Adaptation de mise en page mobile sans recolorer ni supprimer le contenu des héros. */
 @media(max-width:760px){
-  .addiba-alteva-layout header,.addiba-alteva-layout .site-header{
-    position:sticky!important;top:0!important;z-index:1000!important
-  }
-  .addiba-alteva-layout .nav{min-height:68px;gap:12px}
+  .addiba-alteva-layout{overflow-x:clip}
+  .addiba-alteva-layout header,
+  .addiba-alteva-layout .site-header{max-width:100%;min-width:0}
   .addiba-alteva-layout main{width:100%;min-width:0}
-  .addiba-alteva-layout main>.wrap,.addiba-alteva-layout main .wrap{
-    width:min(100% - 36px,720px);margin-inline:auto
-  }
-  /* Présentation mobile claire, centrée et sans visuel latéral. */
-  .addiba-alteva-layout .hero{
-    min-height:0!important;padding:52px 0 42px!important;
-    background:#fff!important;color:var(--layout-ink)!important;text-align:center!important
-  }
-  .addiba-alteva-layout .hero-grid{
-    display:block!important;width:min(100% - 36px,720px);margin-inline:auto
-  }
-  .addiba-alteva-layout .hero-copy{max-width:720px;margin:0 auto;text-align:center!important}
-  .addiba-alteva-layout .hero-art,.addiba-alteva-layout .hero-visual,
-  .addiba-alteva-layout .visual,.addiba-alteva-layout .visual-building{display:none!important}
-  .addiba-alteva-layout .hero .eyebrow,.addiba-alteva-layout .hero-kicker,
-  .addiba-alteva-layout .hero-copy .eyebrow{
-    display:inline-block;color:var(--layout-green)!important;
-    font-size:12px!important;font-weight:900!important;letter-spacing:.16em!important
-  }
-  .addiba-alteva-layout .hero .eyebrow:before,.addiba-alteva-layout .hero-kicker:before{display:none!important}
-  .addiba-alteva-layout .hero h1{
-    max-width:720px;margin:18px auto 22px!important;color:var(--layout-navy)!important;
-    font-size:clamp(31px,7.8vw,43px)!important;line-height:1.18!important;
-    letter-spacing:-.035em!important;text-wrap:balance
-  }
-  .addiba-alteva-layout .hero h1 em{color:var(--layout-green)!important}
-  .addiba-alteva-layout .hero p,.addiba-alteva-layout .hero-copy>p{
-    max-width:640px;margin:0 auto!important;color:var(--layout-muted)!important;
-    font-size:16px!important;line-height:1.8!important
-  }
-  .addiba-alteva-layout .hero .actions,.addiba-alteva-layout .hero-actions{
-    justify-content:center!important
-  }
+  .addiba-alteva-layout .wrap,
+  .addiba-alteva-layout .container{max-width:100%;min-width:0}
   .addiba-alteva-layout section{scroll-margin-top:82px}
-  .addiba-alteva-layout section:not(.hero){padding-top:54px;padding-bottom:54px}
-  .addiba-alteva-layout .section-head{max-width:680px;margin:0 auto 28px;padding-inline:2px}
-  .addiba-alteva-layout .section-head h2,.addiba-alteva-layout .section-title h2,
-  .addiba-alteva-layout .section-heading h2{
-    font-size:clamp(25px,6.5vw,32px);line-height:1.22;margin:12px 0
+  .addiba-alteva-layout .grid,
+  .addiba-alteva-layout .content-grid,
+  .addiba-alteva-layout .contact-grid,
+  .addiba-alteva-layout .stats,
+  .addiba-alteva-layout .brand-grid,
+  .addiba-alteva-layout .portal-grid,
+  .addiba-alteva-layout .feature-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    min-width:0;
   }
-  .addiba-alteva-layout .section-head p{font-size:15px;line-height:1.75}
-  .addiba-alteva-layout .grid,.addiba-alteva-layout .brand-grid,
-  .addiba-alteva-layout .portal-grid,.addiba-alteva-layout .feature-grid{
-    grid-template-columns:minmax(0,1fr)!important;gap:18px!important
-  }
-  .addiba-alteva-layout .card,.addiba-alteva-layout .category,
-  .addiba-alteva-layout .product,.addiba-alteva-layout .brand-card,
-  .addiba-alteva-layout .portal-card,.addiba-alteva-layout .feature-card{
-    padding:24px!important;border-radius:18px!important
-  }
-  .addiba-alteva-layout .card-icon,.addiba-alteva-layout .icon,
-  .addiba-alteva-layout .portal-number{margin-bottom:18px}
-  .addiba-alteva-layout .card h3,.addiba-alteva-layout .category h3,
-  .addiba-alteva-layout .product h3{font-size:21px;margin-bottom:8px}
-  .addiba-alteva-layout .card p,.addiba-alteva-layout .category p,
-  .addiba-alteva-layout .product p{font-size:15px;line-height:1.75}
-  .addiba-alteva-layout .category button{min-height:42px}
-  .addiba-alteva-layout .toolbar{grid-template-columns:minmax(0,1fr)!important}
-  .addiba-alteva-layout input,.addiba-alteva-layout select,.addiba-alteva-layout textarea{font-size:16px}
+  .addiba-alteva-layout .layout{grid-template-columns:minmax(0,1fr)}
+  .addiba-alteva-layout .sidebar{max-width:100%;min-width:0}
+  .addiba-alteva-layout input,
+  .addiba-alteva-layout select,
+  .addiba-alteva-layout textarea{width:100%;min-width:0;font-size:16px}
+  .addiba-alteva-layout button{min-height:42px}
+  .addiba-alteva-layout .toolbar{grid-template-columns:minmax(0,1fr)}
+  .addiba-alteva-layout .hero-grid{min-width:0}
+  .addiba-alteva-layout .hero-copy{min-width:0;max-width:100%}
+  .addiba-alteva-layout h1,
+  .addiba-alteva-layout h2,
+  .addiba-alteva-layout h3{overflow-wrap:anywhere}
 }
 @media(max-width:420px){
-  .addiba-alteva-layout .hero{padding:44px 0 34px!important}
-  .addiba-alteva-layout .hero h1{font-size:31px!important}
-  .addiba-alteva-layout .card,.addiba-alteva-layout .category,
-  .addiba-alteva-layout .product,.addiba-alteva-layout .brand-card{padding:22px!important}
+  .addiba-alteva-layout .wrap,
+  .addiba-alteva-layout .container{padding-left:16px;padding-right:16px}
 }
 @media(prefers-reduced-motion:reduce){
-  .addiba-alteva-layout *, .addiba-alteva-layout *:before,.addiba-alteva-layout *:after{
-    scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important
+  .addiba-alteva-layout *,
+  .addiba-alteva-layout *::before,
+  .addiba-alteva-layout *::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
   }
 }
-
-
-/* Identité de la page centrale ADDIBA : restaurer son thème bleu d'origine.
-   Les ajustements blancs de la référence ALTEVA ne s'appliquent pas à l'accueil du groupe. */
-body.addiba-home{--layout-navy:#101f3c;--layout-blue:#1b365c;--layout-green:#20bd83;background:#f5f7fb;color:#17243c}
-body.addiba-home header,body.addiba-home .site-header{
-  background:rgba(9,23,46,.97)!important;
-}
-body.addiba-home .hero{
-  background:radial-gradient(ellipse at 78% 30%,rgba(39,112,184,.45),transparent 42%),linear-gradient(120deg,#08172f 0%,#102b50 58%,#173d68 100%)!important;
-  color:#fff!important;text-align:center!important;
-}
-body.addiba-home .hero h1{color:#fff!important}
-body.addiba-home .hero h1 em{color:#36d69e!important}
-body.addiba-home .hero p{color:#d1dced!important}
-body.addiba-home .hero-kicker{color:#8de8c4!important}
-body.addiba-home .hero-kicker:before{background:#20bd83!important}
-body.addiba-home .hero-visual{display:flex!important}
-body.addiba-home .section-title h2{color:#101f3c!important}
-body.addiba-home .section-title span{background:#20bd83!important}
-body.addiba-home .brand-card a,body.addiba-home .portal-card a{color:#087c57!important}
-body.addiba-home .founder{background:linear-gradient(135deg,#101f3c,#1b365c)!important}
-body.addiba-home .access-link,body.addiba-home header nav a:last-child{background:#20bd83!important}
-body.addiba-home footer strong{color:#20bd83!important}
