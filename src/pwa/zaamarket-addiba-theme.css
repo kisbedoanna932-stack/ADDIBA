@@ -166,3 +166,18 @@ body.zaamarket-page > .site-header.zaamarket-site-header{
     -webkit-text-fill-color:#fff!important;
   }
 }
+
+
+/* Adaptation ADDIBA : l'en-tête ZAAMARKET partage le bleu nuit et les menus blancs.
+   Les accents orange du logo et des éléments commerciaux sont conservés. */
+body.zaamarket-page > header.zaamarket-site-header{background:#101f3c!important;border-bottom-color:rgba(255,255,255,.12)!important}
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav a,
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav a[aria-current="page"]{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;background:transparent!important;
+}
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:hover,
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:focus-visible{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;background:rgba(255,255,255,.08)!important;
+}
+body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle{border-color:rgba(255,255,255,.32)!important;background:rgba(255,255,255,.08)!important}
+body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle span{background:#fff!important}

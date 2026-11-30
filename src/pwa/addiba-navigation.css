@@ -308,3 +308,20 @@
  .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a.is-current:not([href="turinex.html"]),
  .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[aria-current="page"]:not([href="turinex.html"]) { color:#fff !important; }
 }
+
+
+/* ADDIBA — état actif homogène : les libellés restent blancs sur toutes les pages. */
+.addiba-global-header nav.addiba-global-nav a.is-current,
+.addiba-global-header nav.addiba-global-nav a[aria-current="page"]{
+  color:#fff!important;background:transparent!important;
+}
+.addiba-global-header nav.addiba-global-nav a:hover:not([href="inscription.html"]),
+.addiba-global-header nav.addiba-global-nav a:focus-visible{
+  color:#20bd83!important;
+}
+@media(max-width:1100px){
+  .addiba-global-header nav.addiba-global-nav a.is-current,
+  .addiba-global-header nav.addiba-global-nav a[aria-current="page"]{
+    color:#fff!important;background:transparent!important;
+  }
+}
