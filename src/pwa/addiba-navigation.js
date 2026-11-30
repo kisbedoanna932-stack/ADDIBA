@@ -19,7 +19,7 @@
       ["Vision","alteva-vision.html"],["Domaines","alteva-domaines.html"],
       ["Outils","alteva-outils.html"],["Studio web","alteva-studio-web.html"],
       ["Laboratoire IA","alteva-laboratoire-ia.html"],["Cybersécurité","alteva-audit-cybersecurite.html"],
-      ["Atelier mobile","alteva-atelier-mobile.html"],["Recherche","alteva-carnet-recherche.html"],
+      ["Atelier mobile","alteva-atelier-mobile.html"],["Processus atelier","alteva-atelier-processus.html"],["Recherche","alteva-carnet-recherche.html"],
       ["Demande de service","alteva-demande.html"],["Groupe ADDIBA","index.html"]
     ],
     TURINEX: [
@@ -55,7 +55,7 @@
     const header = document.querySelector("body > header, body > .site-header");
     if (!header || PRIVATE.has(page)) return;
     header.classList.add("addiba-global-header");
-    let nav = header.querySelector(":scope > nav, .main-nav, #mainNav");
+    let nav = header.querySelector(":scope > nav, nav, .main-nav, #mainNav");
     if (!nav) {
       nav = document.createElement("nav");
       header.append(nav);
@@ -71,7 +71,7 @@
       toggle = document.createElement("button");
       toggle.type = "button";
       toggle.textContent = "☰";
-      header.insertBefore(toggle, nav);
+      (nav.parentElement || header).insertBefore(toggle, nav);
     }
     toggle.classList.add("addiba-global-toggle");
     toggle.type = "button";
