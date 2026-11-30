@@ -43,7 +43,7 @@
         display:none!important;flex:0 0 46px!important;width:46px!important;height:46px!important;
         min-width:46px!important;min-height:46px!important;margin:0 0 0 auto!important;padding:10px!important;
         align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:5px!important;
-        border:1px solid #20bd83!important;border-radius:10px!important;background:#1d1d1d!important;
+        border:1px solid #20bd83!important;border-radius:10px!important;background:#1b365c!important;
         color:#ffffff!important;cursor:pointer!important;
       }
       body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle span {
@@ -158,6 +158,25 @@
         body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a[aria-current="page"] {
           color:#fff!important; background:transparent!important;
         }
+      }
+    `;
+    style.textContent += `
+      /* États et bouton d'action conformes à la navigation ADDIBA. */
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a[aria-current="page"] {
+        color:#20bd83!important;background:transparent!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:hover,
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:focus-visible,
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a:hover,
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a:focus-visible {
+        color:#20bd83!important;background:rgba(32,189,131,.12)!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a[href$="inscription.html"] {
+        padding:10px 13px!important;border-radius:8px!important;
+        background:#20bd83!important;color:#08213a!important;font-weight:800!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a[href$="inscription.html"]:hover {
+        background:#48dba5!important;color:#08213a!important;
       }
     `;
     document.head.append(style);
