@@ -42,7 +42,7 @@
         min-width:46px!important;min-height:46px!important;margin:0 0 0 auto!important;padding:10px!important;
         align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:5px!important;
         border:1px solid #f5a623!important;border-radius:10px!important;background:#1d1d1d!important;
-        color:#f5a623!important;cursor:pointer!important;
+        color:#ffffff!important;cursor:pointer!important;
       }
       body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle span {
         display:block!important;width:21px!important;height:2px!important;flex:0 0 2px!important;
@@ -88,7 +88,7 @@
         }
         body.zaamarket-page > header.zaamarket-site-header.menu-open .market-menu-toggle {
           display:flex!important;position:relative!important;z-index:12003!important;
-          border-color:#f5a623!important;background:#1d1d1d!important;
+          border-color:rgba(255,255,255,.32)!important;background:rgba(255,255,255,.08)!important;
         }
         body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a {
           display:flex!important;width:100%!important;min-height:50px!important;align-items:center!important;
@@ -99,7 +99,7 @@
         body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a:hover,
         body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a:focus-visible,
         body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a[aria-current=page] {
-          background:rgba(245,166,35,.14)!important;color:#f5a623!important;
+          background:rgba(255,255,255,.08)!important;color:#ffffff!important;
         }
       }
       @media(min-width:1051px) {
