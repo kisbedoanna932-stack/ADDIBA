@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#11213f">
 <title>ADDIBA | Un groupe. Plusieurs marques.</title>
-<meta name="description" content="ADDIBA, un groupe ambitieux qui développe plusieurs marques et construit l'avenir à travers l'innovation et l'entrepreneuriat.">
+<meta name="description" content="Découvrez ADDIBA : un portail unifié qui rassemble ses marques, ses domaines d’activité, ses projets et les espaces dédiés aux entreprises.">
 
 <style>
 :root{--navy:#101f3c;--navy2:#1b365c;--green:#20bd83;--ink:#17243c;--muted:#647087;--paper:#f5f7fb}
@@ -134,6 +134,21 @@ header nav a.nav-register:hover{background:#48dba5;color:#08213a}
  header nav a.nav-register{padding:9px 10px}
 }
 
+
+/* Accessibilité et présentation du portail unifié */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;padding:10px 14px;background:#fff;color:var(--navy);border-radius:8px;font-weight:800}
+.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid #20bd83;outline-offset:3px}
+.portal-overview{background:#fff}
+.portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1120px;margin:0 auto}
+.portal-card{position:relative;padding:28px;border:1px solid #e4eaf2;border-radius:16px;background:linear-gradient(145deg,#fff,#f7f9fc);box-shadow:0 12px 32px rgba(17,33,63,.055);text-align:left}
+.portal-number{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:#e6f8f1;color:#08764f;font-size:13px;font-weight:900}
+.portal-card h3{margin:18px 0 8px;color:var(--navy);font-size:20px}
+.portal-card p{color:var(--muted);font-size:14px;line-height:1.75}
+.portal-card a{display:inline-flex;margin-top:18px;color:#087c57;text-decoration:none;font-size:13px;font-weight:800}
+.portal-card a:hover{text-decoration:underline}
+@media(max-width:760px){.portal-grid{grid-template-columns:1fr;max-width:520px}.portal-card{padding:24px}}
+
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -144,6 +159,7 @@ header nav a.nav-register:hover{background:#48dba5;color:#08213a}
 </head>
 
 <body>
+<a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
 
 <header>
   <a href="#accueil" class="logo">
@@ -173,14 +189,14 @@ header nav a.nav-register:hover{background:#48dba5;color:#08213a}
   </nav>
 </header>
 
-<main>
+<main id="contenu-principal">
 
 <section class="hero home-hero" id="accueil">
   <div class="hero-copy">
     <span class="hero-kicker">Un groupe. Plusieurs marques.</span>
     <h1>Construire aujourd'hui<br>les opportunités de <em>demain.</em></h1>
     <p>ADDIBA rassemble des marques et des projets autour d'une ambition commune : entreprendre, innover et contribuer à un avenir plus connecté, depuis l'Afrique.</p>
-    <div class="hero-actions"><a href="#marques">Découvrir nos marques&nbsp; →</a><a class="secondary" href="a-propos.html">Découvrir ADDIBA</a></div>
+    <div class="hero-actions"><a href="domaines.html">Explorer nos domaines&nbsp; →</a><a class="secondary" href="inscription.html">Inscrire mon entreprise</a></div>
   </div>
   <div class="hero-visual" aria-label="Univers graphique institutionnel ADDIBA">
     <div class="visual-glow"></div><div class="visual-orbit"></div>
@@ -195,6 +211,15 @@ header nav a.nav-register:hover{background:#48dba5;color:#08213a}
     <div class="brand-card"><div class="brand-mark">Z</div><h3>ZAAMARKET</h3><p>Le commerce sans frontières. Une ambition de marketplace tournée vers les échanges et les opportunités en Afrique.</p><a href="zaamarket.html">Découvrir ZAAMARKET&nbsp; →</a></div>
     <div class="brand-card"><div class="brand-mark">A</div><h3>ALTEVA</h3><p>Innovation et performance. Un univers en développement au sein du groupe ADDIBA.</p><a href="alteva.html">Découvrir ALTEVA&nbsp; →</a></div>
     <div class="brand-card"><div class="brand-mark">T</div><h3>TURINEX</h3><p>Connecter, développer, grandir. Une marque tournée vers les solutions et les perspectives d'avenir.</p><a href="turinex.html">Découvrir TURINEX&nbsp; →</a></div>
+  </div>
+</section>
+
+<section class="portal-overview" aria-labelledby="portal-title">
+  <div class="section-title"><h2 id="portal-title">Un portail, plusieurs univers</h2><span></span><p>Une expérience centralisée, avec des espaces et des informations adaptés à chaque besoin.</p></div>
+  <div class="portal-grid">
+    <article class="portal-card"><span class="portal-number">01</span><h3>Découvrir</h3><p>Explorez les marques ADDIBA, leurs activités et les projets présentés au public.</p><a href="marques.html">Voir les marques →</a></article>
+    <article class="portal-card"><span class="portal-number">02</span><h3>Rejoindre</h3><p>Les entreprises peuvent déposer une demande d’inscription et suivre le processus de validation.</p><a href="inscription.html">Inscrire mon entreprise →</a></article>
+    <article class="portal-card"><span class="portal-number">03</span><h3>Piloter</h3><p>Après validation, les membres autorisés accèdent à leur espace professionnel selon leurs permissions.</p><a href="connexion.html">Accéder à mon espace →</a></article>
   </div>
 </section>
 
