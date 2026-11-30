@@ -106,6 +106,23 @@ footer .footer-access{width:100%;max-width:900px}
 }
 
 
+/* Recherche globale du portail : index local de pages publiques */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.global-search{position:relative;display:flex;align-items:center;gap:9px;flex:0 1 350px;min-width:210px;height:42px;padding:4px 5px 4px 12px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.09)}
+.global-search>svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:#b9c9dc;stroke-width:1.8;stroke-linecap:round}
+.global-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:12px}
+.global-search input::placeholder{color:#b9c9dc}
+.global-search>button{flex:0 0 auto;border:0;border-radius:7px;padding:8px 10px;background:var(--green);color:#08213a;font-size:11px;font-weight:800;cursor:pointer}
+.global-search-results{display:none;position:absolute;top:calc(100% + 9px);left:0;right:0;z-index:50;padding:7px;border:1px solid #dce4ef;border-radius:12px;background:#fff;box-shadow:0 18px 42px rgba(4,18,39,.22);max-height:340px;overflow:auto}
+.global-search-results.is-open{display:block}
+.global-search-results a,.global-search-empty{display:flex;flex-direction:column;gap:2px;padding:10px 11px;border-radius:8px;color:var(--navy);text-decoration:none}
+.global-search-results a:hover,.global-search-results a:focus{outline:0;background:#eef7f3}
+.global-search-results strong{font-size:13px}
+.global-search-results small,.global-search-empty{font-size:11px;color:#65738a}
+.global-search-results a small{color:#65738a}
+@media(max-width:1100px){.global-search{order:3;flex:1 0 100%;width:100%;min-width:0}.global-search-results{max-height:260px}}
+@media(min-width:1101px) and (max-width:1350px){.global-search{flex-basis:270px;min-width:180px}.global-search>button{padding:8px}}
+
 /* Navigation responsive : ordinateur, tablette et téléphone */
 .menu-toggle{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.06);padding:10px;cursor:pointer}
 .menu-toggle span{display:block;height:2px;width:100%;background:#fff;border-radius:3px;margin:5px 0;transition:transform .2s,opacity .2s}
@@ -171,6 +188,14 @@ header nav a.nav-register:hover{background:#48dba5;color:#08213a}
   </svg>
   <span>ADDI<span>BA</span></span>
   </a>
+
+  <form class="global-search" id="global-search" role="search" autocomplete="off">
+    <label class="sr-only" for="global-search-input">Rechercher dans ADDIBA</label>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+    <input id="global-search-input" type="search" placeholder="Rechercher une marque, un domaine, une page…" aria-controls="global-search-results" aria-expanded="false">
+    <button type="submit" aria-label="Lancer la recherche">Rechercher</button>
+    <div class="global-search-results" id="global-search-results" role="listbox" aria-label="Résultats de recherche"></div>
+  </form>
 
   <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-navigation">
     <span></span><span></span><span></span>
@@ -285,6 +310,64 @@ header nav a.nav-register:hover{background:#48dba5;color:#08213a}
       navigation.classList.remove('is-open');
     }
   });
+})();
+</script>
+<script>
+(() => {
+  const form = document.getElementById('global-search');
+  const input = document.getElementById('global-search-input');
+  const results = document.getElementById('global-search-results');
+  if (!form || !input || !results) return;
+  const pages = [
+    {title:'Accueil ADDIBA',url:'#accueil',category:'Portail',keywords:'groupe accueil présentation'},
+    {title:'À propos d’ADDIBA',url:'a-propos.html',category:'Groupe',keywords:'histoire présentation groupe'},
+    {title:'Nos marques',url:'marques.html',category:'Marques',keywords:'portfolio univers'},
+    {title:'Tous les domaines',url:'domaines.html',category:'Activités',keywords:'services secteurs activités'},
+    {title:'Notre mission',url:'mission.html',category:'Groupe',keywords:'vision valeurs'},
+    {title:'Nos projets',url:'projets.html',category:'Projets',keywords:'réalisations initiatives'},
+    {title:'ZAAMARKET',url:'zaamarket.html',category:'Marque',keywords:'commerce marketplace achats vendeurs'},
+    {title:'ALTEVA',url:'alteva.html',category:'Marque',keywords:'innovation technologie laboratoire atelier'},
+    {title:'TURINEX',url:'turinex.html',category:'Marque',keywords:'solutions services opérations'},
+    {title:'Inscrire mon entreprise',url:'inscription.html',category:'Entreprises',keywords:'inscription rejoindre candidature'},
+    {title:'Espace entreprise',url:'connexion.html',category:'Accès sécurisé',keywords:'connexion compte professionnel'},
+    {title:'Contact',url:'contact.html',category:'Contact',keywords:'partenariat informations'}
+  ];
+  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const close = () => { results.classList.remove('is-open'); input.setAttribute('aria-expanded','false'); };
+  const render = () => {
+    const query = normalize(input.value);
+    results.replaceChildren();
+    if (!query) { close(); return []; }
+    const matches = pages.filter(page => normalize(page.title+' '+page.category+' '+page.keywords).includes(query)).slice(0,7);
+    if (!matches.length) {
+      const empty = document.createElement('div');
+      empty.className = 'global-search-empty';
+      empty.textContent = 'Aucun résultat. Essayez un autre terme.';
+      results.appendChild(empty);
+    } else matches.forEach(page => {
+      const link = document.createElement('a');
+      link.href = page.url;
+      link.setAttribute('role','option');
+      const title = document.createElement('strong');
+      title.textContent = page.title;
+      const meta = document.createElement('small');
+      meta.textContent = page.category;
+      link.append(title,meta);
+      results.appendChild(link);
+    });
+    results.classList.add('is-open');
+    input.setAttribute('aria-expanded','true');
+    return matches;
+  };
+  input.addEventListener('input',render);
+  input.addEventListener('focus',() => { if (input.value.trim()) render(); });
+  input.addEventListener('keydown',event => { if (event.key === 'Escape') close(); });
+  form.addEventListener('submit',event => {
+    event.preventDefault();
+    const matches = render();
+    if (matches.length) window.location.href = matches[0].url;
+  });
+  document.addEventListener('click',event => { if (!form.contains(event.target)) close(); });
 })();
 </script>
 <script src="./src/pwa/addiba-pwa.js" defer></script>
