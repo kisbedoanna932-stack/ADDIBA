@@ -253,6 +253,13 @@ if (loginForm) {
       });
       if (error) throw error;
 
+      const requestedNext = new URLSearchParams(window.location.search).get("next");
+      const allowedAltevaReturn = /^alteva-outils\.html\?outil=(developpement_web|applications_mobiles|intelligence_artificielle|cybersecurite|transformation_numerique|recherche_innovation)$/.test(requestedNext || "");
+      if (allowedAltevaReturn) {
+        window.location.href = requestedNext;
+        return;
+      }
+
       const state = await getAccountState(data.user.id);
       if (state.kind === "company_pending") window.location.href = "demande-attente.html";
       else if (state.kind === "founder") window.location.href = "espace-fondateur.html";
