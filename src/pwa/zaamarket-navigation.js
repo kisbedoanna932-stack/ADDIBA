@@ -122,6 +122,36 @@
         }
       }
     `;
+    style.textContent += `
+      /* Valeurs finales harmonisées avec ADDIBA ; l'identité noire/orange reste intacte. */
+      body.zaamarket-page > header.zaamarket-site-header .zaamarket-header-inner {
+        width:min(1160px,90%)!important; min-height:76px!important; gap:20px!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav {
+        gap:clamp(8px,1.2vw,18px)!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a {
+        min-height:44px!important; padding:10px 9px!important; font-size:12px!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a[aria-current="page"] {
+        color:#fff!important; background:transparent!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle {
+        width:44px!important; min-width:44px!important; height:44px!important;
+        min-height:44px!important; flex-basis:44px!important;
+      }
+      @media(max-width:1050px){
+        body.zaamarket-page > header.zaamarket-site-header .zaamarket-header-inner {
+          min-height:68px!important; gap:0 12px!important;
+        }
+        body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a {
+          min-height:48px!important; padding:11px 14px!important; font-size:16px!important;
+        }
+        body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a[aria-current="page"] {
+          color:#fff!important; background:transparent!important;
+        }
+      }
+    `;
     document.head.append(style);
   }
 
