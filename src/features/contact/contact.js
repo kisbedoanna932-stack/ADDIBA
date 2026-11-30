@@ -15,10 +15,9 @@ form?.addEventListener("submit", async (event) => {
     "Relations institutionnelles": "relations_institutionnelles",
     "Autre demande": "autre"
   };
-  const { error } = await supabase.from("messages_contact").insert({
+  const { error } = await supabase.from("contact_messages").insert({
     nom: String(data.get("Nom") || "").trim(),
     email: String(data.get("Email") || "").trim().toLowerCase(),
-    categorie: categories[subject] || "autre",
     sujet: subject,
     message: String(data.get("Message") || "").trim()
   });
