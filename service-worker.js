@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v35";
+const CACHE_NAME = "addiba-shell-v36";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -136,13 +136,18 @@ self.addEventListener("fetch", (event) => {
 
   if (["style", "script", "image", "font"].includes(request.destination)) {
     event.respondWith(
-      caches.match(request).then((cached) => cached || fetch(request).then((response) => {
+      fetch(request).then((response) => {
         if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }
         return response;
-      }))
+      }).catch(async () => {
+        const cached = await caches.match(request);
+        return cached || new Response("Ressource indisponible hors connexion.", {
+          status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
+      })
     );
   }
 });
