@@ -123,8 +123,8 @@
     nav.setAttribute("aria-hidden", "true");
     if (!nav.id) nav.id = "addiba-global-menu";
 
-    let toggle = container.querySelector(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle, .toggle")
-      || header.querySelector(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle, .toggle");
+    let toggle = container.querySelector(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle")
+      || header.querySelector(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle");
     if (!toggle) {
       toggle = document.createElement("button");
       container.insertBefore(toggle, nav);
@@ -133,7 +133,7 @@
     }
 
     // Un seul contrôle de menu doit exister dans cet en-tête.
-    header.querySelectorAll(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle, .toggle").forEach(candidate => {
+    header.querySelectorAll(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle").forEach(candidate => {
       if (candidate !== toggle) candidate.remove();
     });
 
