@@ -296,26 +296,94 @@ $("#company-finance-form").addEventListener("submit",async event=>{
   catch(error){fail(error)}finally{setBusy(button,false,"Enregistrer l’opération")}
 });
 async function loadDocuments() {
-  const {data,error}=await supabase.from("documents").select("id,nom,description,chemin_fichier,categorie,created_at")
-    .eq("entreprise_id",currentCompany.id).order("created_at",{ascending:false}).limit(100);
-  if(error)throw error;
-  $("#company-documents-list").innerHTML=data.length?'<table><thead><tr><th>Document</th><th>Catégorie</th><th>Date</th><th>Accès</th></tr></thead><tbody>'+data.map(row=>'<tr><td><strong>'+esc(row.nom)+'</strong><br><small>'+esc(row.description||"")+'</small></td><td>'+esc(row.categorie||"—")+'</td><td>'+new Date(row.created_at).toLocaleDateString("fr-FR")+'</td><td><button class="company-secondary" data-document="'+esc(row.chemin_fichier)+'">Ouvrir</button></td></tr>').join("")+'</tbody></table>':'<div class="company-empty">Aucun document disponible.</div>';
-  $("#company-documents-list").querySelectorAll("[data-document]").forEach(button=>button.addEventListener("click",async()=>{const {data:link,error:linkError}=await supabase.storage.from("addiba-documents").createSignedUrl(button.dataset.document,60);if(linkError)return fail(linkError);window.open(link.signedUrl,"_blank","noopener");}));
+  // Charger tout l'historique par pages sans dépendre de la limite PostgREST par défaut.
+  const pageSize = 500;
+  let data = [];
+  for (let from = 0; ; from += pageSize) {
+    const { data: page, error } = await supabase
+      .from("documents")
+      .select("id,nom,description,chemin_fichier,categorie,created_at")
+      .eq("entreprise_id", currentCompany.id)
+      .order("created_at", { ascending: false })
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    data = data.concat(page || []);
+    if (!page || page.length < pageSize) break;
+  }
+
+  const list = $("#company-documents-list");
+  list.innerHTML = data.length
+    ? '<p class="company-finance-note">' + data.length.toLocaleString("fr-FR") + ' document(s) chargé(s).</p><table><thead><tr><th>Document</th><th>Catégorie</th><th>Date</th><th>Accès</th></tr></thead><tbody>' +
+      data.map(row => '<tr><td><strong>' + esc(row.nom) + '</strong><br><small>' + esc(row.description || "") +
+        '</small></td><td>' + esc(row.categorie || "—") + '</td><td>' +
+        new Date(row.created_at).toLocaleDateString("fr-FR") +
+        '</td><td><button class="company-secondary" type="button" data-document="' + esc(row.chemin_fichier) + '">Ouvrir</button></td></tr>').join("") +
+      '</tbody></table>'
+    : '<div class="company-empty">Aucun document disponible.</div>';
+
+  list.querySelectorAll("[data-document]").forEach(button => button.addEventListener("click", async () => {
+    // Ouvrir une fenêtre synchroniquement au clic pour éviter le blocage des popups après await.
+    const popup = window.open("about:blank", "_blank");
+    if (!popup) return say("Le navigateur a bloqué l’ouverture. Autorisez les fenêtres contextuelles puis réessayez.");
+    button.disabled = true;
+    try {
+      const { data: link, error: linkError } = await supabase.storage
+        .from("addiba-documents")
+        .createSignedUrl(button.dataset.document, 60);
+      if (linkError) throw linkError;
+      popup.location.replace(link.signedUrl);
+    } catch (error) {
+      popup.close();
+      fail(error);
+    } finally {
+      button.disabled = false;
+    }
+  }));
 }
-$("#company-document-form").addEventListener("submit",async event=>{
-  event.preventDefault();const form=event.currentTarget,values=new FormData(form),file=values.get("file");
-  if(!file||!file.size)return say("Choisissez un fichier à téléverser.");
-  if(file.size>50*1024*1024)return say("Le fichier dépasse la limite configurée de 50 Mo.");
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const path=currentUser.id+"/"+crypto.randomUUID()+"-"+safeName;
-  const button=form.querySelector('button[type="submit"]');setBusy(button,true,"Téléverser un document");
-  try{
-    const {error:uploadError}=await supabase.storage.from("addiba-documents").upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});
-    if(uploadError)throw uploadError;
-    const {error:insertError}=await supabase.from("documents").insert({nom:String(values.get("nom")||"").trim(),description:String(values.get("description")||"").trim()||null,chemin_fichier:path,categorie:"document",entreprise_id:currentCompany.id,created_by:currentUser.id});
-    if(insertError){await supabase.storage.from("addiba-documents").remove([path]);throw insertError;}
-    form.reset();say("Document téléversé dans l’espace privé de l’entreprise.",true);await loadDocuments();await loadOverview();
-  }catch(error){fail(error)}finally{setBusy(button,false,"Téléverser un document")}
+$("#company-document-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget, values = new FormData(form), file = values.get("file");
+  if (!String(values.get("nom") || "").trim()) return say("Donnez un nom au document.");
+  if (!file || !file.size) return say("Choisissez un fichier à téléverser.");
+  if (file.size > 50 * 1024 * 1024) return say("Le fichier dépasse la limite configurée de 50 Mo.");
+  if (!/\.(pdf|doc|docx|xls|xlsx|ppt|pptx|png|jpe?g|webp|txt|csv)$/i.test(file.name))
+    return say("Format non accepté. Utilisez PDF, Office, image, TXT ou CSV.");
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const objectPath = currentUser.id + "/" + crypto.randomUUID() + "-" + safeName;
+  const button = form.querySelector('button[type="submit"]');
+  setBusy(button, true, "Téléverser un document");
+  let uploaded = false;
+  try {
+    const { error: uploadError } = await supabase.storage.from("addiba-documents")
+      .upload(objectPath, file, { upsert: false, contentType: file.type || "application/octet-stream" });
+    if (uploadError) throw uploadError;
+    uploaded = true;
+
+    const { error: insertError } = await supabase.from("documents").insert({
+      nom: String(values.get("nom") || "").trim(),
+      description: String(values.get("description") || "").trim() || null,
+      chemin_fichier: objectPath,
+      categorie: "document",
+      entreprise_id: currentCompany.id,
+      created_by: currentUser.id
+    });
+    if (insertError) throw insertError;
+
+    uploaded = false;
+    form.reset();
+    say("Document téléversé dans l’espace privé de l’entreprise.", true);
+    await loadDocuments();
+    await loadOverview();
+  } catch (error) {
+    if (uploaded) {
+      const { error: cleanupError } = await supabase.storage.from("addiba-documents").remove([objectPath]);
+      if (cleanupError) console.error("ADDIBA · nettoyage du fichier orphelin impossible :", cleanupError);
+    }
+    fail(error);
+  } finally {
+    setBusy(button, false, "Téléverser un document");
+  }
 });
 async function loadTeam() {
   const {data,error}=await supabase.from("membres_entreprises").select("id,utilisateur_id,role,statut,created_at")
