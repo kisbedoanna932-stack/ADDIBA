@@ -64,7 +64,7 @@ function render(rows) {
     host.append(card);
   }
 }
-async function loadRequests(user) {
+async async function loadRequests(user) {
   const host = $("#client-requests");
   host.replaceChildren();
   const loading = document.createElement("p");
