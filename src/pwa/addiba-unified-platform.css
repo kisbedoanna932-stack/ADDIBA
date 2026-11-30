@@ -1,0 +1,139 @@
+/* ADDIBA — système visuel unique pour toutes les pages publiques et marques.
+   Palette de référence : navy #101f3c, bleu #1b365c, vert #20bd83, fond #f5f7fb.
+   Cette couche remplace les anciens accents orange/noir des marques sans toucher à leur logique métier. */
+:root{
+  --addiba-navy:#101f3c!important;--addiba-blue:#1b365c!important;
+  --addiba-green:#20bd83!important;--addiba-paper:#f5f7fb!important;
+  --navy:#101f3c;--navy2:#1b365c;--blue:#1b365c;--green:#20bd83;
+  --zaa-navy:#101f3c;--zaa-blue:#1b365c;--zaa-light:#20bd83;
+  --zaa-orange:#20bd83;--zaa-black:#101f3c;--orange:#20bd83;
+  --tx-navy:#101f3c;--tx-blue:#1b365c;--tx-gold:#20bd83;
+  --layout-orange:#20bd83;--layout-green:#20bd83;
+}
+body.addiba-alteva-layout,body.zaamarket-page,body.turinex-page{
+  --layout-navy:#101f3c;--layout-blue:#1b365c;--layout-green:#20bd83;
+  --layout-orange:#20bd83;--layout-paper:#f5f7fb;--layout-ink:#17243c;
+  --layout-muted:#697386;--layout-line:#e7eaf0;
+  --zaa-navy:#101f3c;--zaa-blue:#1b365c;--zaa-light:#20bd83;
+  --zaa-orange:#20bd83;--zaa-black:#101f3c;--orange:#20bd83;
+  --tx-navy:#101f3c;--tx-blue:#1b365c;--tx-gold:#20bd83;
+  background:#f5f7fb!important;color:#17243c;
+}
+body.addiba-alteva-layout *,body.zaamarket-page *,body.turinex-page *{scrollbar-color:#aebdce #f5f7fb}
+body.addiba-alteva-layout header,body.zaamarket-page header,body.turinex-page header,
+body.addiba-alteva-layout .site-header,body.zaamarket-page .site-header,body.turinex-page .site-header{
+  background:#101f3c!important;color:#fff!important;border-color:rgba(255,255,255,.12)!important;
+}
+body.addiba-alteva-layout header a,body.zaamarket-page header a,body.turinex-page header a,
+body.addiba-alteva-layout .site-header a,body.zaamarket-page .site-header a,body.turinex-page .site-header a{
+  color:#fff!important;
+}
+body.addiba-alteva-layout header .logo span,body.zaamarket-page header .logo span,
+body.turinex-page header .logo span{color:#20bd83!important}
+body.addiba-alteva-layout header nav a:hover,body.addiba-alteva-layout header nav a:focus-visible,
+body.addiba-alteva-layout header nav a[aria-current=page],
+body.zaamarket-page header nav a:hover,body.zaamarket-page header nav a:focus-visible,
+body.zaamarket-page header nav a[aria-current=page],
+body.turinex-page header nav a:hover,body.turinex-page header nav a:focus-visible,
+body.turinex-page header nav a[aria-current=page]{color:#20bd83!important}
+body.zaamarket-page .market-menu-toggle,body.zaamarket-page .toggle,
+body.zaamarket-page #menuToggle,body.turinex-page .menu-toggle,
+body.addiba-alteva-layout .menu-toggle{
+  color:#20bd83!important;background:rgba(32,189,131,.10)!important;
+  border:1px solid #20bd83!important;border-radius:10px!important;
+}
+body.zaamarket-page .market-menu-toggle span,body.zaamarket-page .toggle span,
+body.zaamarket-page #menuToggle span{background:#20bd83!important}
+body.zaamarket-page .main-nav,body.zaamarket-page #mainNav,
+body.turinex-page header nav.is-open,body.turinex-page header nav.open{background:#101f3c!important}
+body.zaamarket-page header nav.is-open a,body.zaamarket-page header nav.open a,
+body.zaamarket-page .main-nav a,body.zaamarket-page #mainNav a{color:#fff!important}
+body.zaamarket-page header nav.is-open a:hover,body.zaamarket-page header nav.open a:hover,
+body.zaamarket-page .main-nav a:hover,body.zaamarket-page #mainNav a:hover,
+body.zaamarket-page header nav a[aria-current=page]{color:#20bd83!important;background:rgba(32,189,131,.12)!important}
+body.zaamarket-page header nav.is-open,body.zaamarket-page header nav.open{
+  background:#101f3c!important;border-color:rgba(255,255,255,.14)!important;
+}
+body.addiba-alteva-layout .hero,body.turinex-page .hero,body.zaamarket-page .hero,
+body.zaamarket-page .zaa-hero,body.addiba-alteva-layout .cta,
+body.zaamarket-page .cta,body.turinex-page .cta{
+  background:linear-gradient(125deg,#101f3c 0%,#172f52 58%,#1b365c 100%)!important;color:#fff!important;
+}
+body.addiba-alteva-layout .hero h1,body.zaamarket-page .hero h1,
+body.zaamarket-page .zaa-hero h1,body.turinex-page .hero h1,
+body.addiba-alteva-layout .cta h2,body.zaamarket-page .cta h2,body.turinex-page .cta h2{color:#fff!important}
+body.addiba-alteva-layout .hero h1 span,body.addiba-alteva-layout .hero h1 em,
+body.zaamarket-page .hero h1 span,body.zaamarket-page .zaa-hero h1 span,
+body.turinex-page .hero h1 span,body.turinex-page .hero h1 em,
+body.addiba-alteva-layout .eyebrow,body.zaamarket-page .eyebrow,
+body.zaamarket-page .zaa-eyebrow,body.turinex-page .eyebrow{color:#20bd83!important}
+body.addiba-alteva-layout section,body.zaamarket-page section,body.turinex-page section{scroll-margin-top:90px}
+body.addiba-alteva-layout .intro,body.zaamarket-page .intro,
+body.zaamarket-page .zaa-section-soft,body.turinex-page .intro,
+body.addiba-alteva-layout .soft-section,body.zaamarket-page .soft-section{
+  background:#f5f7fb!important;
+}
+body.addiba-alteva-layout .card,body.addiba-alteva-layout .panel,
+body.addiba-alteva-layout .content-card,body.zaamarket-page .card,
+body.zaamarket-page .zaa-category-card,body.zaamarket-page .category-card,
+body.zaamarket-page .feature-card,body.turinex-page .card{
+  background:#fff!important;border-color:#e3e9f1!important;
+  box-shadow:0 8px 28px rgba(16,31,60,.07)!important;
+}
+body.addiba-alteva-layout h1,body.addiba-alteva-layout h2,body.addiba-alteva-layout h3,
+body.zaamarket-page h1,body.zaamarket-page h2,body.zaamarket-page h3,
+body.turinex-page h1,body.turinex-page h2,body.turinex-page h3{color:#101f3c}
+body.addiba-alteva-layout .btn,body.addiba-alteva-layout .button,
+body.zaamarket-page .btn,body.zaamarket-page .button,body.zaamarket-page .zaa-button,
+body.zaamarket-page .seller-action.primary,body.turinex-page .btn,
+body.turinex-page .button{
+  background:#20bd83!important;border-color:#20bd83!important;color:#101f3c!important;
+}
+body.addiba-alteva-layout .btn.secondary,body.addiba-alteva-layout .button-secondary,
+body.zaamarket-page .btn.secondary,body.zaamarket-page .zaa-button-secondary,
+body.zaamarket-page .button-secondary,body.turinex-page .btn.secondary{
+  background:transparent!important;border-color:#20bd83!important;color:#fff!important;
+}
+body.zaamarket-page .seller-action.secondary{background:#1b365c!important;border-color:#1b365c!important;color:#fff!important}
+body.addiba-alteva-layout .card-icon,body.addiba-alteva-layout .icon,
+body.zaamarket-page .card-icon,body.zaamarket-page .zaa-category-number,
+body.zaamarket-page .icon,body.turinex-page .card-icon,body.turinex-page .icon{
+  background:#e8f8f1!important;color:#13865e!important;
+}
+body.addiba-alteva-layout .notice,body.zaamarket-page .notice,
+body.zaamarket-page .project-status,body.turinex-page .notice{
+  border-left-color:#20bd83!important;background:#eaf8f2!important;color:#285b47!important;
+}
+body.addiba-alteva-layout .site-footer,body.addiba-alteva-layout footer,
+body.zaamarket-page .site-footer,body.zaamarket-page footer,
+body.turinex-page footer{background:#101f3c!important;color:#e8eef7!important}
+body.addiba-alteva-layout footer a,body.zaamarket-page footer a,
+body.turinex-page footer a{color:#20bd83!important}
+body.addiba-alteva-layout input:focus,body.addiba-alteva-layout select:focus,
+body.addiba-alteva-layout textarea:focus,body.zaamarket-page input:focus,
+body.zaamarket-page select:focus,body.zaamarket-page textarea:focus,
+body.turinex-page input:focus,body.turinex-page select:focus,
+body.turinex-page textarea:focus{border-color:#20bd83!important;box-shadow:0 0 0 3px rgba(32,189,131,.13)!important}
+body.addiba-alteva-layout a:focus-visible,body.addiba-alteva-layout button:focus-visible,
+body.zaamarket-page a:focus-visible,body.zaamarket-page button:focus-visible,
+body.turinex-page a:focus-visible,body.turinex-page button:focus-visible{
+  outline:3px solid #20bd83!important;outline-offset:3px!important;
+}
+@media(max-width:760px){
+  body.addiba-alteva-layout header,body.zaamarket-page header,body.turinex-page header{width:100%;max-width:100%}
+  body.addiba-alteva-layout .wrap,body.addiba-alteva-layout .container,
+  body.zaamarket-page .wrap,body.zaamarket-page .container,body.zaamarket-page .zaa-container,
+  body.turinex-page .wrap,body.turinex-page .container{width:90%;max-width:100%}
+  body.addiba-alteva-layout .hero-grid,body.zaamarket-page .hero-grid,
+  body.turinex-page .hero-grid{grid-template-columns:minmax(0,1fr)!important}
+  body.addiba-alteva-layout .grid,body.zaamarket-page .grid,
+  body.zaamarket-page .zaa-category-grid,body.zaamarket-page .category-grid,
+  body.zaamarket-page .feature-grid,body.turinex-page .grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  body.addiba-alteva-layout .actions,body.zaamarket-page .actions,
+  body.zaamarket-page .zaa-actions,body.turinex-page .actions{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  body.addiba-alteva-layout *,body.zaamarket-page *,body.turinex-page *{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
