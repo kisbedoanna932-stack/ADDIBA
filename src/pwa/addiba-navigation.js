@@ -59,6 +59,7 @@
     // Appliquer l'identité propre à ZAAMARKET sur toutes ses pages sans remplacer ses menus natifs.
     if (brand === "ZAAMARKET") {
       document.body.classList.add("zaamarket-page");
+      loadStyle("zaamarket-menu-fix.css");
       return;
     }
 
