@@ -83,7 +83,7 @@
     }
     nav.querySelectorAll("a[href]").forEach(link => {
       const target = new URL(link.getAttribute("href"), location.href);
-      if (target.pathname.replace(/\\/$/, "").endsWith("/" + page) || target.pathname === location.pathname) {
+      if (target.pathname.replace(/\/$/, "").endsWith("/" + page) || target.pathname === location.pathname) {
         link.classList.add("is-current");
         link.setAttribute("aria-current", "page");
       }
