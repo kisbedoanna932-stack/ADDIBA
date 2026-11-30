@@ -90,6 +90,7 @@
     });
     nav.classList.add("addiba-global-nav");
     nav.setAttribute("aria-label", brand ? "Navigation " + brand : "Navigation ADDIBA");
+    nav.setAttribute("aria-hidden", "true");
     if (!nav.id) nav.id = "addiba-global-menu";
 
     let toggle = container.querySelector(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle, .toggle")
@@ -110,6 +111,7 @@
 
     const close = (restoreFocus = false) => {
       nav.classList.remove("is-open", "open");
+      nav.setAttribute("aria-hidden", "true");
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Ouvrir le menu");
       if (restoreFocus) toggle.focus();
@@ -123,8 +125,9 @@
         event.stopImmediatePropagation();
         const opening = toggle.getAttribute("aria-expanded") !== "true";
         if (opening) {
-          nav.classList.add("is-open");
+          nav.classList.add("is-open", "open");
           toggle.setAttribute("aria-expanded", "true");
+          nav.setAttribute("aria-hidden", "false");
           toggle.setAttribute("aria-label", "Fermer le menu");
         } else {
           close();
@@ -145,7 +148,7 @@
       });
 
       window.addEventListener("resize", () => {
-        if (window.matchMedia("(min-width: 761px)").matches) close();
+        if (window.matchMedia("(min-width: 1101px)").matches) close();
       });
     }
   }
