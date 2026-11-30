@@ -73,12 +73,21 @@
       container.append(nav);
     }
 
-    const links = brand ? BRAND[brand] : GLOBAL;
-    nav.innerHTML = links.map(([label, href]) =>
-      '<a href="' + href + '"' +
-      (page === href ? ' class="is-current" aria-current="page"' : "") +
-      ">" + label + "</a>"
-    ).join("");
+    /* Conserver impérativement les liens propres à chaque page.
+       Ne créer des liens de secours que si la page ne possède aucun lien de navigation. */
+    if (!nav.querySelector("a")) {
+      const links = brand ? BRAND[brand] : GLOBAL;
+      nav.innerHTML = links.map(([label, href]) =>
+        '<a href="' + href + '">' + label + "</a>"
+      ).join("");
+    }
+    nav.querySelectorAll("a[href]").forEach(link => {
+      const target = new URL(link.getAttribute("href"), location.href);
+      if (target.pathname.replace(/\\/$/, "").endsWith("/" + page) || target.pathname === location.pathname) {
+        link.classList.add("is-current");
+        link.setAttribute("aria-current", "page");
+      }
+    });
     nav.classList.add("addiba-global-nav");
     nav.setAttribute("aria-label", brand ? "Navigation " + brand : "Navigation ADDIBA");
     if (!nav.id) nav.id = "addiba-global-menu";
