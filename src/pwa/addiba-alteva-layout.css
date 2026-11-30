@@ -13,7 +13,8 @@
   box-shadow:0 7px 24px rgba(16,31,60,.10)
 }
 .addiba-alteva-layout .logo{color:#fff!important}
-.addiba-alteva-layout .logo span{color:var(--layout-green)!important}
+.addiba-alteva-layout .logo>span{color:#fff!important}
+.addiba-alteva-layout .logo>span>span{color:var(--layout-green)!important}
 .addiba-alteva-layout header nav a,.addiba-alteva-layout .main-nav a{color:#f1f5fb}
 .addiba-alteva-layout header nav a:hover,.addiba-alteva-layout .main-nav a:hover,
 .addiba-alteva-layout header nav a[aria-current=page],
@@ -31,9 +32,11 @@
 /* Accents par univers : ZAAMARKET orange/noir, ALTEVA vert, TURINEX doré. */
 body.zaamarket-page{--layout-green:#f5a623;--layout-orange:#f5a623}
 body.zaamarket-page header,body.zaamarket-page .site-header{background:#111!important}
-body.zaamarket-page .logo span{color:#f5a623!important}
+body.zaamarket-page .logo>span{color:#fff!important}
+body.zaamarket-page .logo>span>span{color:#f5a623!important}
 body:has(header .logo[href*="turinex"]) {--layout-green:#e6a34d}
-body:has(header .logo[href*="turinex"]) .logo span{color:#e6a34d!important}
+body:has(header .logo[href*="turinex"]) .logo>span{color:#fff!important}
+body:has(header .logo[href*="turinex"]) .logo>span>span{color:#e6a34d!important}
 body:has(header .logo[href*="turinex"]) header nav a[aria-current=page]{color:#e6a34d!important}
 
 /* Titres de rubriques et cartes : même hiérarchie sur toutes les pages publiques. */
