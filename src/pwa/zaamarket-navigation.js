@@ -163,19 +163,72 @@
     inner.append(logo, toggle, nav);
     header.append(inner);
     const close = () => {
-      header.classList.remove("menu-open");
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Ouvrir le menu");
-      document.body.style.overflow = "";
+      applyMenuLayout(false);
     };
-    toggle.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") !== "true";
+    const setImportant = (node, property, value) => node.style.setProperty(property, value, "important");
+    const applyMenuLayout = (open) => {
       header.classList.toggle("menu-open", open);
       nav.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
       document.body.style.overflow = open ? "hidden" : "";
+
+      if (open) {
+        // Disposition imposée directement aux éléments pour neutraliser les anciennes règles CSS.
+        setImportant(header, "position", "fixed");
+        setImportant(header, "inset", "0");
+        setImportant(header, "z-index", "12000");
+        setImportant(header, "display", "block");
+        setImportant(header, "width", "100vw");
+        setImportant(header, "height", "100dvh");
+        setImportant(header, "max-height", "100dvh");
+        setImportant(header, "padding", "14px 0 20px");
+        setImportant(header, "overflow", "hidden");
+        setImportant(header, "background", "#111111");
+        setImportant(inner, "display", "grid");
+        setImportant(inner, "grid-template-columns", "minmax(0,1fr) 46px");
+        setImportant(inner, "grid-template-rows", "54px minmax(0,1fr)");
+        setImportant(inner, "align-items", "center");
+        setImportant(inner, "gap", "14px 12px");
+        setImportant(inner, "width", "90%");
+        setImportant(inner, "height", "100%");
+        setImportant(inner, "min-height", "0");
+        setImportant(inner, "margin", "0 auto");
+        setImportant(logo, "display", "inline-flex");
+        setImportant(logo, "grid-column", "1");
+        setImportant(logo, "grid-row", "1");
+        setImportant(logo, "visibility", "visible");
+        setImportant(logo, "opacity", "1");
+        setImportant(logo, "color", "#ffffff");
+        setImportant(toggle, "display", "flex");
+        setImportant(toggle, "grid-column", "2");
+        setImportant(toggle, "grid-row", "1");
+        setImportant(toggle, "position", "relative");
+        setImportant(toggle, "z-index", "12003");
+        setImportant(nav, "position", "static");
+        setImportant(nav, "inset", "auto");
+        setImportant(nav, "grid-column", "1 / -1");
+        setImportant(nav, "grid-row", "2");
+        setImportant(nav, "display", "flex");
+        setImportant(nav, "flex-direction", "column");
+        setImportant(nav, "align-items", "stretch");
+        setImportant(nav, "justify-content", "flex-start");
+        setImportant(nav, "width", "100%");
+        setImportant(nav, "height", "100%");
+        setImportant(nav, "max-height", "100%");
+        setImportant(nav, "min-height", "0");
+        setImportant(nav, "margin", "0");
+        setImportant(nav, "padding", "18px 0 28px");
+        setImportant(nav, "overflow-y", "auto");
+        setImportant(nav, "background", "transparent");
+        setImportant(nav, "border-top", "1px solid rgba(255,255,255,.16)");
+        setImportant(nav, "z-index", "auto");
+      } else {
+        for (const node of [header, inner, logo, toggle, nav]) node.removeAttribute("style");
+      }
+    };
+    toggle.addEventListener("click", () => {
+      applyMenuLayout(toggle.getAttribute("aria-expanded") !== "true");
     });
     nav.addEventListener("click", event => {
       if (event.target.closest("a")) close();
