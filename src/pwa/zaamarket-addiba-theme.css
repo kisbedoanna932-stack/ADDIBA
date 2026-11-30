@@ -66,3 +66,32 @@ body{background:#f5f7fb!important;color:#17243a!important}
  .site-header:has(#zaamarket-navigation.is-open) .header-inner{align-content:flex-start!important;row-gap:22px!important}
  .site-header:has(#zaamarket-navigation.is-open) #zaamarket-navigation.is-open{position:static!important;inset:auto!important;grid-column:auto!important;width:100%!important;height:auto!important;max-height:none!important;padding:18px 0 0!important;border-top:1px solid rgba(255,255,255,.16)!important}
 }
+
+/* Harmonisation des variantes de pages ZAAMARKET ayant un en-tête natif */
+body.zaamarket-page > header:not(.site-header){background:#101f3c!important;color:#fff!important}
+body.zaamarket-page > header a{color:#fff!important}
+body.zaamarket-page .logo span{color:#20bd83!important}
+body.zaamarket-page header nav a:hover,
+body.zaamarket-page header nav a[aria-current="page"]{color:#20bd83!important}
+body.zaamarket-page .toggle,
+body.zaamarket-page header button{border-color:rgba(255,255,255,.3)!important;color:#fff!important}
+body.zaamarket-page .hero{background:linear-gradient(125deg,#101f3c,#1b365c)!important}
+body.zaamarket-page .eyebrow{color:#20bd83!important}
+body.zaamarket-page .notice,
+body.zaamarket-page .project-status{border-left-color:#20bd83!important;background:#eafaf3!important;color:#173d33!important}
+body.zaamarket-page .category,
+body.zaamarket-page .category-card{border-top-color:#20bd83!important;border-bottom-color:#20bd83!important}
+body.zaamarket-page .category button,
+body.zaamarket-page .filter[aria-pressed="true"],
+body.zaamarket-page .add-cart,
+body.zaamarket-page .button,
+body.zaamarket-page .seller-action.primary{background:#20bd83!important;border-color:#20bd83!important;color:#082b25!important}
+body.zaamarket-page footer{background:#101f3c!important;color:#e7eef8!important}
+body.zaamarket-page footer a{color:#20bd83!important}
+body.zaamarket-page .price{color:#101f3c!important}
+@media(max-width:760px){
+ body.zaamarket-page:has(header #mainNav.open) > header{background:#101f3c!important}
+ body.zaamarket-page header #mainNav.open{border-top:1px solid rgba(255,255,255,.18)!important}
+ body.zaamarket-page header #mainNav.open a{color:#20bd83!important}
+ body.zaamarket-page header #mainNav.open a:last-child{color:#fff!important}
+}
