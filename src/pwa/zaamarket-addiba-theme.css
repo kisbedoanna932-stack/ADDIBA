@@ -1,0 +1,68 @@
+/* ZAAMARKET — identité visuelle harmonisée avec ADDIBA */
+:root{
+ --black:#101f3c; --black-soft:#1b365c; --orange:#20bd83;
+ --white:#ffffff; --text:#17243a; --muted:#66758b;
+ --surface:#f5f7fb; --line:#e3eaf2; --content:1120px;
+ --zaamarket-navy:#101f3c; --zaamarket-navy-2:#1b365c;
+ --zaamarket-green:#20bd83; --zaamarket-bg:#f5f7fb;
+}
+html{scroll-behavior:smooth}
+body{background:#f5f7fb!important;color:#17243a!important}
+.site-header{position:relative;background:#101f3c!important;color:#fff!important}
+.site-header .logo,.site-header .logo:visited{color:#fff!important}
+.site-header .logo span{color:#20bd83!important}
+.site-header .main-nav a,.site-header #zaamarket-navigation a,
+.site-header #zaamarket-navigation a:link,.site-header #zaamarket-navigation a:visited{
+ color:#edf3fb!important;background:transparent!important
+}
+.site-header .main-nav a:hover,.site-header .main-nav a:focus-visible,
+.site-header #zaamarket-navigation a:hover,.site-header #zaamarket-navigation a:focus-visible,
+.site-header #zaamarket-navigation a[aria-current="page"]{
+ color:#20bd83!important;background:rgba(32,189,131,.10)!important
+}
+.site-header #zaamarket-navigation a:focus-visible{outline:2px solid #20bd83!important}
+.market-menu-toggle{
+ color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;
+ background:rgba(255,255,255,.08)!important
+}
+.hero{background:linear-gradient(135deg,#101f3c 0%,#1b365c 100%)!important;color:#fff!important}
+.hero .eyebrow,.hero h1 span{color:#20bd83!important}
+.button,.seller-action.primary{
+ background:#20bd83!important;border-color:#20bd83!important;color:#082b25!important
+}
+.button-secondary{background:transparent!important;border-color:#20bd83!important;color:#fff!important}
+.section-heading::after{background:#20bd83!important}
+.project-status{border-left-color:#20bd83!important;background:#eafaf3!important;color:#173d33!important}
+.soft-section{background:#f5f7fb!important}
+.category-card{border-bottom-color:#20bd83!important}
+.category-card,.feature-card,.seller-action{
+ background:#fff!important;border-color:#e3eaf2!important;color:#17243a!important
+}
+.seller-action.primary{background:#20bd83!important;color:#082b25!important}
+.seller-action.secondary{background:#1b365c!important;border-color:#1b365c!important;color:#fff!important}
+.seller-action.secondary span{color:#e4edf8!important}
+.cta{background:#1b365c!important;color:#fff!important}
+.site-footer{background:#101f3c!important;color:#e7eef8!important}
+.site-footer a{color:#20bd83!important}
+:focus-visible{outline-color:#20bd83!important}
+#zaamarket-navigation.is-open{
+ display:flex!important;position:fixed!important;inset:0!important;z-index:100000!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;
+ margin:0!important;padding:112px 7vw 32px!important;overflow-y:auto!important;
+ flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+ gap:8px!important;background:#101f3c!important;border:0!important;box-shadow:none!important
+}
+#zaamarket-navigation.is-open a{
+ display:flex!important;align-items:center!important;min-height:52px!important;width:100%!important;
+ padding:10px 16px!important;color:#20bd83!important;font-size:17px!important;font-weight:800!important;
+ background:transparent!important;border-radius:9px!important
+}
+#zaamarket-navigation.is-open a:last-child{color:#fff!important}
+@media(max-width:650px){
+ .site-header{z-index:100001!important}
+ .site-header .header-inner{position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important}
+ #zaamarket-navigation.is-open{padding-top:120px!important}
+ .site-header:has(#zaamarket-navigation.is-open){position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;overflow-y:auto!important;padding:20px 0!important}
+ .site-header:has(#zaamarket-navigation.is-open) .header-inner{align-content:flex-start!important;row-gap:22px!important}
+ .site-header:has(#zaamarket-navigation.is-open) #zaamarket-navigation.is-open{position:static!important;inset:auto!important;grid-column:auto!important;width:100%!important;height:auto!important;max-height:none!important;padding:18px 0 0!important;border-top:1px solid rgba(255,255,255,.16)!important}
+}
