@@ -49,12 +49,17 @@ async function init() {
   await load();
 }
 async function load() {
-  list.innerHTML = '<div class="empty">Chargement des demandes…</div>';
-  const {data,error} = await supabase.from("alteva_demandes")
-    .select("id,reference,nom_complet,email,telephone,organisation,pays,domaine,type_demande,description,urgence,statut,internal_notes,client_user_id,created_at")
-    .order("created_at",{ascending:false}).limit(250);
-  if(error) { console.error(error); say("Impossible de charger les demandes. Vérifie les autorisations Supabase.",true); list.innerHTML='<div class="empty">Chargement impossible.</div>'; return; }
-  requests = data || [];
+  list.innerHTML = '<div class="empty">Chargement de tout l’historique des demandes…</div>';
+  requests = [];
+  const pageSize = 200;
+  for (let from = 0; ; from += pageSize) {
+    const {data:page,error} = await supabase.from("alteva_demandes")
+      .select("id,reference,nom_complet,email,telephone,organisation,pays,domaine,type_demande,description,urgence,statut,internal_notes,client_user_id,created_at")
+      .order("created_at",{ascending:false}).range(from,from+pageSize-1);
+    if(error) { console.error(error); say("Impossible de charger les demandes. Vérifie les autorisations Supabase.",true); list.innerHTML='<div class="empty">Chargement impossible.</div>'; return; }
+    requests.push(...(page||[]));
+    if(!page || page.length < pageSize) break;
+  }
   clients = buildClients(requests);
   const accountIds = [...new Set(requests.map(item=>item.client_user_id).filter(Boolean))];
   clientProfiles = new Map();
@@ -74,15 +79,22 @@ async function load() {
     else clientManagement = new Map((managed.data || []).map(item=>[item.user_id,item]));
   } else clientManagement = new Map();
   if (requests.length) {
-    const {data:messageRows,error:messageError} = await supabase.from("alteva_messages")
-      .select("id,demande_id,message,created_at")
-      .in("demande_id",requests.map(item=>item.id))
-      .order("created_at",{ascending:true});
+    const messageRows = [];
+    let messageError = null;
+    const requestIds = requests.map(item=>item.id);
+    for (let i=0; i<requestIds.length; i+=100) {
+      const {data:batch,error} = await supabase.from("alteva_messages")
+        .select("id,demande_id,message,created_at")
+        .in("demande_id",requestIds.slice(i,i+100))
+        .order("created_at",{ascending:true});
+      if (error) { messageError = error; break; }
+      messageRows.push(...(batch||[]));
+    }
     if (messageError) {
       console.error(messageError);
       say("Les demandes sont chargées, mais les messages clients ne sont pas disponibles.",true);
       messages = [];
-    } else messages = messageRows || [];
+    } else messages = messageRows;
   } else messages = [];
   $("#count-total").textContent = requests.length;
   $("#count-new").textContent = requests.filter(x=>x.statut==="nouvelle").length;
@@ -90,6 +102,7 @@ async function load() {
   $("#count-done").textContent = requests.filter(x=>x.statut==="terminee").length;
   renderClients();
   render();
+  say(requests.length.toLocaleString("fr-FR")+" demande(s) chargée(s) — historique complet.");
 }
 function buildClients(rows) {
   const grouped = new Map();
