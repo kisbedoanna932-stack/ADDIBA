@@ -96,7 +96,7 @@ async function loadFinance(){
  }
  const total=(type)=>data.filter(x=>x.type===type).reduce((sum,x)=>sum+Number(x.montant||0),0);
  const revenue=total("revenu"),expense=total("depense"),balance=revenue-expense,movements=revenue+expense;
- const summary='<div class="finance-totals finance-totals-four"><div><span>Total des revenus</span><strong>'+money(revenue)+'</strong></div><div><span>Total des dépenses</span><strong>'+money(expense)+'</strong></div><div><span>Solde net</span><strong>'+money(balance)+'</strong></div><div><span>Total des mouvements</span><strong>'+money(movements)+'</strong></div></div><p class="finance-total-note">'+data.length+' opération(s) comptabilisée(s) · Calcul automatique sur tout l’historique enregistré.</p>';
+ const summary='<div class="finance-totals finance-totals-four"><div><span>Total des revenus</span><strong>'+money(revenue)+'</strong></div><div><span>Total des dépenses</span><strong>'+money(expense)+'</strong></div><div><span>Solde net</span><strong>'+money(balance)+'</strong></div><div><span>Total général des opérations</span><strong>'+money(movements)+'</strong></div></div><p class="finance-total-note">'+data.length+' opération(s) comptabilisée(s) · Calcul automatique sur tout l’historique enregistré.</p>';
  const table=data.length?'<table><thead><tr><th>Date</th><th>Libellé</th><th>Type</th><th>Montant</th><th>Catégorie</th></tr></thead><tbody>'+data.map(x=>'<tr><td>'+date(x.date_operation)+'</td><td>'+esc(x.libelle)+'</td><td>'+esc(x.type)+'</td><td>'+money(x.montant)+'</td><td>'+esc(x.categorie||"—")+'</td></tr>').join("")+'</tbody></table>':'<div class="empty">Aucune opération enregistrée.</div>';
  $("#finance-list").innerHTML=summary+table;
 }
