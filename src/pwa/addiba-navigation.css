@@ -15,7 +15,8 @@
 .addiba-global-header > .wrap.nav,
 .addiba-global-header > .nav,
 .addiba-global-header > .container,
-.addiba-global-header > .header-inner {
+.addiba-global-header > .header-inner,
+.addiba-global-header > .bar {
   width: min(1160px, 90%);
   min-height: 76px;
   margin: 0 auto;
