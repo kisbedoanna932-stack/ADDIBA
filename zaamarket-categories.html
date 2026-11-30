@@ -21,8 +21,9 @@ footer{background:#090909;color:#ddd;text-align:center;padding:25px 12px;font-si
 @media(max-width:520px){.grid{grid-template-columns:1fr}.hero h1{font-size:36px}}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 </style>
+<link rel="stylesheet" href="./src/pwa/addiba-mobile.css?v=20261130-2">
 <link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css">
-    <link rel="stylesheet" href="./src/pwa/zaamarket-addiba-theme.css?v=20261130-7">
+    <link rel="stylesheet" href="./src/pwa/zaamarket-addiba-theme.css?v=20261130-8">
 </head>
 <body class="zaamarket-page">
 <header class="site-header zaamarket-site-header" aria-label="En-tête ZAAMARKET"></header>
@@ -100,10 +101,10 @@ $("products").addEventListener("click",event=>{
  button.textContent="Ajouté au panier ✓";setTimeout(()=>button.textContent="Ajouter au panier",1800);
 });
 
-$("menuToggle").addEventListener("click",()=>{const open=$("mainNav").classList.toggle("open");$("menuToggle").setAttribute("aria-expanded",String(open));$("menuToggle").textContent=open?"×":"☰"});
+// Le menu est construit et géré par zaamarket-navigation.js.
 try{await load()}catch(error){console.error("ZAAMARKET catalogue:",error);$("categoryState").textContent="Impossible de charger les catégories. Vérifie ta connexion puis réessaie.";$("productState").textContent="Le catalogue n’a pas pu être chargé. Aucun produit local ou fictif n’a été utilisé."}
 </script>
 <script src="./src/pwa/addiba-pwa.js" defer></script>
 <script src="./src/pwa/addiba-navigation.js" defer></script>
-  <script src="./src/pwa/zaamarket-navigation.js?v=20261130-2" defer></script>
+  <script src="./src/pwa/zaamarket-navigation.js?v=20261130-3" defer></script>
 </body></html>
