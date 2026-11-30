@@ -52,7 +52,7 @@
       "addiba-navigation.css": "20261130-menu-4",
       "addiba-mobile.css": "20261130-menu-4",
       "addiba-brand-polish.css": "20261130-menu-4",
-      "zaamarket-addiba-theme.css": "20261130-5"
+      "zaamarket-addiba-theme.css": "20261130-9"
     };
     const versionedHref = "./src/pwa/" + path + (versions[path] ? "?v=" + versions[path] : "");
     const existing = [...document.querySelectorAll('link[rel="stylesheet"]')]
