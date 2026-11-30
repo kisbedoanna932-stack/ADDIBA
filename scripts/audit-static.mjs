@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const ignoredSchemes = /^(?:https?:|mailto:|tel:|data:|javascript:|\/\/)/i;
+const ignoredSchemes = /^(?:https?:|mailto:|tel:|data:|javascript:|\\/\\/)/i;
 const htmlFiles = [];
 const walk = (dir) => {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -27,20 +27,19 @@ for (const file of htmlFiles) {
   const source = fs.readFileSync(file, "utf8");
   const rel = path.relative(root, file);
   const ids = new Set();
-  for (const match of source.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)) {
+  for (const match of source.matchAll(/\\bid\\s*=\\s*["']([^"']+)["']/gi)) {
     if (ids.has(match[1])) warnings.push(`${rel}: duplicate id="${match[1]}"`);
     ids.add(match[1]);
   }
-  for (const match of source.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
+  for (const match of source.matchAll(/\\b(?:src|href)\\s*=\\s*["']([^"']+)["']/gi)) {
     let target = match[1].trim();
-    // Les attributs construits dynamiquement dans un template literal ne sont pas des chemins statiques.
     if (!target || target.includes("${") || target.startsWith("#") || ignoredSchemes.test(target)) continue;
     try { target = decodeURIComponent(target); } catch {}
     target = target.split(/[?#]/, 1)[0];
     if (!target) continue;
     references++;
     const resolved = target.startsWith("/")
-      ? path.join(root, target.replace(/^\/+/, ""))
+      ? path.join(root, target.replace(/^\\/+/, ""))
       : path.resolve(path.dirname(file), target);
     if (!fs.existsSync(resolved)) failures.push(`${rel}: missing local asset/page -> ${match[1]}`);
   }
@@ -53,9 +52,34 @@ const required = [
   "espace-fondateur.html",
   "nos-projets.html",
   "src/lib/supabase-client.js",
-  "src/lib/supabase-config.js"
+  "src/lib/supabase-config.js",
+  "service-worker.js"
 ];
 for (const item of required) if (!fs.existsSync(path.join(root, item))) failures.push(`Required file missing: ${item}`);
+
+// Vérifie aussi que chaque ressource déclarée dans le précache PWA existe.
+const serviceWorkerPath = path.join(root, "service-worker.js");
+if (fs.existsSync(serviceWorkerPath)) {
+  const serviceWorker = fs.readFileSync(serviceWorkerPath, "utf8");
+  const coreMatch = serviceWorker.match(/const\\s+CORE_FILES\\s*=\\s*\\[([\\s\\S]*?)\\];/);
+  if (!coreMatch) {
+    failures.push("service-worker.js: CORE_FILES list not found or not statically declared");
+  } else {
+    const entries = [...coreMatch[1].matchAll(/["']([^"']+)["']/g)].map(match => match[1]);
+    if (!entries.length) failures.push("service-worker.js: CORE_FILES is empty");
+    for (const entry of entries) {
+      if (/^(?:https?:|data:|\\/\\/)/i.test(entry)) continue;
+      const localPath = entry.replace(/^\\.\\//, "");
+      const resolved = path.resolve(root, localPath);
+      if (!resolved.startsWith(root + path.sep) && resolved !== root) {
+        failures.push(`service-worker.js: precache path escapes repository -> ${entry}`);
+      } else if (!fs.existsSync(resolved)) {
+        failures.push(`service-worker.js: precache resource missing -> ${entry}`);
+      }
+    }
+    console.log(`PWA precache audit: ${entries.length} resources checked.`);
+  }
+}
 
 console.log(`ADDIBA static audit: ${htmlFiles.length} HTML pages, ${references} local references checked.`);
 console.log(`Failures: ${failures.length} | Warnings: ${warnings.length}`);
