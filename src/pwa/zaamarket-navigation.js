@@ -1,14 +1,16 @@
 (() => {
   "use strict";
+  // Navigation centrale ADDIBA : ZAAMARKET reste une marque intégrée au groupe.
   const links = [
-    ["Accueil", "zaamarket.html"],
-    ["À propos", "zaamarket-apropos.html"],
-    ["Catégories", "zaamarket-categories.html"],
-    ["Notre approche", "zaamarket-approche.html"],
-    ["Services", "zaamarket-services.html"],
-    ["Vendeurs", "zaamarket-vendeurs.html"],
-    ["Mon panier", "zaamarket-panier.html"],
-    ["Groupe ADDIBA", "index.html"]
+    ["Accueil", "index.html"],
+    ["À propos", "a-propos.html"],
+    ["Vision et mission", "mission.html"],
+    ["Nos marques", "nos-marques.html"],
+    ["Projets", "projets.html"],
+    ["Domaines", "domaines.html"],
+    ["Contact", "contact.html"],
+    ["Espace fondateur", "connexion.html"],
+    ["Inscrire une entreprise", "inscription.html"]
   ];
 
   function applyBrandStyles() {
@@ -22,7 +24,7 @@
         display:block!important;width:100%!important;min-height:0!important;
         margin:0!important;padding:10px 0!important;overflow:visible!important;
         background:#101f3c!important;color:#ffffff!important;
-        border:0!important;border-bottom:1px solid rgba(245,166,35,.4)!important;
+        border:0!important;border-bottom:1px solid rgba(255,255,255,.12)!important;
         box-shadow:0 8px 24px rgba(0,0,0,.22)!important;
       }
       body.zaamarket-page > header.zaamarket-site-header .zaamarket-header-inner {
@@ -36,12 +38,12 @@
         font:900 clamp(23px,2.5vw,30px)/1.1 Inter,system-ui,sans-serif!important;
         letter-spacing:.04em!important;white-space:nowrap!important;text-decoration:none!important;
       }
-      body.zaamarket-page > header.zaamarket-site-header .logo span {color:#f5a623!important}
+      body.zaamarket-page > header.zaamarket-site-header .logo span {color:#20bd83!important}
       body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle {
         display:none!important;flex:0 0 46px!important;width:46px!important;height:46px!important;
         min-width:46px!important;min-height:46px!important;margin:0 0 0 auto!important;padding:10px!important;
         align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:5px!important;
-        border:1px solid #f5a623!important;border-radius:10px!important;background:#1d1d1d!important;
+        border:1px solid #20bd83!important;border-radius:10px!important;background:#1b365c!important;
         color:#ffffff!important;cursor:pointer!important;
       }
       body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle span {
@@ -123,7 +125,7 @@
       }
     `;
     style.textContent += `
-      /* Valeurs finales harmonisées avec ADDIBA ; l'identité noire/orange reste intacte. */
+      /* Valeurs finales harmonisées avec ADDIBA ; l'identité visuelle est alignée sur ADDIBA. */
       body.zaamarket-page > header.zaamarket-site-header .zaamarket-header-inner {
         width:min(1160px,90%)!important; min-height:76px!important; gap:20px!important;
       }
@@ -156,6 +158,25 @@
         body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a[aria-current="page"] {
           color:#fff!important; background:transparent!important;
         }
+      }
+    `;
+    style.textContent += `
+      /* États et bouton d'action conformes à la navigation ADDIBA. */
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a[aria-current="page"] {
+        color:#20bd83!important;background:transparent!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:hover,
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:focus-visible,
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a:hover,
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a:focus-visible {
+        color:#20bd83!important;background:rgba(32,189,131,.12)!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a[href$="inscription.html"] {
+        padding:10px 13px!important;border-radius:8px!important;
+        background:#20bd83!important;color:#08213a!important;font-weight:800!important;
+      }
+      body.zaamarket-page > header.zaamarket-site-header nav.main-nav a[href$="inscription.html"]:hover {
+        background:#48dba5!important;color:#08213a!important;
       }
     `;
     document.head.append(style);
