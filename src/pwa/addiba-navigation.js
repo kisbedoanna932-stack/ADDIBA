@@ -49,9 +49,9 @@
 
   function loadStyle(path) {
     const versions = {
-      "addiba-navigation.css": "20261130-menu-2",
-      "addiba-mobile.css": "20261130-menu-2",
-      "addiba-brand-polish.css": "20261130-menu-2",
+      "addiba-navigation.css": "20261130-menu-3",
+      "addiba-mobile.css": "20261130-menu-3",
+      "addiba-brand-polish.css": "20261130-menu-3",
       "zaamarket-addiba-theme.css": "20261130-5"
     };
     const versionedHref = "./src/pwa/" + path + (versions[path] ? "?v=" + versions[path] : "");
