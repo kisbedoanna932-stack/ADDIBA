@@ -21,6 +21,7 @@ footer{background:#090909;color:#ddd;text-align:center;padding:25px 12px;font-si
 @media(max-width:520px){.grid{grid-template-columns:1fr}.hero h1{font-size:36px}}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 </style>
+<link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css">
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="./zaamarket.html">ZAA<span>MARKET</span></a><button class="toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Ouvrir le menu">☰</button><nav id="mainNav" aria-label="Navigation ZAAMARKET"><a href="./zaamarket.html">Accueil</a><a href="./zaamarket-apropos.html">À propos</a><a href="./zaamarket-categories.html" aria-current="page">Catégories</a><a href="./zaamarket-approche.html">Notre approche</a><a href="./zaamarket-services.html">Services</a><a href="./zaamarket-vendeurs.html">Vendeurs</a><a href="./zaamarket-panier.html">Mon panier</a><a href="./index.html">Groupe ADDIBA</a></nav></div></header>
@@ -102,4 +103,5 @@ $("menuToggle").addEventListener("click",()=>{const open=$("mainNav").classList.
 try{await load()}catch(error){console.error("ZAAMARKET catalogue:",error);$("categoryState").textContent="Impossible de charger les catégories. Vérifie ta connexion puis réessaie.";$("productState").textContent="Le catalogue n’a pas pu être chargé. Aucun produit local ou fictif n’a été utilisé."}
 </script>
 <script src="./src/pwa/addiba-pwa.js" defer></script>
+<script src="./src/pwa/addiba-navigation.js" defer></script>
 </body></html>
