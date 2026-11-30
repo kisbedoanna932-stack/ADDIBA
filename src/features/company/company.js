@@ -167,7 +167,7 @@ $("#company-profile-form").addEventListener("submit", async event => {
   const button = form.querySelector('button[type="submit"]');
   setBusy(button, true, "Enregistrer les modifications");
   try {
-    const { data, error } = await supabase.from("entreprises").update({...payload,updated_at:new Date().toISOString()})
+    const { data, error } = await supabase.from("entreprises").update(payload)
       .eq("id",currentCompany.id).select("id,nom,secteur,pays,email,telephone,statut,created_by").single();
     if (error) throw error;
     currentCompany = data;
@@ -227,7 +227,7 @@ async function loadEmployees() {
   const {data,error}=await supabase.from("employes").select("id,nom_complet,poste,email,telephone,date_recrutement,statut,created_at")
     .eq("entreprise_id",currentCompany.id).order("created_at",{ascending:false});
   if(error)throw error;
-  $("#company-employees-list").innerHTML=data.length?'<table><thead><tr><th>Employé</th><th>Fonction</th><th>Contact</th><th>Statut</th></tr></thead><tbody>'+data.map(row=>'<tr><td><strong>'+esc(row.nom_complet)+'</strong><br><small>'+date(row.date_embauche)+'</small></td><td>'+esc(row.poste||"—")+'<br>'+esc(row.departement||"")+'</td><td>'+esc(row.email||"—")+'<br>'+esc(row.telephone||"")+'</td><td>'+esc(row.statut)+'</td></tr>').join("")+'</tbody></table>':'<div class="company-empty">Aucun employé enregistré.</div>';
+  $("#company-employees-list").innerHTML=data.length?'<table><thead><tr><th>Employé</th><th>Fonction</th><th>Contact</th><th>Statut</th></tr></thead><tbody>'+data.map(row=>'<tr><td><strong>'+esc(row.nom_complet)+'</strong><br><small>'+date(row.date_recrutement)+'</small></td><td>'+esc(row.poste||"—")+'</td><td>'+esc(row.email||"—")+'<br>'+esc(row.telephone||"")+'</td><td>'+esc(row.statut)+'</td></tr>').join("")+'</tbody></table>':'<div class="company-empty">Aucun employé enregistré.</div>';
 }
 $("#company-employee-form").addEventListener("submit",async event=>{
   event.preventDefault();if(!canManage)return say("Vous n’avez pas les droits pour gérer le personnel.");
@@ -257,10 +257,10 @@ $("#company-finance-form").addEventListener("submit",async event=>{
   catch(error){fail(error)}finally{setBusy(button,false,"Enregistrer l’opération")}
 });
 async function loadDocuments() {
-  const {data,error}=await supabase.from("documents").select("id,nom,description,chemin_fichier,categorie,,created_by,,created_at")
+  const {data,error}=await supabase.from("documents").select("id,nom,description,chemin_fichier,categorie,created_at")
     .eq("entreprise_id",currentCompany.id).order("created_at",{ascending:false}).limit(100);
   if(error)throw error;
-  $("#company-documents-list").innerHTML=data.length?'<table><thead><tr><th>Document</th><th>Visibilité</th><th>Taille</th><th>Date</th><th>Accès</th></tr></thead><tbody>'+data.map(row=>'<tr><td><strong>'+esc(row.nom)+'</strong><br><small>'+esc(row.description||"")+'</small></td><td>'+esc(row.)+'</td><td>'+esc(row.?Math.round(row./1024)+" Ko":"—")+'</td><td>'+new Date(row.created_at).toLocaleDateString("fr-FR")+'</td><td>'+'<button class="company-secondary" data-document="'+esc(row.chemin_fichier)+'">Ouvrir</button>'+'</td></tr>').join("")+'</tbody></table>':'<div class="company-empty">Aucun document disponible.</div>';
+  $("#company-documents-list").innerHTML=data.length?'<table><thead><tr><th>Document</th><th>Catégorie</th><th>Date</th><th>Accès</th></tr></thead><tbody>'+data.map(row=>'<tr><td><strong>'+esc(row.nom)+'</strong><br><small>'+esc(row.description||"")+'</small></td><td>'+esc(row.categorie||"—")+'</td><td>'+new Date(row.created_at).toLocaleDateString("fr-FR")+'</td><td><button class="company-secondary" data-document="'+esc(row.chemin_fichier)+'">Ouvrir</button></td></tr>').join("")+'</tbody></table>':'<div class="company-empty">Aucun document disponible.</div>';
   $("#company-documents-list").querySelectorAll("[data-document]").forEach(button=>button.addEventListener("click",async()=>{const {data:link,error:linkError}=await supabase.storage.from("addiba-documents").createSignedUrl(button.dataset.document,60);if(linkError)return fail(linkError);window.open(link.signedUrl,"_blank","noopener");}));
 }
 $("#company-document-form").addEventListener("submit",async event=>{
@@ -273,7 +273,7 @@ $("#company-document-form").addEventListener("submit",async event=>{
   try{
     const {error:uploadError}=await supabase.storage.from("addiba-documents").upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});
     if(uploadError)throw uploadError;
-    const {error:insertError}=await supabase.from("documents").insert({nom:String(values.get("nom")||"").trim(),description:String(values.get("description")||"").trim()||null,chemin_fichier:path,categorie:file.type||null,:file.size,entreprise_id:currentCompany.id,created_by:currentUser.id,:"entreprise"});
+    const {error:insertError}=await supabase.from("documents").insert({nom:String(values.get("nom")||"").trim(),description:String(values.get("description")||"").trim()||null,chemin_fichier:path,categorie:"document",entreprise_id:currentCompany.id,created_by:currentUser.id});
     if(insertError){await supabase.storage.from("addiba-documents").remove([path]);throw insertError;}
     form.reset();say("Document téléversé dans l’espace privé de l’entreprise.",true);await loadDocuments();await loadOverview();
   }catch(error){fail(error)}finally{setBusy(button,false,"Téléverser un document")}
