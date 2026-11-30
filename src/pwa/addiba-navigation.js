@@ -49,12 +49,12 @@
 
   function loadStyle(path) {
     const versionedHref = "./src/pwa/" + path +
-      (path === "zaamarket-addiba-theme.css" ? "?v=20261130-4" : "");
+      (path === "zaamarket-addiba-theme.css" ? "?v=20261130-5" : "");
     const existing = [...document.querySelectorAll('link[rel="stylesheet"]')]
       .find(link => link.getAttribute("href")?.includes(path));
     if (existing) {
       if (path === "zaamarket-addiba-theme.css" &&
-          !existing.getAttribute("href")?.includes("v=20261130-4")) {
+          !existing.getAttribute("href")?.includes("v=20261130-5")) {
         existing.setAttribute("href", versionedHref);
       }
       return;
