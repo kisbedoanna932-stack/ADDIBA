@@ -129,3 +129,35 @@ body.zaamarket-page > header.zaamarket-site-header nav.main-nav a[aria-current="
 body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a:hover,
 body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a:focus-visible,
 body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a[aria-current="page"] { color:#fff !important; }
+
+
+/* ZAAMARKET intégré à l'interface ADDIBA : structure bleu nuit, texte blanc.
+   L'orange reste réservé au logo et aux détails propres à la marque. */
+body.zaamarket-page > header.zaamarket-site-header{
+  background:#101f3c!important;
+  border-bottom:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 8px 24px rgba(7,20,42,.14)!important;
+}
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav a,
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav a[aria-current="page"]{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;background:transparent!important;
+}
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:hover,
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:focus-visible{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;background:rgba(255,255,255,.08)!important;
+}
+body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle{
+  border-color:rgba(255,255,255,.32)!important;background:rgba(255,255,255,.08)!important;
+}
+body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle span{background:#fff!important}
+@media(max-width:1050px){
+  body.zaamarket-page > header.zaamarket-site-header.menu-open{background:#101f3c!important}
+  body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a,
+  body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a[aria-current="page"]{
+    color:#fff!important;-webkit-text-fill-color:#fff!important;background:transparent!important;
+  }
+  body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a:hover,
+  body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a:focus-visible{
+    color:#fff!important;-webkit-text-fill-color:#fff!important;background:rgba(255,255,255,.08)!important;
+  }
+}
