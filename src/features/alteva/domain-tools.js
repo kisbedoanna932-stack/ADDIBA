@@ -28,7 +28,7 @@ if(active==="transformation_numerique")renderProcess(form);
 if(active==="recherche_innovation")renderResearch(form);
 }
 function renderWeb(root){
-root.innerHTML='<div class="cols">'+field("Nom du projet","web-title","","Ex. Site vitrine ALTEVA")+'<label>Fichier actif<select id="web-file"></select></label></div><div class="tool-grid"><div class="tool-card"><h3>Éditeur de code</h3><textarea id="web-code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn" id="web-preview">Exécuter l&#39;aperçu</button><button class="btn secondary" id="web-check">Vérifier le code</button><button class="btn secondary" id="web-save">Enregistrer le projet</button><button class="btn secondary" id="web-copy">Créer une copie</button><button class="btn secondary" id="web-export">Exporter HTML</button><button class="btn secondary" id="web-add-file">Nouveau fichier</button><button class="btn danger" id="web-remove-file">Supprimer le fichier</button><button class="btn secondary" id="web-export-project">Exporter le projet (JSON)</button><button class="btn secondary" id="web-import-project">Importer un projet (JSON)</button><input id="web-import-file" type="file" accept=".json,application/json" hidden></div></div><div class="tool-card"><h3>Résultats de vérification</h3><div id="web-diagnostics" class="muted" aria-live="polite">Lance une vérification pour examiner le code du projet.</div></div><div class="tool-card"><h3>Aperçu du site</h3><iframe id="web-frame" class="preview" title="Aperçu du site" sandbox="allow-scripts"></iframe></div></div><p class="muted">L’aperçu s’exécute dans un iframe isolé. L’import/export JSON permet de transférer un projet entre appareils. Aucun serveur public n’est déployé par cet outil.</p>';
+root.innerHTML='<div class="cols">'+field("Nom du projet","web-title","","Ex. Site vitrine ALTEVA")+'<label>Fichier actif<select id="web-file"></select></label></div><div class="tool-grid"><div class="tool-card"><h3>Éditeur de code</h3><textarea id="web-code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn" id="web-preview">Exécuter l&#39;aperçu</button><button class="btn secondary" id="web-check">Vérifier le code</button><button class="btn secondary" id="web-save">Enregistrer le projet</button><button class="btn secondary" id="web-copy">Créer une copie</button><button class="btn secondary" id="web-export">Exporter HTML</button><button class="btn secondary" id="web-add-file">Nouveau fichier</button><button class="btn danger" id="web-remove-file">Supprimer le fichier</button><button class="btn secondary" id="web-export-project">Exporter le projet (JSON)</button><button class="btn secondary" id="web-import-project">Importer un projet (JSON)</button><input id="web-import-file" type="file" accept=".json,application/json" hidden></div></div><div class="tool-card"><h3>Résultats de vérification</h3><div id="web-diagnostics" class="muted" aria-live="polite">Lance une vérification pour examiner le code du projet.</div></div><div class="tool-card"><div class="row" style="justify-content:space-between"><h3>Aperçu du site</h3><label style="margin:0">Format<select id="web-viewport"><option value="100%">Ordinateur</option><option value="768px">Tablette</option><option value="390px">Téléphone</option></select></label></div><div style="overflow:auto;text-align:center;background:#edf2f7;border-radius:9px;padding:8px"><iframe id="web-frame" class="preview" title="Aperçu du site" sandbox="allow-scripts" style="width:100%;max-width:100%;transition:width .2s"></iframe></div></div></div><p class="muted">L’aperçu s’exécute dans un iframe isolé. L’import/export JSON permet de transférer un projet entre appareils. Aucun serveur public n’est déployé par cet outil.</p>';
 const starter={html:'<!doctype html>\n<html lang="fr">\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mon site</title><link rel="stylesheet" href="style.css"></head>\n<body>\n  <main><h1>Bonjour ALTEVA</h1><p>Mon premier projet web.</p><button id="action">Tester</button></main>\n  <script src="app.js"></script>\n</body></html>',css:'body { font-family: Arial, sans-serif; margin: 0; padding: 3rem; background: #f4f7fb; color: #101f3c; }\nmain { max-width: 680px; margin: auto; }\nbutton { padding: 12px 18px; border: 0; border-radius: 8px; background: #20bd83; }',js:'document.querySelector("#action")?.addEventListener("click", () => alert("Ton aperçu fonctionne !"));'};
 let files=window.__altevaWebFiles||{...starter};window.__altevaWebFiles=null;
 const code=$("#web-code"),file=$("#web-file"),title=$("#web-title"),importInput=$("#web-import-file");
@@ -66,6 +66,23 @@ importInput.addEventListener("change",async()=>{
 });
 file.addEventListener("change",()=>{files[activeFile]=code.value;activeFile=file.value;code.value=files[activeFile]||"";});
 code.value=files.html||"";
+$("#web-viewport").addEventListener("change",e=>{
+ const frame=$("#web-frame"),width=e.target.value;
+ frame.style.width=width;
+ frame.style.maxWidth=width==="100%"?"100%":"none";
+});
+code.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){
+  e.preventDefault();$("#web-save").click();
+ }else if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){
+  e.preventDefault();$("#web-preview").click();
+ }else if(e.key==="Tab"){
+  e.preventDefault();
+  const start=code.selectionStart,end=code.selectionEnd,value=code.value;
+  code.value=value.slice(0,start)+"  "+value.slice(end);
+  code.selectionStart=code.selectionEnd=start+2;
+ }
+});
 const build=()=>{const f=collect();const parsed=new DOMParser().parseFromString(f.html||"<!doctype html><html><head></head><body></body></html>","text/html");const localPath=value=>String(value||"").split(/[?#]/)[0].replace(/^\.\//,"").replace(/^\/+/,"");const resolve=(path)=>{const clean=localPath(path);if(Object.hasOwn(f,clean))return clean;if(clean==="style.css"&&Object.hasOwn(f,"css"))return "css";if(clean==="app.js"&&Object.hasOwn(f,"js"))return "js";return null;};parsed.querySelectorAll('link[rel~="stylesheet"][href]').forEach(node=>{const path=resolve(node.getAttribute("href"));if(!path)return;const style=parsed.createElement("style");style.textContent=String(f[path]).replace(/<\/style/gi,"<\\/style");node.replaceWith(style);});parsed.querySelectorAll("script[src]").forEach(node=>{const src=node.getAttribute("src");if(/^(?:[a-z]+:)?\/\//i.test(src)||src.startsWith("data:"))return;const path=resolve(src);if(!path)return;const script=parsed.createElement("script");script.textContent=String(f[path]).replace(/<\/script/gi,"<\\/script");node.replaceWith(script);});return "<!doctype html>\n"+parsed.documentElement.outerHTML;};
 
 const diagnostics=$("#web-diagnostics");
@@ -79,7 +96,19 @@ const checkCode=()=>{
   if(!doc.documentElement.lang)add("warning","html","Précise la langue de la page avec l’attribut lang.");
   if(!doc.querySelector("title"))add("warning","html","Ajoute une balise <title> dans le document.");
   const ids=new Set();doc.querySelectorAll("[id]").forEach(el=>{if(ids.has(el.id))add("error","html","Identifiant dupliqué : "+el.id);ids.add(el.id);});
+  if(!doc.querySelector("h1"))add("warning","html","Ajoute un titre principal h1 pour structurer la page.");
+  if(!doc.querySelector('meta[name="viewport"]'))add("warning","html","Ajoute la balise meta viewport pour adapter la page aux écrans mobiles.");
   doc.querySelectorAll("img").forEach(img=>{if(!img.hasAttribute("alt"))add("warning","html","Une image ne possède pas d’attribut alt.");});
+  doc.querySelectorAll("input,select,textarea").forEach(control=>{
+   if(control.type==="hidden"||control.type==="submit"||control.type==="button")return;
+   const id=control.id;
+   const hasLabel=(id&&doc.querySelector('label[for="'+CSS.escape(id)+'"]'))||control.closest("label")||control.getAttribute("aria-label")||control.getAttribute("aria-labelledby");
+   if(!hasLabel)add("warning","html","Un champ de formulaire ne possède pas de libellé accessible.");
+  });
+  doc.querySelectorAll('a[target="_blank"]').forEach(link=>{
+   const rel=(link.getAttribute("rel")||"").toLowerCase().split(/\\s+/);
+   if(!rel.includes("noopener"))add("warning","html","Un lien target=\"_blank\" devrait inclure rel=\"noopener noreferrer\".");
+  });
   doc.querySelectorAll('script[src],link[rel~="stylesheet"][href]').forEach(el=>{const attr=el.hasAttribute("src")?"src":"href",path=String(el.getAttribute(attr)||"").split(/[?#]/)[0].replace(/^\.\//,"").replace(/^\/+/,"");if(path&&!/^(?:[a-z]+:)?\/\//i.test(path)&&!path.startsWith("data:")&&!Object.hasOwn(f,path)&&!(path==="style.css"&&Object.hasOwn(f,"css"))&&!(path==="app.js"&&Object.hasOwn(f,"js")))add("warning","html","Fichier local introuvable : "+path);});
  }
  const cssEntries=Object.entries(f).filter(([name])=>name==="css"||/\.css$/i.test(name));
