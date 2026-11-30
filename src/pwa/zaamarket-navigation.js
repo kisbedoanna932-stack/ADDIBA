@@ -107,6 +107,21 @@
         body.zaamarket-page > header.zaamarket-site-header nav.main-nav {display:flex!important}
       }
     `;
+    style.textContent += `
+      /* Le menu reste dans le flux sous le logo : il ne recouvre plus l'en-tête. */
+      @media(max-width:1050px){
+        body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav.is-open{
+          position:static!important;inset:auto!important;z-index:auto!important;
+          display:flex!important;flex:0 0 100%!important;flex-direction:column!important;
+          align-items:stretch!important;justify-content:flex-start!important;
+          width:100%!important;height:calc(100dvh - 100px)!important;
+          max-height:calc(100dvh - 100px)!important;
+          margin:14px 0 0!important;padding:18px 0 28px!important;
+          overflow-y:auto!important;background:transparent!important;
+          border-top:1px solid rgba(255,255,255,.16)!important;
+        }
+      }
+    `;
     document.head.append(style);
   }
 
