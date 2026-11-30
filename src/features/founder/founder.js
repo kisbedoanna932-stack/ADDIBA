@@ -37,16 +37,28 @@ async function loadOverview(){
  const projectStatusNode=$("#overview-project-status");
  if(projectStatusNode)projectStatusNode.innerHTML=projectTotal?'<div class="project-status-summary"><strong>'+projectTotal+'</strong><span>projet(s) au total</span></div><div class="project-status-list">'+projectStatusRows.map(([label,key])=>{const count=projectStatusCounts[key]||0;const pct=Math.round(count/projectTotal*100);return '<div class="project-status-row"><div class="project-status-label"><span>'+label+'</span><strong>'+count+'</strong></div><div class="project-status-track"><i style="width:'+pct+'%"></i></div></div>';}).join("")+'</div>':'<div class="empty">Aucun projet enregistré. Les statuts apparaîtront ici dès la création du premier projet.</div>';
 
- const [c,b,p,t,e,d,msg]=await Promise.all([
+ const [c,b,p,e,d,msg]=await Promise.all([
   supabase.from("entreprises").select("id,nom,statut,created_at").order("created_at",{ascending:false}),
   supabase.from("marques").select("id"),
   supabase.from("projets").select("id,nom,statut,created_at").eq("est_public",true).order("created_at",{ascending:false}),
-  supabase.from("transactions_financieres").select("id,libelle,type,montant,date_operation,created_at").order("date_operation",{ascending:false}).limit(500),
   supabase.from("employes").select("id"),
   supabase.from("documents").select("id"),
   supabase.from("contact_messages").select("id").eq("statut","non_lu")
  ]);
- for(const r of [c,b,p,t,e,d,msg])if(r.error)throw r.error;
+ for(const r of [c,b,p,e,d,msg])if(r.error)throw r.error;
+ // L'aperçu financier utilise tout l'historique, comme le module Finances et les Rapports.
+ const financePageSize=1000;let tData=[];let financeOffset=0;
+ while(true){
+  const {data:page,error}=await supabase.from("transactions_financieres")
+   .select("id,libelle,type,montant,date_operation,created_at")
+   .order("date_operation",{ascending:false}).order("created_at",{ascending:false})
+   .range(financeOffset,financeOffset+financePageSize-1);
+  if(error)throw error;
+  tData=tData.concat(page||[]);
+  if(!page||page.length<financePageSize)break;
+  financeOffset+=financePageSize;
+ }
+ const t={data:tData,error:null};
  const pending=c.data.filter(x=>x.statut==="en_attente");
  $("#stat-companies").textContent=c.data.length;$("#stat-pending").textContent=pending.length;$("#stat-brands").textContent=b.data.length;$("#stat-projects").textContent=p.data.length;
  const groupCounts={companies:c.data.length,brands:b.data.length,projects:p.data.length,employees:e.data.length,documents:d.data.length,messages:msg.data.length};
@@ -58,7 +70,7 @@ async function loadOverview(){
  const months=Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-(5-i));return {key:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),label:d.toLocaleDateString("fr-FR",{month:"short"}),income:0,out:0};});
  t.data.forEach(x=>{const m=months.find(v=>v.key===String(x.date_operation).slice(0,7));if(m&&x.type==="revenu")m.income+=Number(x.montant||0);if(m&&x.type==="depense")m.out+=Number(x.montant||0);});
  const peak=Math.max(1,...months.flatMap(m=>[m.income,m.out]));
- $("#overview-finance").innerHTML='<div class="finance-dashboard-layout"><div class="finance-dashboard-main"><div class="finance-totals"><div><span>Revenus (500 dernières opérations)</span><strong>'+money(revenue)+'</strong></div><div><span>Dépenses (500 dernières opérations)</span><strong>'+money(expense)+'</strong></div><div><span>Solde indicatif</span><strong>'+money(revenue-expense)+'</strong></div></div><div class="chart-legend"><span><i class="legend-income"></i>Revenus</span><span><i class="legend-expense"></i>Dépenses</span></div><div class="mini-chart">'+months.map(m=>'<div class="chart-month"><div class="bar-pair"><i class="bar-income" style="height:'+(m.income?Math.max(2,m.income/peak*100):0)+'%"></i><i class="bar-expense" style="height:'+(m.out?Math.max(2,m.out/peak*100):0)+'%"></i></div><small>'+esc(m.label)+'</small></div>').join("")+'</div><p class="chart-footnote">Aperçu calculé sur les 500 dernières opérations chargées. Il ne constitue pas un relevé bancaire.</p></div><aside class="finance-ring-side"><div class="finance-ring" style="background:conic-gradient(#20bd83 0deg '+(revenue+expense?Math.round(revenue/(revenue+expense)*360):0)+'deg,#e4a64a '+(revenue+expense?Math.round(revenue/(revenue+expense)*360):0)+'deg 360deg)" role="img" aria-label="Répartition circulaire des revenus et dépenses"><div class="finance-ring-center"><strong>'+money(revenue-expense)+'</strong><span>Solde indicatif</span></div></div><div class="finance-ring-legend"><div><i class="legend-income"></i><span>Revenus</span><strong>'+money(revenue)+'</strong></div><div><i class="legend-expense"></i><span>Dépenses</span><strong>'+money(expense)+'</strong></div></div></aside></div>'
+ $("#overview-finance").innerHTML='<div class="finance-dashboard-layout"><div class="finance-dashboard-main"><div class="finance-totals"><div><span>Revenus (historique complet)</span><strong>'+money(revenue)+'</strong></div><div><span>Dépenses (historique complet)</span><strong>'+money(expense)+'</strong></div><div><span>Solde indicatif</span><strong>'+money(revenue-expense)+'</strong></div></div><div class="chart-legend"><span><i class="legend-income"></i>Revenus</span><span><i class="legend-expense"></i>Dépenses</span></div><div class="mini-chart">'+months.map(m=>'<div class="chart-month"><div class="bar-pair"><i class="bar-income" style="height:'+(m.income?Math.max(2,m.income/peak*100):0)+'%"></i><i class="bar-expense" style="height:'+(m.out?Math.max(2,m.out/peak*100):0)+'%"></i></div><small>'+esc(m.label)+'</small></div>').join("")+'</div><p class="chart-footnote">Aperçu calculé sur l’ensemble de l’historique : '+t.data.length.toLocaleString("fr-FR")+' opérations chargées. Il ne constitue pas un relevé bancaire.</p></div><aside class="finance-ring-side"><div class="finance-ring" style="background:conic-gradient(#20bd83 0deg '+(revenue+expense?Math.round(revenue/(revenue+expense)*360):0)+'deg,#e4a64a '+(revenue+expense?Math.round(revenue/(revenue+expense)*360):0)+'deg 360deg)" role="img" aria-label="Répartition circulaire des revenus et dépenses"><div class="finance-ring-center"><strong>'+money(revenue-expense)+'</strong><span>Solde indicatif</span></div></div><div class="finance-ring-legend"><div><i class="legend-income"></i><span>Revenus</span><strong>'+money(revenue)+'</strong></div><div><i class="legend-expense"></i><span>Dépenses</span><strong>'+money(expense)+'</strong></div></div></aside></div>'
  const activity=[
   ...c.data.slice(0,4).map(x=>({label:x.nom,kind:"Entreprise",date:x.created_at,status:x.statut})),
   ...p.data.slice(0,4).map(x=>({label:x.nom,kind:"Projet public",date:x.created_at,status:x.statut}))
