@@ -188,18 +188,28 @@ async function saveClientProfile(event) {
 async function loadRequests(user, profile) {
   const container = $("#client-requests");
   container.innerHTML = '<p class="intro">Chargement de vos demandes…</p>';
-  let requestQuery = supabase
-    .from("alteva_demandes")
-    .select("id,reference,domaine,type_demande,description,statut,created_at,updated_at")
-    .order("created_at", { ascending:false })
-    .limit(100);
-  // Le fondateur teste l’espace client avec son compte existant,
-  // mais cet écran ne lui affiche que les demandes portant son adresse e-mail.
-  if (profile?.role === "fondateur" && user?.email) {
-    requestQuery = requestQuery.eq("email", user.email);
-  }
-  const { data, error } = await requestQuery;
-  if (error) {
+  const pageSize = 500;
+  let offset = 0;
+  const data = [];
+  try {
+    while (true) {
+      let requestQuery = supabase
+        .from("alteva_demandes")
+        .select("id,reference,domaine,type_demande,description,statut,created_at,updated_at")
+        .order("created_at", { ascending:false })
+        .range(offset, offset + pageSize - 1);
+      // Le fondateur ne voit ici que les demandes portant son adresse e-mail.
+      if (profile?.role === "fondateur" && user?.email) {
+        requestQuery = requestQuery.eq("email", user.email);
+      }
+      const { data: page, error } = await requestQuery;
+      if (error) throw error;
+      const rows = page || [];
+      data.push(...rows);
+      if (rows.length < pageSize) break;
+      offset += pageSize;
+    }
+  } catch (error) {
     console.error("Chargement espace client ALTEVA", error);
     message(clientMessage, "Impossible de charger vos demandes. Vérifiez votre connexion puis actualisez la page.");
     container.innerHTML = "";
@@ -209,12 +219,19 @@ async function loadRequests(user, profile) {
     container.innerHTML = '<div class="request"><strong>Aucune demande rattachée à votre compte.</strong><p>Pour retrouver une demande dans cet espace, connectez-vous avant de l’envoyer depuis le formulaire ALTEVA.</p></div>';
     return;
   }
-  const {data:clientMessages,error:messagesError} = await supabase.from("alteva_messages")
-    .select("id,demande_id,message,created_at")
-    .in("demande_id",data.map(item=>item.id))
-    .order("created_at",{ascending:true});
-  if (messagesError) console.error("Messages visibles ALTEVA",messagesError);
-  const visibleMessages = clientMessages || [];
+  const visibleMessages = [];
+  for (let index = 0; index < data.length; index += 100) {
+    const ids = data.slice(index, index + 100).map(item => item.id);
+    const {data:batch,error:messagesError} = await supabase.from("alteva_messages")
+      .select("id,demande_id,message,created_at")
+      .in("demande_id",ids)
+      .order("created_at",{ascending:true});
+    if (messagesError) {
+      console.error("Messages visibles ALTEVA", messagesError);
+      continue;
+    }
+    visibleMessages.push(...(batch || []));
+  }
   container.innerHTML = data.map(item => `
     <article class="request">
       <div class="request-top">
