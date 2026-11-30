@@ -64,8 +64,8 @@
     if (!header || (PRIVATE.has(page) && brand !== "ALTEVA" && brand !== "TURINEX")) return;
 
     header.classList.add("addiba-global-header");
-    const container = header.querySelector(":scope > .wrap.nav, :scope > .nav, :scope > .container, :scope > .header-inner")
-      || header.firstElementChild || header;
+    const container = header.querySelector(":scope > .wrap.nav, :scope > .nav, :scope > .container, :scope > .header-inner, :scope > .bar")
+      || header;
 
     let nav = container.querySelector(":scope > nav, nav.addiba-global-nav, .main-nav, #mainNav");
     if (!nav) {
