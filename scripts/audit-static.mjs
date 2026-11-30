@@ -21,7 +21,7 @@ for (const file of htmlFiles) {
   const source = fs.readFileSync(file, "utf8");
   const rel = path.relative(root, file);
   const ids = new Set();
-  for (const match of source.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)) {
+  for (const match of source.matchAll(/(?:^|\s)id\s*=\s*["']([^"']+)["']/gim)) {
     if (ids.has(match[1])) warnings.push(rel + ': duplicate id="' + match[1] + '"');
     ids.add(match[1]);
   }
@@ -60,7 +60,8 @@ if (fs.existsSync(serviceWorkerPath)) {
     if (!entries.length) failures.push("service-worker.js: CORE_FILES is empty");
     for (const entry of entries) {
       if (/^(?:https?:|data:)/i.test(entry) || entry.startsWith("//")) continue;
-      const localPath = entry.startsWith("./") ? entry.slice(2) : entry;
+      // Les paramètres de version (?v=, ?rev=) ne font pas partie du chemin du fichier.
+      const localPath = (entry.startsWith("./") ? entry.slice(2) : entry).split(/[?#]/, 1)[0];
       const resolved = path.resolve(root, localPath);
       if (!resolved.startsWith(root + path.sep) && resolved !== root) {
         failures.push("service-worker.js: precache path escapes repository -> " + entry);
