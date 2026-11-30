@@ -266,12 +266,61 @@ window.__altevaLoadAI=(title,payload)=>{
 drawVars();drawVersions();
 }
 function renderCyber(root){
-const checks=[["mfa","Authentification multifacteur activée sur les comptes sensibles"],["unique","Mots de passe uniques et gestionnaire de mots de passe"],["backup","Sauvegardes récentes et procédure de restauration testée"],["updates","Systèmes, dépendances et logiciels maintenus à jour"],["least","Droits d'accès limités au besoin réel"],["secrets","Aucune clé secrète dans le code public ou le navigateur"],["https","HTTPS activé et certificats valides"],["logs","Journaux de sécurité consultables et surveillés"],["restore","Procédure de réponse aux incidents connue"],["data","Données sensibles minimisées et protégées"]];
-root.innerHTML=field("Nom du périmètre audité","cyber-title","","Ex. Application ADDIBA")+'<h3>Liste de contrôle</h3><div id="cyber-checks"></div>'+field("Constats et risques observés","cyber-findings","","Décris les éléments vérifiés, les preuves et les risques…",true)+field("Actions correctives prioritaires","cyber-actions","","Action, responsable et échéance…",true)+'<div class="row"><button class="btn" id="cyber-score">Calculer le bilan</button><button class="btn secondary" id="cyber-save">Enregistrer l&#39;audit</button></div><div id="cyber-result"></div><p class="notice">Audit manuel de bonnes pratiques uniquement. Aucun scan réseau, test d&#39;intrusion ou contrôle automatique d&#39;un site n&#39;est exécuté.</p>';
-const box=$("#cyber-checks");checks.forEach(([id,label])=>{const row=document.createElement("label");row.className="checkrow";row.innerHTML='<input type="checkbox" data-check="'+id+'"><span>'+label+'</span>';box.append(row);});
+const checks=[["mfa","Authentification multifacteur activée sur les comptes sensibles"],["unique","Mots de passe uniques et gestionnaire de mots de passe"],["backup","Sauvegardes récentes et restauration testée"],["updates","Systèmes et dépendances maintenus à jour"],["least","Droits d’accès limités au besoin réel"],["secrets","Aucune clé secrète dans le code public ou le navigateur"],["https","HTTPS activé et certificats valides"],["logs","Journaux de sécurité surveillés"],["restore","Procédure de réponse aux incidents connue"],["data","Données sensibles minimisées et protégées"]];
+let risks=[];let editingRisk=-1;
+root.innerHTML=field("Nom du périmètre audité","cyber-title","","Ex. Application ADDIBA")+'<div class="tool-card"><h3>Autorisation et périmètre</h3><p>Confirme que tu es propriétaire du système ou que tu disposes d’une autorisation écrite pour cet audit.</p><label class="checkrow"><input type="checkbox" id="cyber-authorized"><span>Je confirme être autorisé à auditer ce périmètre.</span></label>'+field("Périmètre et exclusions","cyber-scope","", "Systèmes inclus, environnement, limites…",true)+'</div><div class="tool-card"><h3>Liste de contrôle</h3><p class="muted">Coche uniquement les contrôles réellement vérifiés.</p><div id="cyber-checks"></div><button class="btn secondary" id="cyber-score">Calculer le bilan</button><div id="cyber-result"></div></div><div class="tool-card"><h3>Registre des risques et vulnérabilités</h3><div class="cols">'+field("Titre du constat","risk-title","","Ex. Absence de MFA sur les comptes administrateurs")+'<label>Gravité<select id="risk-severity"><option value="critique">Critique</option><option value="élevée" selected>Élevée</option><option value="moyenne">Moyenne</option><option value="faible">Faible</option><option value="information">Information</option></select></label><label>État<select id="risk-status"><option value="ouvert">Ouvert</option><option value="en_cours">En cours</option><option value="corrigé">Corrigé</option><option value="accepté">Risque accepté</option></select></label></div>'+field("Preuve / observation","risk-evidence","","Fait observé, date, référence ou preuve non sensible…",true)+field("Impact potentiel","risk-impact","","Conséquence possible pour le système ou les utilisateurs…",true)+field("Mesure corrective","risk-action","","Action concrète recommandée…",true)+'<div class="row"><button class="btn" id="risk-add">Ajouter au registre</button><button class="btn secondary" id="risk-cancel" hidden>Annuler la modification</button></div><div id="risk-list"></div></div><div class="tool-card"><h3>Synthèse et rapport</h3>'+field("Constats généraux","cyber-findings","","Résumé des vérifications et éléments importants…",true)+field("Plan d’action prioritaire","cyber-actions","","Responsable, échéance et priorité…",true)+'<textarea id="cyber-report" readonly rows="10" placeholder="Le rapport sera généré ici après calcul."></textarea><div class="row"><button class="btn secondary" id="cyber-report-build">Générer le rapport</button><button class="btn secondary" id="cyber-report-copy">Copier le rapport</button><button class="btn secondary" id="cyber-report-download">Télécharger .txt</button><button class="btn" id="cyber-save">Enregistrer l’audit</button></div></div><p class="notice">Outil de gouvernance et d’audit manuel. Il ne réalise aucun scan réseau, test d’intrusion ou exploitation de vulnérabilité. Ne stocke pas de mots de passe, jetons, données personnelles ni secrets dans les preuves.</p>';
+const box=$("#cyber-checks");
+checks.forEach(([id,label])=>{const row=document.createElement("label");row.className="checkrow";const input=document.createElement("input");input.type="checkbox";input.dataset.check=id;const span=document.createElement("span");span.textContent=label;row.append(input,span);box.append(row);});
 const selected=()=>[...box.querySelectorAll("input:checked")].map(x=>x.dataset.check);
-$("#cyber-score").onclick=()=>{const n=selected().length,p=Math.round(n/checks.length*100);$("#cyber-result").innerHTML='<p><strong>'+p+' %</strong> des contrôles cochés ('+n+'/'+checks.length+')</p><div class="meter"><span style="width:'+p+'%"></span></div>';};
-$("#cyber-save").onclick=()=>saveRecord("security_audit",$("#cyber-title").value||"Audit de sécurité",{checks:selected(),findings:$("#cyber-findings").value,actions:$("#cyber-actions").value,checklist_total:checks.length});
+const escapeText=s=>String(s||"").trim();
+const drawRisks=()=>{
+ const list=$("#risk-list");list.replaceChildren();
+ if(!risks.length){list.textContent="Aucun risque enregistré dans cet audit.";return;}
+ risks.forEach((r,i)=>{
+  const card=document.createElement("div");card.className="saved";
+  const title=document.createElement("strong");title.textContent=r.title+" — "+r.severity.toUpperCase();card.append(title);
+  const status=document.createElement("p");status.textContent="État : "+r.status.replace("_"," ");card.append(status);
+  if(r.impact){const impact=document.createElement("p");impact.textContent="Impact : "+r.impact;card.append(impact);}
+  const actions=document.createElement("div");actions.className="row";
+  actions.append(button("Modifier",()=>editRisk(i),"secondary"),button("Supprimer",()=>{if(!confirm("Supprimer ce constat du registre ?"))return;risks.splice(i,1);if(editingRisk===i)editingRisk=-1;drawRisks();},"danger"));
+  card.append(actions);list.append(card);
+ });
+};
+const clearRisk=()=>{editingRisk=-1;["risk-title","risk-evidence","risk-impact","risk-action"].forEach(id=>$("#"+id).value="");$("#risk-severity").value="élevée";$("#risk-status").value="ouvert";$("#risk-add").textContent="Ajouter au registre";$("#risk-cancel").hidden=true;};
+const editRisk=i=>{const r=risks[i];editingRisk=i;$("#risk-title").value=r.title;$("#risk-severity").value=r.severity;$("#risk-status").value=r.status;$("#risk-evidence").value=r.evidence||"";$("#risk-impact").value=r.impact||"";$("#risk-action").value=r.action||"";$("#risk-add").textContent="Enregistrer les modifications";$("#risk-cancel").hidden=false;};
+$("#risk-add").onclick=()=>{
+ const title=escapeText($("#risk-title").value);if(!title){msg("Donne un titre au constat.",true);return;}
+ const item={title,severity:$("#risk-severity").value,status:$("#risk-status").value,evidence:escapeText($("#risk-evidence").value),impact:escapeText($("#risk-impact").value),action:escapeText($("#risk-action").value)};
+ if(editingRisk>=0)risks[editingRisk]=item;else risks.push(item);
+ clearRisk();drawRisks();msg("Registre des risques mis à jour.");
+};
+$("#risk-cancel").onclick=clearRisk;
+$("#cyber-score").onclick=()=>{
+ const n=selected().length,p=Math.round(n/checks.length*100);
+ const result=$("#cyber-result");result.replaceChildren();
+ const strong=document.createElement("strong");strong.textContent=p+" % — "+n+" contrôles vérifiés sur "+checks.length;result.append(strong);
+ const bar=document.createElement("div");bar.className="meter";const fill=document.createElement("span");fill.style.width=p+"%";bar.append(fill);result.append(bar);
+ const count=document.createElement("p");count.textContent=risks.length+" constat(s) dans le registre.";result.append(count);
+};
+const buildReport=()=>{
+ const score=Math.round(selected().length/checks.length*100);
+ const lines=["RAPPORT D’AUDIT DE SÉCURITÉ — ALTEVA","Périmètre : "+($("#cyber-title").value||"Non renseigné"),"Autorisation confirmée : "+($("#cyber-authorized").checked?"Oui":"Non"),"Périmètre et exclusions : "+$("#cyber-scope").value,"Date : "+new Date().toLocaleString("fr-FR"),"","CONTRÔLES : "+score+" % ("+selected().length+"/"+checks.length+")",...checks.map(([id,label])=>(selected().includes(id)?"[VÉRIFIÉ] ":"[À VÉRIFIER] ")+label),"","REGISTRE DES RISQUES",...risks.map((r,i)=>(i+1)+". "+r.title+" | "+r.severity+" | "+r.status+"\nPreuve : "+r.evidence+"\nImpact : "+r.impact+"\nAction : "+r.action),"","CONSTATS GÉNÉRAUX",$("#cyber-findings").value,"","PLAN D’ACTION",$("#cyber-actions").value,"","Limite : audit manuel. Aucun scan technique n’a été exécuté."];
+ $("#cyber-report").value=lines.join("\n");return $("#cyber-report").value;
+};
+$("#cyber-report-build").onclick=()=>{buildReport();msg("Rapport généré.");};
+$("#cyber-report-copy").onclick=async()=>{const report=$("#cyber-report").value||buildReport();try{await navigator.clipboard.writeText(report);msg("Rapport copié.");}catch{msg("Copie automatique indisponible. Sélectionne le texte du rapport pour le copier.",true);}};
+$("#cyber-report-download").onclick=()=>{const report=$("#cyber-report").value||buildReport();const blob=new Blob([report],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="audit-alteva-"+new Date().toISOString().slice(0,10)+".txt";link.click();URL.revokeObjectURL(url);};
+$("#cyber-save").onclick=()=>{
+ if(!$("#cyber-authorized").checked){msg("Confirme ton autorisation avant d’enregistrer cet audit.",true);return;}
+ saveRecord("security_audit",$("#cyber-title").value||"Audit de sécurité",{authorized:true,scope:$("#cyber-scope").value,checks:selected(),findings:$("#cyber-findings").value,actions:$("#cyber-actions").value,checklist_total:checks.length,risks,report:$("#cyber-report").value});
+};
+window.__altevaLoadCyber=(title,payload)=>{
+ $("#cyber-title").value=title||"Audit de sécurité";$("#cyber-authorized").checked=payload.authorized===true;$("#cyber-scope").value=payload.scope||"";
+ $("#cyber-findings").value=payload.findings||"";$("#cyber-actions").value=payload.actions||"";
+ (payload.checks||[]).forEach(k=>{const el=box.querySelector('[data-check="'+k+'"]');if(el)el.checked=true;});
+ risks=Array.isArray(payload.risks)?payload.risks:[];drawRisks();$("#cyber-report").value=payload.report||"";
+};
+drawRisks();
 }
 function renderProcess(root){
 root.innerHTML=field("Nom du processus","process-title","","Ex. Traitement des commandes")+field("Fonction / service concerné","process-owner","","Service commercial")+ '<div class="cols">'+field("Processus actuel","process-current","","Décris les étapes actuelles…",true)+field("Processus cible","process-target","","Décris le parcours numérique souhaité…",true)+'</div>'+field("Indicateurs de réussite","process-kpi","","Ex. délai de traitement, taux d'erreur, coût…",true)+'<h3>Étapes du plan d&#39;action</h3><div id="process-steps"></div><div class="row"><input id="step-input" placeholder="Nouvelle étape" style="flex:1"><button class="btn secondary" id="step-add">Ajouter étape</button></div><button class="btn" id="process-save">Enregistrer le processus</button>';
@@ -320,7 +369,8 @@ function openSavedRecord(r){
   msg("Prototype chargé. Tu peux modifier, réorganiser et enregistrer ses écrans.");
  }
  else if(r.record_type==="ai_prompt"){window.__altevaLoadAI?.(r.title,p);msg("Cas d’usage IA chargé avec ses versions.");}
- else {const map={security_audit:[["cyber-title",r.title],["cyber-findings",p.findings],["cyber-actions",p.actions]],process_map:[["process-title",r.title],["process-owner",p.owner],["process-current",p.current],["process-target",p.target],["process-kpi",p.kpi]],research_experiment:[["research-title",r.title],["research-hypothesis",p.hypothesis],["research-method",p.method],["research-results",p.results],["research-conclusion",p.conclusion]]};(map[r.record_type]||[]).forEach(([id,v])=>{const el=$("#"+id);if(el)el.value=v||"";});if(r.record_type==="security_audit")(p.checks||[]).forEach(k=>{const el=document.querySelector('[data-check="'+k+'"]');if(el)el.checked=true;});msg("Travail chargé. Tu peux le modifier puis l'enregistrer.");}
+ else if(r.record_type==="security_audit"){window.__altevaLoadCyber?.(r.title,p);msg("Audit chargé avec son registre de risques.");}
+ else {const map={process_map:[["cyber-title",r.title],["cyber-findings",p.findings],["cyber-actions",p.actions]],process_map:[["process-title",r.title],["process-owner",p.owner],["process-current",p.current],["process-target",p.target],["process-kpi",p.kpi]],research_experiment:[["research-title",r.title],["research-hypothesis",p.hypothesis],["research-method",p.method],["research-results",p.results],["research-conclusion",p.conclusion]]};(map[r.record_type]||[]).forEach(([id,v])=>{const el=$("#"+id);if(el)el.value=v||"";});if(r.record_type==="security_audit")(p.checks||[]).forEach(k=>{const el=document.querySelector('[data-check="'+k+'"]');if(el)el.checked=true;});msg("Travail chargé. Tu peux le modifier puis l'enregistrer.");}
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name.toLowerCase().replace(/[^a-z0-9-_]+/g,"-")+".html";a.click();URL.revokeObjectURL(url);}
