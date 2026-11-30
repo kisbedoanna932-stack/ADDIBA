@@ -62,10 +62,14 @@ body.zaamarket-page .logo,
 body.zaamarket-page header .logo{color:#fff!important}
 body.zaamarket-page .logo>span,
 body.zaamarket-page header .logo>span{color:#f5a623!important}
-body:has(header .logo[href*="turinex"]){--layout-green:#e6a34d}
-body:has(header .logo[href*="turinex"]) .logo>span{color:#fff!important}
-body:has(header .logo[href*="turinex"]) .logo>span>span{color:#e6a34d!important}
-body:has(header .logo[href*="turinex"]) header nav a[aria-current=page]{color:#e6a34d!important}
+/* TURINEX : accent doré réservé à la marque, sur toutes ses pages. */
+body.turinex-page{--layout-green:#e6a34d;--layout-orange:#e6a34d}
+body.turinex-page .logo>span{color:#e6a34d!important}
+body.turinex-page header nav a[aria-current=page]{color:#e6a34d!important}
+body.turinex-page .eyebrow{color:#f2c27d}
+body.turinex-page .btn:not(.secondary):not(.alt){background:#e6a34d;color:#17243a}
+body.turinex-page .card-icon,
+body.turinex-page .icon{background:#fff3e2;color:#a86a25}
 
 /* Adaptation de mise en page mobile sans recolorer ni supprimer le contenu des héros. */
 @media(max-width:760px){
