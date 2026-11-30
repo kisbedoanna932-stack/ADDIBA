@@ -10,7 +10,7 @@
     :root {
       --black: #111111;
       --black-soft: #1d1d1d;
-      --orange: #f5a623;
+      --orange: #1b365c;
       --white: #ffffff;
       --text: #202020;
       --muted: #666666;
@@ -49,7 +49,7 @@
       font-weight: 900;
       letter-spacing: 1px;
     }
-    .logo span { color: var(--orange); }
+    .logo span { color: var(--navy2); }
     .main-nav {
       display: flex;
       align-items: center;
@@ -63,7 +63,7 @@
       transition: color .2s ease;
     }
     .main-nav a:hover,
-    .main-nav a:focus-visible { color: var(--orange); }
+    .main-nav a:focus-visible { color: var(--navy2); }
     /* Couleurs du menu ZAAMARKET verrouillées, même après focus mobile */
     .site-header #zaamarket-navigation a,
     .site-header #zaamarket-navigation a:link,
@@ -71,11 +71,11 @@
     .site-header #zaamarket-navigation a:hover,
     .site-header #zaamarket-navigation a:focus,
     .site-header #zaamarket-navigation a:focus-visible,
-    .site-header #zaamarket-navigation a[aria-current="page"] { color:#f5a623 !important; }
-    .site-header #zaamarket-navigation a:focus-visible { outline:2px solid #f5a623 !important; outline-offset:3px; }
+    .site-header #zaamarket-navigation a[aria-current="page"] { color:#1b365c !important; }
+    .site-header #zaamarket-navigation a:focus-visible { outline:2px solid #1b365c !important; outline-offset:3px; }
 
     .market-menu-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff10;color:#fff;font-size:21px;cursor:pointer}
-    .market-menu-toggle:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+    .market-menu-toggle:focus-visible{outline:3px solid var(--navy2);outline-offset:3px}
 
     .hero {
       color: var(--white);
@@ -84,7 +84,7 @@
       background: linear-gradient(135deg, #111111 0%, #30291f 100%);
     }
     .eyebrow {
-      color: var(--orange);
+      color: var(--navy2);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 2px;
@@ -96,7 +96,7 @@
       font-size: clamp(37px, 6vw, 62px);
       line-height: 1.12;
     }
-    .hero h1 span { color: var(--orange); }
+    .hero h1 span { color: var(--navy2); }
     .hero-copy {
       max-width: 720px;
       margin: 0 auto;
@@ -114,9 +114,9 @@
     .button {
       display: inline-block;
       padding: 12px 23px;
-      border: 2px solid var(--orange);
+      border: 2px solid var(--navy2);
       border-radius: 6px;
-      background: var(--orange);
+      background: var(--navy2);
       color: var(--black);
       font-weight: 700;
       text-decoration: none;
@@ -145,7 +145,7 @@
       height: 4px;
       margin: 13px auto 0;
       border-radius: 5px;
-      background: var(--orange);
+      background: var(--navy2);
     }
     .section-subtitle {
       margin-top: 10px;
@@ -162,7 +162,7 @@
       max-width: 850px;
       margin: 30px auto 0;
       padding: 18px 20px;
-      border-left: 4px solid var(--orange);
+      border-left: 4px solid var(--navy2);
       border-radius: 0 8px 8px 0;
       background: #fff7e9;
       color: #554323;
@@ -182,7 +182,7 @@
       background: var(--white);
       box-shadow: 0 5px 20px rgba(0, 0, 0, .045);
     }
-    .category-card { border-bottom: 4px solid var(--orange); }
+    .category-card { border-bottom: 4px solid var(--navy2); }
     .category-card h3,
     .feature-card h3 { margin-bottom: 8px; font-size: 18px; }
     .category-card p,
@@ -206,8 +206,8 @@
       text-align: center;
       font-size: 14px;
     }
-    .site-footer a { color: var(--orange); text-decoration: none; }
-    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    .site-footer a { color: var(--navy2); text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--navy2); outline-offset: 4px; }
 
     @media (max-width: 850px) {
       .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -249,10 +249,10 @@
     body.zaamarket-page .site-header #zaamarket-navigation a:focus,
     body.zaamarket-page .site-header #zaamarket-navigation a:focus-visible,
     body.zaamarket-page .site-header #zaamarket-navigation a[aria-current="page"] {
-      color:#f5a623!important; background:rgba(245,166,35,.12)!important;
+      color:#1b365c!important; background:rgba(245,166,35,.12)!important;
     }
     body.zaamarket-page .site-header .market-menu-toggle {
-      color:#f5a623!important; border:1px solid #f5a623!important;
+      color:#1b365c!important; border:1px solid #1b365c!important;
       background:rgba(245,166,35,.10)!important;
     }
   </style>
