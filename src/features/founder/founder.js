@@ -113,8 +113,35 @@ async function loadFinance(){
  $("#finance-list").innerHTML=summary+table;
 }
 $("#finance-form").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget;const f=new FormData(form);const {error}=await supabase.from("transactions_financieres").insert({libelle:String(f.get("libelle")).trim(),type:f.get("type"),montant:Number(f.get("montant")),date_operation:f.get("date_operation"),categorie:f.get("categorie")||"autre",description:f.get("description")||null,devise:"XOF",});if(error)fail(error);else{form.reset();say("Opération enregistrée.",true);await loadFinance();await loadOverview();}});
-async function loadDocuments(){const {data,error}=await supabase.from("documents").select("id,nom,description,chemin_fichier,categorie,created_at").order("created_at",{ascending:false});if(error)throw error;$("#documents-list").innerHTML=data.length?'<table><thead><tr><th>Document</th><th>Catégorie</th><th>Date</th><th>Fichier</th></tr></thead><tbody>'+data.map(x=>'<tr><td>'+esc(x.nom)+'</td><td>'+esc(x.categorie||"—")+'</td><td>'+new Date(x.created_at).toLocaleDateString("fr-FR")+'</td><td><button class="action approve" data-doc="'+esc(x.chemin_fichier)+'">Ouvrir</button></td></tr>').join("")+'</tbody></table>':'<div class="empty">Aucun document.</div>';$("#documents-list").querySelectorAll("[data-doc]").forEach(b=>b.onclick=async()=>{const {data,error}=await supabase.storage.from("addiba-documents").createSignedUrl(b.dataset.doc,60);if(error)fail(error);else window.open(data.signedUrl,"_blank","noopener");});}
-$("#document-form").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget;const f=new FormData(form),file=f.get("file");if(!file||!file.size)return;if(file.size>50*1024*1024){say("Le fichier dépasse la limite de 50 Mo.");return;}const path=founderId+"/"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const {error:up}=await supabase.storage.from("addiba-documents").upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});if(up){fail(up);return;}const {error}=await supabase.from("documents").insert({nom:String(f.get("nom")).trim(),description:f.get("description")||null,chemin_fichier:path,categorie:String(f.get("categorie")||"document"),created_by:founderId});if(error){await supabase.storage.from("addiba-documents").remove([path]);fail(error);}else{form.reset();say("Document téléversé dans l'espace privé.",true);await loadDocuments();}});
+async function loadDocuments(){
+ const {data,error}=await supabase.from("documents").select("id,nom,description,chemin_fichier,categorie,created_at").order("created_at",{ascending:false});
+ if(error)throw error;
+ const rows=data||[];
+ $("#documents-list").innerHTML=rows.length?'<p class="finance-total-note">'+rows.length.toLocaleString("fr-FR")+' document(s) enregistré(s) dans l’espace privé.</p><table><thead><tr><th>Document</th><th>Catégorie</th><th>Date</th><th>Fichier</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><strong>'+esc(x.nom)+'</strong><br><small>'+esc(x.description||"")+'</small></td><td>'+esc(x.categorie||"—")+'</td><td>'+date(String(x.created_at||"").slice(0,10))+'</td><td><button class="action approve" type="button" data-doc="'+esc(x.chemin_fichier)+'">Ouvrir</button></td></tr>').join("")+'</tbody></table>':'<div class="empty">Aucun document.</div>';
+ $("#documents-list").querySelectorAll("[data-doc]").forEach(b=>b.onclick=async()=>{
+  b.disabled=true;
+  try{const {data,error}=await supabase.storage.from("addiba-documents").createSignedUrl(b.dataset.doc,60);if(error)throw error;const opened=window.open(data.signedUrl,"_blank","noopener");if(!opened)say("Le navigateur a bloqué l’ouverture. Autorise les fenêtres contextuelles puis réessaie.");}
+  catch(error){fail(error);}finally{b.disabled=false;}
+ });
+}
+$("#document-form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const form=e.currentTarget,button=form.querySelector("button"),f=new FormData(form),file=f.get("file");
+ if(!String(f.get("nom")||"").trim()){say("Donne un nom au document.");return;}
+ if(!file||!file.size){say("Sélectionne un fichier avant de continuer.");return;}
+ if(file.size>50*1024*1024){say("Le fichier dépasse la limite configurée de 50 Mo.");return;}
+ if(!/\.(pdf|doc|docx|xls|xlsx|ppt|pptx|png|jpe?g|webp|txt|csv)$/i.test(file.name)){say("Format non accepté. Utilise PDF, Office, image, TXT ou CSV.");return;}
+ button.disabled=true;button.textContent="Téléversement…";
+ let path=null;
+ try{
+  path=founderId+"/"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const {error:up}=await supabase.storage.from("addiba-documents").upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});
+  if(up)throw up;
+  const {error}=await supabase.from("documents").insert({nom:String(f.get("nom")).trim(),description:String(f.get("description")||"").trim()||null,chemin_fichier:path,categorie:String(f.get("categorie")||"autre"),created_by:founderId});
+  if(error){const cleanup=await supabase.storage.from("addiba-documents").remove([path]);if(cleanup.error)console.error("ADDIBA · nettoyage du fichier orphelin impossible :",cleanup.error);throw error;}
+  form.reset();say("Document téléversé dans l’espace privé.",true);await loadDocuments();
+ }catch(error){fail(error);}finally{button.disabled=false;button.textContent="Téléverser le document";}
+});
 async function loadMessages(){const {data,error}=await supabase.from("contact_messages").select("id,nom,email,sujet,message,statut,created_at").order("created_at",{ascending:false}).limit(100);if(error)throw error;$("#messages-list").innerHTML=data.length?'<table><thead><tr><th>Expéditeur</th><th>Sujet / catégorie</th><th>Message</th><th>Statut</th><th>Action</th></tr></thead><tbody>'+data.map(x=>'<tr><td><strong>'+esc(x.nom)+'</strong><br>'+esc(x.email)+'</td><td>'+esc(x.sujet||"—")+'<br><small>'+"—"+'</small></td><td>'+esc(x.message)+'</td><td>'+esc(x.statut)+'</td><td><button class="action approve" data-message="'+x.id+'">Marquer lu</button></td></tr>').join("")+'</tbody></table>':'<div class="empty">Aucun message reçu.</div>';$("#messages-list").querySelectorAll("[data-message]").forEach(b=>b.onclick=async()=>{const {error}=await supabase.from("contact_messages").update({statut:"lu"}).eq("id",b.dataset.message);if(error)fail(error);else await loadMessages();});}
 
 async function loadLogin(){
