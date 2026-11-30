@@ -1,4 +1,5 @@
 name: ADDIBA quality checks
+# Contrôles statiques sans accès aux secrets ni à la base de production.
 
 on:
   push:
