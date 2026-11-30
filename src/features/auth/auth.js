@@ -204,8 +204,14 @@ if (registerForm) {
       }
 
       const password = String(form.get("password") || "");
+      const passwordConfirm = String(form.get("password-confirm") || "");
       if (password.length < 8) {
         showNotice("Choisissez un mot de passe d'au moins 8 caractères.");
+        return;
+      }
+      if (password !== passwordConfirm) {
+        showNotice("Les deux mots de passe ne correspondent pas.");
+        $("#password-confirm")?.focus();
         return;
       }
 
@@ -329,7 +335,16 @@ if (waitingStatus) {
 
 const logoutButton = $("#logout-button");
 logoutButton?.addEventListener("click", async () => {
-  const { error } = await supabase.auth.signOut();
-  if (error) showNotice("La déconnexion a échoué. Réessayez.");
-  else window.location.href = "connexion.html";
+  logoutButton.disabled = true;
+  logoutButton.textContent = "Déconnexion…";
+  try {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+    window.location.href = "connexion.html";
+  } catch (error) {
+    console.error("Erreur de déconnexion ADDIBA", error);
+    showNotice("La déconnexion a échoué. Vérifiez votre connexion puis réessayez.");
+    logoutButton.disabled = false;
+    logoutButton.textContent = "Se déconnecter";
+  }
 });
