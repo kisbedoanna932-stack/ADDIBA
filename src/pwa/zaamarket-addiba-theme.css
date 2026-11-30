@@ -117,3 +117,84 @@ body.zaamarket-page .site-footer a{color:#fff!important}
  body.zaamarket-page .hero{padding:70px 0!important}
  body.zaamarket-page .home-pillars,body.zaamarket-page .home-local-grid{grid-template-columns:1fr!important}
 }
+
+
+/* ==========================================================
+   ZAAMARKET — menu mobile de référence ADDIBA (capture fournie)
+   Liens toujours blancs : aucune couleur verte sur les rubriques.
+   Compatible avec les menus pilotés par .is-open et .open.
+   ========================================================== */
+@media(max-width:760px){
+ body.zaamarket-page header:has(nav.is-open),
+ body.zaamarket-page header:has(nav.open){
+  position:fixed!important;inset:0!important;z-index:99999!important;
+  display:block!important;width:100%!important;height:100vh!important;height:100dvh!important;
+  max-height:100dvh!important;margin:0!important;padding:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  background:#101f3c!important;color:#fff!important;border:0!important;
+  box-shadow:none!important
+ }
+ body.zaamarket-page header:has(nav.is-open)>.header-inner,
+ body.zaamarket-page header:has(nav.is-open)>.container.header-inner,
+ body.zaamarket-page header:has(nav.is-open)>.wrap.nav,
+ body.zaamarket-page header:has(nav.open)>.header-inner,
+ body.zaamarket-page header:has(nav.open)>.container.header-inner,
+ body.zaamarket-page header:has(nav.open)>.wrap.nav{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  align-content:flex-start!important;justify-content:space-between!important;
+  gap:0 12px!important;width:90%!important;max-width:1160px!important;
+  min-height:0!important;height:auto!important;margin:0 auto!important;
+  padding:42px 0 0!important
+ }
+ body.zaamarket-page header:has(nav.is-open) .logo,
+ body.zaamarket-page header:has(nav.open) .logo{
+  display:inline-flex!important;align-items:center!important;flex:0 1 auto!important;
+  margin:0!important;padding:0!important;color:#fff!important;
+  font-size:clamp(28px,6vw,46px)!important;font-weight:900!important;
+  line-height:1.2!important;letter-spacing:1px!important;text-decoration:none!important;
+  white-space:nowrap!important
+ }
+ body.zaamarket-page header:has(nav.is-open) .logo span,
+ body.zaamarket-page header:has(nav.open) .logo span{color:#20bd83!important}
+ body.zaamarket-page header:has(nav.is-open) .market-menu-toggle,
+ body.zaamarket-page header:has(nav.is-open) .toggle,
+ body.zaamarket-page header:has(nav.open) .market-menu-toggle,
+ body.zaamarket-page header:has(nav.open) .toggle{
+  display:inline-flex!important;flex:0 0 74px!important;align-items:center!important;
+  justify-content:center!important;width:74px!important;height:74px!important;
+  min-width:74px!important;min-height:74px!important;margin:0!important;padding:0!important;
+  border:1px solid rgba(255,255,255,.25)!important;border-radius:18px!important;
+  background:rgba(255,255,255,.08)!important;color:#fff!important;
+  font-size:42px!important;font-weight:300!important;line-height:1!important;
+  box-shadow:none!important
+ }
+ body.zaamarket-page header:has(nav.is-open) nav,
+ body.zaamarket-page header:has(nav.open) nav{
+  position:static!important;inset:auto!important;z-index:auto!important;
+  display:flex!important;flex:0 0 100%!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:flex-start!important;gap:0!important;
+  width:100%!important;height:auto!important;max-height:none!important;
+  margin:22px 0 0!important;padding:22px 0 0!important;overflow:visible!important;
+  border:0!important;border-top:1px solid rgba(255,255,255,.16)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important
+ }
+ body.zaamarket-page header:has(nav.is-open) nav a,
+ body.zaamarket-page header:has(nav.open) nav a{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-height:62px!important;margin:0 0 12px!important;
+  padding:12px 20px!important;border:0!important;border-radius:8px!important;
+  background:transparent!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;font-size:18px!important;
+  font-weight:750!important;line-height:1.35!important;text-decoration:none!important;
+  white-space:normal!important;opacity:1!important
+ }
+ body.zaamarket-page header:has(nav.is-open) nav a:hover,
+ body.zaamarket-page header:has(nav.is-open) nav a:focus-visible,
+ body.zaamarket-page header:has(nav.is-open) nav a[aria-current="page"],
+ body.zaamarket-page header:has(nav.open) nav a:hover,
+ body.zaamarket-page header:has(nav.open) nav a:focus-visible,
+ body.zaamarket-page header:has(nav.open) nav a[aria-current="page"]{
+  background:rgba(255,255,255,.07)!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important
+ }
+}
