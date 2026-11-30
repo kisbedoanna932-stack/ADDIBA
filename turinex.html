@@ -22,7 +22,7 @@ section{padding:78px 0}.section-head{text-align:center;margin:0 auto 40px;max-wi
 .contact{text-align:center}.contact p{max-width:680px;margin:auto;color:var(--muted)}.contact .btn{margin-top:22px}
 footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font-size:13px}footer strong{color:var(--amber)}:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:38px}.hero-copy{text-align:center}.hero-copy>p{margin:auto}.eyebrow:before{display:none}.actions{justify-content:center}.visual{min-height:280px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.nav{min-height:68px;flex-wrap:wrap}.menu-toggle{display:block;margin-left:auto}.nav nav{display:none;flex:0 0 100%;width:100%;padding:0 0 15px;flex-direction:column;align-items:stretch;gap:4px}.nav nav.open{display:flex}.nav nav a{padding:10px 12px;border-radius:7px}.nav nav a:hover{background:rgba(255,255,255,.08)}.nav-back{text-align:center}.hero{padding:65px 0}.hero-grid{gap:30px}section{padding:58px 0}}
+@media(max-width:760px){.nav{min-height:68px;flex-wrap:wrap}.hero{padding:65px 0}.hero-grid{gap:30px}section{padding:58px 0}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.hero h1{font-size:41px;letter-spacing:-1.3px}.hero-copy>p{font-size:15px}.visual{min-height:235px}.visual-core{width:118px;height:118px;font-size:43px}.route{width:260px}.card{padding:23px}}
 </style>
 
@@ -35,7 +35,7 @@ footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font
 <body>
 <header><div class="wrap nav">
 <a class="logo" href="#accueil">TURIN<span>EX</span></a>
-<button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
 <nav aria-label="Navigation TURINEX"><a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#activites">Activités</a><a href="#engagement">Engagement</a><a href="#solutions">Solutions</a><a href="#parcours">Parcours</a><a class="nav-back" href="index.html">← Groupe ADDIBA</a></nav>
 </div></header>
 <main>
@@ -71,7 +71,7 @@ footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font
 <section class="contact"><div class="wrap"><div class="section-head"><span class="eyebrow">Entrons en contact</span><h2>Parlons mobilité et partenariats</h2></div><p>Pour toute demande d'information, proposition de transporteur, partenariat logistique ou collaboration technologique concernant TURINEX, prenez contact avec le groupe ADDIBA.</p><a class="btn" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=TURINEX%20-%20Prise%20de%20contact">Contacter ADDIBA&nbsp; →</a></div></section>
 </main>
 <footer><p>© 2026 <strong>TURINEX</strong>. Une marque du groupe ADDIBA.</p><p>Un groupe. Plusieurs marques. Une vision commune.</p></footer>
-<script>(()=>{const b=document.querySelector('.menu-toggle'),n=document.querySelector('.nav nav');if(!b||!n)return;const close=()=>{b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Ouvrir le menu');n.classList.remove('open')};b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'true':'false');b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');n.classList.toggle('open',open)});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(b.getAttribute('aria-expanded')==='true'&&!b.contains(e.target)&&!n.contains(e.target))close()});window.addEventListener('resize',()=>{if(window.matchMedia('(min-width: 901px)').matches)close()})})();</script>
+
 <script src="./src/pwa/addiba-pwa.js" defer></script>
   <script src="./src/pwa/addiba-navigation.js" defer></script>
 </body></html>
