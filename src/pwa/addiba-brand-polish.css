@@ -14,3 +14,96 @@ body.zaamarket-page .main-nav a:hover, body.zaamarket-page #mainNav a:hover { ba
 body.zaamarket-page .site-footer, body.zaamarket-page footer { background:#090909; color:#ddd; }
 body.zaamarket-page .site-footer a, body.zaamarket-page footer a { color:var(--zaa-orange)!important; }
 @media(max-width:760px){ body.zaamarket-page header nav, body.zaamarket-page .main-nav, body.zaamarket-page #mainNav { width:100%; } body.zaamarket-page .main-nav.is-open, body.zaamarket-page #mainNav.open { display:flex!important; flex-direction:column; align-items:stretch; } }
+
+/* ZAAMARKET — menu mobile cohérent, sans vert */
+body.zaamarket-page :focus-visible {
+  outline-color: #f5a623 !important;
+}
+
+@media (max-width: 760px) {
+  body.zaamarket-page header:has(nav.is-open),
+  body.zaamarket-page header:has(nav.open) {
+    position: relative;
+    z-index: 10000;
+  }
+
+  body.zaamarket-page header nav.is-open,
+  body.zaamarket-page header nav.open {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 10000 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 92px 22px 30px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: #111111 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  body.zaamarket-page header:has(nav.is-open) .logo,
+  body.zaamarket-page header:has(nav.open) .logo {
+    position: fixed !important;
+    top: 19px !important;
+    left: 5vw !important;
+    z-index: 10002 !important;
+  }
+
+  body.zaamarket-page header:has(nav.is-open) .market-menu-toggle,
+  body.zaamarket-page header:has(nav.open) .market-menu-toggle,
+  body.zaamarket-page header:has(nav.is-open) .toggle,
+  body.zaamarket-page header:has(nav.open) .toggle,
+  body.zaamarket-page header:has(nav.is-open) #menuToggle,
+  body.zaamarket-page header:has(nav.open) #menuToggle {
+    position: fixed !important;
+    top: 12px !important;
+    right: 5vw !important;
+    z-index: 10003 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #f5a623 !important;
+    background: #1d1d1d !important;
+    border: 1px solid #f5a623 !important;
+    border-radius: 10px !important;
+    font-size: 29px !important;
+    line-height: 1 !important;
+  }
+
+  body.zaamarket-page header nav.is-open a,
+  body.zaamarket-page header nav.open a {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    padding: 11px 13px !important;
+    color: #ffffff !important;
+    background: transparent !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+    text-align: left !important;
+  }
+
+  body.zaamarket-page header nav.is-open a:hover,
+  body.zaamarket-page header nav.open a:hover,
+  body.zaamarket-page header nav.is-open a[aria-current="page"],
+  body.zaamarket-page header nav.open a[aria-current="page"] {
+    color: #f5a623 !important;
+    background: rgba(245, 166, 35, .10) !important;
+  }
+}
