@@ -21,19 +21,19 @@ if (form) {
     try {
       const values = new FormData(form);
       const payload = {
-        nom_complet: String(values.get("nom_complet") || "").trim(),
+        full_name: String(values.get("nom_complet") || "").trim(),
         email: String(values.get("email") || "").trim().toLowerCase(),
-        telephone: String(values.get("telephone") || "").trim() || null,
-        organisation: String(values.get("organisation") || "").trim() || null,
-        pays: String(values.get("pays") || "").trim(),
-        domaine: String(values.get("domaine") || ""),
-        type_demande: String(values.get("type_demande") || "devis"),
-        urgence: String(values.get("urgence") || "normale"),
+        phone: String(values.get("telephone") || "").trim() || null,
+        organization: String(values.get("organisation") || "").trim() || null,
+        country: String(values.get("pays") || "").trim(),
+        service_type: String(values.get("domaine") || ""),
+        request_type: String(values.get("type_demande") || "devis"),
+        urgency: String(values.get("urgence") || "normale"),
         description: String(values.get("description") || "").trim()
       };
 
-      if (payload.nom_complet.length < 2 || payload.email.length < 5 ||
-          payload.description.length < 10 || !payload.pays || !payload.domaine) {
+      if (payload.full_name.length < 2 || payload.email.length < 5 ||
+          payload.description.length < 10 || !payload.country || !payload.service_type) {
         throw new Error("Veuillez vérifier les champs obligatoires et la description (10 caractères minimum).");
       }
 
@@ -41,24 +41,25 @@ if (form) {
       const { data: authData, error: authError } = await supabase.auth.getUser();
       if (authError && authError.name !== "AuthSessionMissingError") throw authError;
 
-      const { data: reference, error } = await supabase.rpc("creer_demande_alteva", {
-        p_nom_complet: payload.nom_complet,
-        p_email: payload.email,
-        p_telephone: payload.telephone,
-        p_organisation: payload.organisation,
-        p_pays: payload.pays,
-        p_domaine: payload.domaine,
-        p_type_demande: payload.type_demande,
-        p_description: payload.description,
-        p_urgence: payload.urgence
-      });
+      const { data: reference, error } = await supabase.from("addiba_service_requests").insert({
+        brand: "ALTEVA",
+        service_type: payload.service_type,
+        request_type: payload.request_type,
+        full_name: payload.full_name,
+        email: payload.email,
+        phone: payload.phone,
+        organization: payload.organization,
+        country: payload.country,
+        description: payload.description,
+        urgency: payload.urgency
+      }).select("id").single();
 
       if (error) throw error;
 
       form.reset();
       const country = form.querySelector('[name="pays"]');
       if (country) country.value = "Burkina Faso";
-      showFeedback(`Votre demande a bien été enregistrée. Votre référence est ${reference}. Conservez-la pour vos échanges avec ALTEVA.`, "success");
+      showFeedback(`Votre demande a bien été enregistrée. Votre référence est ${reference.id}. Conservez-la pour vos échanges avec ALTEVA.`, "success");
     } catch (error) {
       console.error("Envoi de demande ALTEVA impossible", error);
       const message = error?.message || "";
