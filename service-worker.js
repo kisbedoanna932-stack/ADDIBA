@@ -50,6 +50,7 @@ const CORE_FILES = [
   "./src/pwa/addiba-navigation.js",
   "./src/pwa/zaamarket-navigation.css?v=20261201-nav-1",
   "./src/pwa/zaamarket-navigation.js?v=20261201-nav-1",
+  "./src/pwa/zaamarket-addiba-theme.css?v=20261201-nav-1",
   "./src/pwa/addiba-brand-polish.css",
   "./src/features/auth/auth.css",
   "./src/features/projects/projects.css",
