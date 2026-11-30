@@ -138,3 +138,27 @@ body:has(header .logo[href*="turinex"]) header nav a[aria-current=page]{color:#e
     scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important
   }
 }
+
+
+/* Identité de la page centrale ADDIBA : restaurer son thème bleu d'origine.
+   Les ajustements blancs de la référence ALTEVA ne s'appliquent pas à l'accueil du groupe. */
+body.addiba-home{--layout-navy:#101f3c;--layout-blue:#1b365c;--layout-green:#20bd83;background:#f5f7fb;color:#17243c}
+body.addiba-home header,body.addiba-home .site-header{
+  background:rgba(9,23,46,.97)!important;
+}
+body.addiba-home .hero{
+  background:radial-gradient(ellipse at 78% 30%,rgba(39,112,184,.45),transparent 42%),linear-gradient(120deg,#08172f 0%,#102b50 58%,#173d68 100%)!important;
+  color:#fff!important;text-align:center!important;
+}
+body.addiba-home .hero h1{color:#fff!important}
+body.addiba-home .hero h1 em{color:#36d69e!important}
+body.addiba-home .hero p{color:#d1dced!important}
+body.addiba-home .hero-kicker{color:#8de8c4!important}
+body.addiba-home .hero-kicker:before{background:#20bd83!important}
+body.addiba-home .hero-visual{display:flex!important}
+body.addiba-home .section-title h2{color:#101f3c!important}
+body.addiba-home .section-title span{background:#20bd83!important}
+body.addiba-home .brand-card a,body.addiba-home .portal-card a{color:#087c57!important}
+body.addiba-home .founder{background:linear-gradient(135deg,#101f3c,#1b365c)!important}
+body.addiba-home .access-link,body.addiba-home header nav a:last-child{background:#20bd83!important}
+body.addiba-home footer strong{color:#20bd83!important}
