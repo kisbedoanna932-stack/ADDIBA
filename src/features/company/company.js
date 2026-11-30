@@ -239,14 +239,53 @@ $("#company-employee-form").addEventListener("submit",async event=>{
   catch(error){fail(error)}finally{setBusy(button,false,"Ajouter un employé")}
 });
 async function loadFinance() {
-  if(!canManage){$("#company-finance-form").hidden=true;$("#company-finance-summary").innerHTML="";return showRestricted("#company-finance-list");}
-  $("#company-finance-form").hidden=false;
-  const {data,error}=await supabase.from("transactions_financieres").select("id,libelle,type,montant,categorie,date_operation,description,devise")
-    .eq("entreprise_id",currentCompany.id).order("date_operation",{ascending:false}).limit(200);
-  if(error)throw error;
-  const total=type=>data.filter(row=>row.type===type).reduce((sum,row)=>sum+Number(row.montant||0),0);
-  $("#company-finance-summary").innerHTML=[["Revenus",total("revenu")],["Dépenses",total("depense")],["Solde indicatif",total("revenu")-total("depense")]].map(([label,value])=>'<article><span>'+label+'</span><strong>'+money(value)+'</strong></article>').join("");
-  $("#company-finance-list").innerHTML=data.length?'<table><thead><tr><th>Date</th><th>Libellé</th><th>Type</th><th>Montant</th><th>Catégorie</th></tr></thead><tbody>'+data.map(row=>'<tr><td>'+date(row.date_operation)+'</td><td>'+esc(row.libelle)+'</td><td>'+esc(row.type)+'</td><td>'+money(row.montant)+'</td><td>'+esc(row.categorie||"—")+'</td></tr>').join("")+'</tbody></table>':'<div class="company-empty">Aucune opération enregistrée.</div>';
+  if (!canManage) {
+    $("#company-finance-form").hidden = true;
+    $("#company-finance-summary").innerHTML = "";
+    return showRestricted("#company-finance-list");
+  }
+  $("#company-finance-form").hidden = false;
+
+  // Charger l'historique par pages pour ne pas limiter les totaux aux 200 dernières opérations.
+  const pageSize = 1000;
+  let data = [];
+  for (let from = 0; ; from += pageSize) {
+    const { data: page, error } = await supabase
+      .from("transactions_financieres")
+      .select("id,libelle,type,montant,categorie,date_operation,description,devise")
+      .eq("entreprise_id", currentCompany.id)
+      .order("date_operation", { ascending: false })
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    data = data.concat(page || []);
+    if (!page || page.length < pageSize) break;
+  }
+
+  const total = (type) => data
+    .filter((row) => row.type === type)
+    .reduce((sum, row) => sum + Number(row.montant || 0), 0);
+  const revenues = total("revenu");
+  const expenses = total("depense");
+  const net = revenues - expenses;
+  const operations = revenues + expenses;
+
+  $("#company-finance-summary").innerHTML = [
+    ["Total des revenus", revenues],
+    ["Total des dépenses", expenses],
+    ["Solde net", net],
+    ["Total des opérations", operations]
+  ].map(([label, value]) =>
+    '<article><span>' + label + '</span><strong>' + money(value) + '</strong></article>'
+  ).join("") + '<p class="company-finance-note">Calcul automatique sur tout l’historique chargé (' +
+    data.length.toLocaleString("fr-FR") + ' opérations). Les transferts sont affichés dans le registre mais ne sont pas comptés comme revenus ou dépenses.</p>';
+
+  $("#company-finance-list").innerHTML = data.length
+    ? '<table><thead><tr><th>Date</th><th>Libellé</th><th>Type</th><th>Montant</th><th>Catégorie</th></tr></thead><tbody>' +
+      data.map(row => '<tr><td>' + date(row.date_operation) + '</td><td>' + esc(row.libelle) +
+        '</td><td>' + esc(row.type) + '</td><td>' + money(row.montant) +
+        '</td><td>' + esc(row.categorie || "—") + '</td></tr>').join("") +
+      '</tbody></table>'
+    : '<div class="company-empty">Aucune opération enregistrée.</div>';
 }
 $("#company-finance-form").addEventListener("submit",async event=>{
   event.preventDefault();if(!canManage)return say("Vous n’avez pas les droits pour gérer les finances.");
