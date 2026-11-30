@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#101f3c">
   <meta name="description" content="ZAAMARKET, une marque du groupe ADDIBA. Une marketplace pensée au Burkina Faso pour rapprocher vendeurs et acheteurs en Afrique de l'Ouest.">
   <title>ZAAMARKET | Le commerce sans frontières</title>
   <link rel="manifest" href="./manifest.webmanifest">
@@ -12,7 +12,7 @@
     :root {
       --zaa-navy:#101f3c;
       --zaa-blue:#1b365c;
-      --zaa-light:#8eb5e5;
+      --zaa-light:#20bd83;
       --zaa-paper:#f5f7fb;
       --zaa-ink:#17243a;
       --zaa-muted:#65738a;
@@ -21,7 +21,7 @@
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:86px}
-    body.zaamarket-page{margin:0;min-width:320px;overflow-x:hidden;background:#fff;color:var(--zaa-ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+    body.zaamarket-page{margin:0;min-width:320px;overflow-x:hidden;background:var(--zaa-paper);color:var(--zaa-ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
     body.zaamarket-page a{color:inherit}
     .zaa-container{width:min(var(--zaa-width),calc(100% - 48px));margin-inline:auto}
 
@@ -38,18 +38,18 @@
     .zaa-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(76px,10vw,124px) 0;background:linear-gradient(125deg,#101f3c 0%,#172f52 56%,#1b365c 100%);color:#fff}
     .zaa-hero:after{content:"";position:absolute;z-index:-1;top:-245px;right:-205px;width:520px;height:520px;border:1px solid rgba(255,255,255,.09);border-radius:50%;box-shadow:0 0 0 65px rgba(255,255,255,.025),0 0 0 130px rgba(255,255,255,.02);pointer-events:none}
     .zaa-hero-content{max-width:850px}
-    .zaa-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;color:#b9d2ef;font-size:12px;font-weight:850;letter-spacing:.17em;text-transform:uppercase}
+    .zaa-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;color:#20bd83;font-size:12px;font-weight:850;letter-spacing:.17em;text-transform:uppercase}
     .zaa-eyebrow:before{content:"";width:26px;height:2px;background:var(--zaa-light)}
     .zaa-hero h1{max-width:820px;margin:0 0 22px;color:#fff;font-size:clamp(42px,7vw,76px);font-weight:850;letter-spacing:-.045em;line-height:1.06;text-wrap:balance}
-    .zaa-hero h1 span{color:#a9c9ed}
+    .zaa-hero h1 span{color:#20bd83}
     .zaa-hero-copy{max-width:690px;margin:0;color:rgba(255,255,255,.84);font-size:clamp(16px,2vw,19px);line-height:1.8}
     .zaa-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
     .zaa-button{display:inline-flex;min-height:50px;align-items:center;justify-content:center;padding:12px 21px;border:1px solid var(--zaa-light);border-radius:10px;background:var(--zaa-light);color:var(--zaa-navy)!important;font-weight:800;text-align:center;text-decoration:none;transition:transform .2s ease,background .2s ease}
-    .zaa-button:hover{transform:translateY(-2px);background:#c0d8f3}
+    .zaa-button:hover{transform:translateY(-2px);background:#48dba5}
     .zaa-button-secondary{border-color:rgba(255,255,255,.58);background:transparent;color:#fff!important}
     .zaa-button-secondary:hover{background:rgba(255,255,255,.1)}
     .zaa-project-note{display:flex;align-items:flex-start;gap:11px;max-width:680px;margin:30px 0 0;color:rgba(255,255,255,.82);font-size:14px;font-weight:650}
-    .zaa-project-note:before{content:"";width:8px;height:8px;flex:0 0 8px;margin-top:8px;border-radius:50%;background:#a9c9ed}
+    .zaa-project-note:before{content:"";width:8px;height:8px;flex:0 0 8px;margin-top:8px;border-radius:50%;background:#20bd83}
 
     .zaa-section{padding:clamp(58px,8vw,88px) 0}
     .zaa-section-soft{background:var(--zaa-paper)}
@@ -59,7 +59,7 @@
     .zaa-section-heading p{margin:13px 0 0;color:var(--zaa-muted);font-size:16px}
     .zaa-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
     .zaa-category-card{min-height:190px;display:flex;flex-direction:column;align-items:flex-start;padding:24px 21px;border:1px solid var(--zaa-line);border-radius:15px;border-bottom:3px solid var(--zaa-blue);background:#fff;box-shadow:0 7px 24px rgba(16,31,60,.045);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-    .zaa-category-card:hover{transform:translateY(-4px);border-color:#a9c9ed;box-shadow:0 16px 44px rgba(16,31,60,.09)}
+    .zaa-category-card:hover{transform:translateY(-4px);border-color:#20bd83;box-shadow:0 16px 44px rgba(16,31,60,.09)}
     .zaa-category-number{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;margin-bottom:19px;border-radius:10px;background:#eaf1f9;color:var(--zaa-blue);font-size:13px;font-weight:850}
     .zaa-category-card h3{margin:0 0 7px;color:var(--zaa-navy);font-size:17px}
     .zaa-category-card p{margin:0;color:var(--zaa-muted);font-size:13px;line-height:1.55}
@@ -78,12 +78,12 @@
     .zaa-cta .zaa-actions{justify-content:center}
     body.zaamarket-page .site-footer{padding:25px 0;background:#0b172b;color:rgba(255,255,255,.76);text-align:center;font-size:13px}
     body.zaamarket-page .site-footer p{margin:0}
-    body.zaamarket-page .site-footer a{color:#a9c9ed;text-decoration:none;font-weight:750}
+    body.zaamarket-page .site-footer a{color:#20bd83;text-decoration:none;font-weight:750}
 
     /* Le bouton d'installation PWA reste fonctionnel, avec la palette de cette marque. */
     body.zaamarket-page .addiba-install{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:46px;padding:0 17px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:#1b365c;color:#fff;box-shadow:0 8px 24px rgba(8,20,40,.24);font-weight:750}
     body.zaamarket-page .addiba-install:hover{background:#294a73}
-    body.zaamarket-page :focus-visible{outline:3px solid #a9c9ed!important;outline-offset:3px!important}
+    body.zaamarket-page :focus-visible{outline:3px solid #20bd83!important;outline-offset:3px!important}
 
     @media(max-width:1000px){.zaa-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:760px){
@@ -292,6 +292,6 @@
 
   
   <script src="./src/pwa/addiba-pwa.js" defer></script>
-  <script src="./src/pwa/zaamarket-navigation.js?v=20261201-addiba-1" defer></script>
+  <script src="./src/pwa/zaamarket-navigation.js?v=20261201-addiba-2" defer></script>
 </body>
 </html>
