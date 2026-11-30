@@ -48,10 +48,20 @@
     : page.startsWith("turinex-") || page === "turinex.html" ? "TURINEX" : null;
 
   function loadStyle(path) {
-    if ([...document.querySelectorAll('link[rel="stylesheet"]')].some(link => link.getAttribute("href")?.includes(path))) return;
+    const versionedHref = "./src/pwa/" + path +
+      (path === "zaamarket-addiba-theme.css" ? "?v=20261130-4" : "");
+    const existing = [...document.querySelectorAll('link[rel="stylesheet"]')]
+      .find(link => link.getAttribute("href")?.includes(path));
+    if (existing) {
+      if (path === "zaamarket-addiba-theme.css" &&
+          !existing.getAttribute("href")?.includes("v=20261130-4")) {
+        existing.setAttribute("href", versionedHref);
+      }
+      return;
+    }
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "./src/pwa/" + path;
+    link.href = versionedHref;
     document.head.append(link);
   }
 
