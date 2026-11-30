@@ -1,4 +1,4 @@
-/* Identité commune ZAAMARKET — palette ADDIBA. Les contenus propres à chaque page restent indépendants. */
+/* Identité commune ZAAMARKET — noir, orange et blanc. */
 :root{
   --zaa-black:#111111;
   --zaa-orange:#f5a623;
@@ -31,7 +31,7 @@ body.zaamarket-page > .site-header.zaamarket-site-header{
   font:900 clamp(23px,2.5vw,30px)/1.1 Inter,system-ui,sans-serif!important;
   letter-spacing:.04em!important;white-space:nowrap!important;
 }
-.zaamarket-site-header .logo span{color:var(--zaa-green)!important}
+.zaamarket-site-header .logo span{color:var(--zaa-orange)!important}
 .zaamarket-site-header .market-menu-toggle{
   display:none!important;align-items:center!important;justify-content:center!important;
   flex:0 0 46px!important;width:46px!important;height:46px!important;
@@ -71,11 +71,11 @@ body.zaamarket-page > .site-header.zaamarket-site-header{
 .zaamarket-site-header nav.main-nav a:focus-visible,
 .zaamarket-site-header nav.main-nav a[aria-current="page"]{
   color:#fff!important;-webkit-text-fill-color:#fff!important;
-  background:rgba(32,189,131,.16)!important;
+  background:rgba(245,166,35,.16)!important;
 }
 .zaamarket-site-header nav.main-nav a:focus-visible,
 .zaamarket-site-header .market-menu-toggle:focus-visible{
-  outline:3px solid var(--zaa-green)!important;outline-offset:3px!important;
+  outline:3px solid var(--zaa-orange)!important;outline-offset:3px!important;
 }
 @media(max-width:1050px){
   body.zaamarket-page > header.zaamarket-site-header{padding:8px 0!important}
@@ -109,7 +109,7 @@ body.zaamarket-page > .site-header.zaamarket-site-header{
   .zaamarket-site-header.menu-open nav.main-nav a:hover,
   .zaamarket-site-header.menu-open nav.main-nav a:focus-visible,
   .zaamarket-site-header.menu-open nav.main-nav a[aria-current="page"]{
-    background:rgba(32,189,131,.16)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+    background:rgba(245,166,35,.16)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
   }
 }
 @media(prefers-reduced-motion:reduce){
@@ -162,7 +162,7 @@ body.zaamarket-page > .site-header.zaamarket-site-header{
   body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a[aria-current="page"],
   body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a:hover,
   body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a:focus-visible{
-    background:rgba(32,189,131,.20)!important;color:#fff!important;
+    background:rgba(245,166,35,.20)!important;color:#fff!important;
     -webkit-text-fill-color:#fff!important;
   }
 }
