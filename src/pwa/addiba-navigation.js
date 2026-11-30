@@ -74,6 +74,8 @@
       (nav.parentElement || header).insertBefore(toggle, nav);
     }
     toggle.classList.add("addiba-global-toggle");
+    /* Place le bouton directement dans le header : il ne dépend plus de la hauteur du menu. */
+    if (toggle.parentElement !== header) header.appendChild(toggle);
     toggle.textContent = "☰";
     toggle.type = "button";
     toggle.setAttribute("aria-controls", nav.id);
