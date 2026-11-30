@@ -100,9 +100,17 @@
     }
     nav.querySelectorAll("a[href]").forEach(link => {
       const target = new URL(link.getAttribute("href"), location.href);
-      if (target.pathname.replace(/\/$/, "").endsWith("/" + page) || target.pathname === location.pathname) {
+      const samePath = target.pathname.replace(/\/$/, "") === location.pathname.replace(/\/$/, "");
+      const samePage = samePath && (
+        !target.hash ||
+        (location.hash ? target.hash === location.hash : target.hash === "#accueil")
+      );
+      if (samePage) {
         link.classList.add("is-current");
         link.setAttribute("aria-current", "page");
+      } else {
+        link.classList.remove("is-current");
+        link.removeAttribute("aria-current");
       }
     });
     nav.classList.add("addiba-global-nav");
