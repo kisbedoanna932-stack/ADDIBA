@@ -3,7 +3,7 @@ import { bindPeopleForms, loadLeaders, loadEmployees } from "./people.js";
 const $ = (s) => document.querySelector(s);
 const notice = $("#notice");
 const say = (msg, ok=false) => { notice.textContent=msg; notice.className="notice show"+(ok?" success":""); };
-const fail = (e) => { console.error(e); say("Action impossible. Vérifiez les informations et les autorisations, puis réessayez."); };
+const fail = (e) => { console.error("ADDIBA · erreur du tableau de bord fondateur :", e); const detail = [e?.message, e?.details, e?.hint, e?.code].filter(Boolean).join(" · "); say(detail ? "Action impossible. Détail technique : " + detail : "Action impossible. Vérifiez les informations et les autorisations, puis réessayez."); };
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date = (v) => v ? new Date(v+"T00:00:00").toLocaleDateString("fr-FR") : "—";
 const money = (v) => Number(v||0).toLocaleString("fr-FR")+" FCFA";
