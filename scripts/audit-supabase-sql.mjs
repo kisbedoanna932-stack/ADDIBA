@@ -10,19 +10,21 @@ if (!fs.existsSync(sqlPath)) {
 }
 
 const source = fs.readFileSync(sqlPath, "utf8");
-const sql = source
+const withoutComments = source
   .replace(/--[^\r\n]*/g, "")
   .replace(/\/\*[\s\S]*?\*\//g, "")
   .trim();
 
+// Ignore SQL string literal contents when scanning statement keywords and semicolons.
+const code = withoutComments.replace(/'(?:''|[^'])*'/g, "''");
 const failures = [];
-if (!/^(WITH|SELECT)\b/i.test(sql)) {
+if (!/^(WITH|SELECT)\b/i.test(code)) {
   failures.push("Audit SQL must start with WITH or SELECT.");
 }
-if (!/;\s*$/.test(sql)) {
+if (!/;\s*$/.test(code)) {
   failures.push("Audit SQL must end with a semicolon.");
 }
-const semicolons = (sql.match(/;/g) || []).length;
+const semicolons = (code.match(/;/g) || []).length;
 if (semicolons !== 1) {
   failures.push("Audit SQL must contain exactly one statement.");
 }
@@ -33,8 +35,9 @@ const forbidden = [
   "CALL", "DO", "EXECUTE"
 ];
 for (const keyword of forbidden) {
-  const pattern = new RegExp("\\b" + keyword + "\\b", "i");
-  if (pattern.test(sql)) failures.push("Forbidden mutating/command keyword: " + keyword);
+  if (new RegExp("\\b" + keyword + "\\b", "i").test(code)) {
+    failures.push("Forbidden mutating/command keyword: " + keyword);
+  }
 }
 
 const unsafeFunctions = [
@@ -42,7 +45,7 @@ const unsafeFunctions = [
   "lo_export", "dblink", "pg_sleep", "set_config", "nextval", "setval"
 ];
 for (const fn of unsafeFunctions) {
-  if (new RegExp("\\b" + fn + "\\s*\\(", "i").test(sql)) {
+  if (new RegExp("\\b" + fn + "\\s*\\(", "i").test(code)) {
     failures.push("Unexpected side-effect/privileged function: " + fn);
   }
 }
