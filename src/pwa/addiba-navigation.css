@@ -58,3 +58,47 @@
     display:flex !important;
   }
 }
+
+/* ALTEVA landing page: stable mobile header, independent from expanded menu height. */
+@media(max-width:760px){
+  .addiba-global-header > .wrap.nav{
+    position:relative!important;
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    width:100%!important;
+    min-height:68px;
+    box-sizing:border-box;
+    padding-right:56px!important;
+  }
+  .addiba-global-header > .wrap.nav > .addiba-global-toggle{
+    position:absolute!important;
+    top:12px!important;
+    right:0!important;
+    bottom:auto!important;
+    left:auto!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:44px;
+    height:44px;
+    min-width:44px;
+    min-height:44px;
+    margin:0!important;
+    padding:0!important;
+    z-index:1003!important;
+  }
+  .addiba-global-header > .wrap.nav > .addiba-global-nav{
+    flex:0 0 100%!important;
+    width:100%!important;
+    min-width:0!important;
+    margin-top:12px;
+    display:none!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+  }
+  .addiba-global-header > .wrap.nav > .addiba-global-nav.is-open{
+    display:flex!important;
+  }
+}
