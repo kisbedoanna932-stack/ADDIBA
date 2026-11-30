@@ -4,7 +4,7 @@
   ["Accueil","zaamarket.html"],["À propos","zaamarket-apropos.html"],
   ["Catégories","zaamarket-categories.html"],["Notre approche","zaamarket-approche.html"],
   ["Services","zaamarket-services.html"],["Vendeurs","zaamarket-vendeurs.html"],
-  ["Mon panier","zaamarket-panier.html"],["Groupe ADDIBA","index.html"]
+  ["Mon panier","zaamarket-panier.html"],["Espace vendeur","zaamarket-espace-vendeur.html"],["Groupe ADDIBA","index.html"]
  ];
  function init(){
   const page=decodeURIComponent(location.pathname.split("/").pop()||"zaamarket.html");
@@ -32,7 +32,7 @@
   for(let i=0;i<3;i++)toggle.append(document.createElement("span"));
   const nav=document.createElement("nav");nav.className="main-nav";nav.id="zaamarket-main-navigation";
   nav.setAttribute("aria-label","Navigation ZAAMARKET");
-  for(const [label,href] of LINKS){
+  const internal=["zaamarket-gestion.html","zaamarket-commandes.html","zaamarket-espace-vendeur.html"].includes(page);\n  const pageLinks=internal?[...LINKS.slice(0,7),["Catalogue","zaamarket-gestion.html"],["Commandes","zaamarket-commandes.html"],["Retour espace fondateur","espace-fondateur.html"],["Groupe ADDIBA","index.html"]]:LINKS;\n  for(const [label,href] of pageLinks){
    const a=document.createElement("a");a.href="./"+href;a.textContent=label;
    if(href===page)a.setAttribute("aria-current","page");
    nav.append(a);
