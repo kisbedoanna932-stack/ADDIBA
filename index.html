@@ -107,23 +107,19 @@ footer .footer-access{width:100%;max-width:900px}
 
 
 /* Navigation responsive : ordinateur, tablette et téléphone */
-.menu-toggle{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.06);padding:10px;cursor:pointer}
-.menu-toggle span{display:block;height:2px;width:100%;background:#fff;border-radius:3px;margin:5px 0;transition:transform .2s,opacity .2s}
+.menu-toggle{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.06);padding:0;color:#fff;font-size:27px;line-height:1;font-weight:700;cursor:pointer}
 header nav{flex:1;min-width:0}
 header nav a{white-space:nowrap}
 header nav a.nav-register{background:var(--green);color:#08213a;padding:10px 13px;border-radius:8px}
 header nav a.nav-register:hover{background:#48dba5;color:#08213a}
 @media(max-width:1100px){
  header{position:sticky;justify-content:space-between;gap:14px;padding:10px 5%;flex-wrap:wrap}
- .menu-toggle{display:block;margin-left:auto}
+ .menu-toggle{display:flex;align-items:center;justify-content:center;position:absolute;top:50%;right:5%;transform:translateY(-50%);margin:0;z-index:5}
  header nav{display:none;flex:0 0 100%;width:100%;padding:12px 0 8px;flex-direction:column;align-items:stretch;gap:4px;border-top:1px solid rgba(255,255,255,.12)}
  header nav.is-open{display:flex}
  header nav a{display:block;width:100%;padding:11px 13px;border-radius:7px;font-size:14px}
  header nav a:hover{background:rgba(255,255,255,.08)}
  header nav a.nav-register{margin-top:6px;text-align:center;padding:12px}
- .menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
- .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
- .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 }
 @media(min-width:1101px) and (max-width:1350px){
  header{padding-left:3%;padding-right:3%;gap:14px}
@@ -172,9 +168,7 @@ header nav a.nav-register:hover{background:#48dba5;color:#08213a}
   <span>ADDI<span>BA</span></span>
   </a>
 
-  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-navigation">
-    <span></span><span></span><span></span>
-  </button>
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-navigation">☰</button>
   <nav id="main-navigation" aria-label="Navigation principale">
     <a href="#accueil">Accueil</a>
     <a href="a-propos.html">À propos</a>
