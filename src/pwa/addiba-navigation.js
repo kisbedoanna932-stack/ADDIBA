@@ -56,9 +56,11 @@
   }
 
   function init() {
-    // ZAAMARKET conserve son identité noire/orange et son menu natif.
-    // La navigation commune est réservée au groupe ADDIBA, ALTEVA et TURINEX.
-    if (brand === "ZAAMARKET") return;
+    // Appliquer l'identité propre à ZAAMARKET sur toutes ses pages sans remplacer ses menus natifs.
+    if (brand === "ZAAMARKET") {
+      document.body.classList.add("zaamarket-page");
+      return;
+    }
 
     loadStyle("addiba-navigation.css");
     loadStyle("addiba-mobile.css");
