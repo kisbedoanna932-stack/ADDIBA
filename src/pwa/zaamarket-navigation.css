@@ -121,3 +121,11 @@ body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle { width:4
  body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a { min-height:48px !important; padding:11px 14px !important; font-size:16px !important; }
  body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a[aria-current="page"] { color:#fff !important; background:transparent !important; }
 }
+
+/* Les liens ZAAMARKET restent blancs ; l'orange est réservé à l'identité et aux accents. */
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:hover,
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav a:focus-visible,
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav a[aria-current="page"],
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a:hover,
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a:focus-visible,
+body.zaamarket-page > header.zaamarket-site-header nav.main-nav.is-open a[aria-current="page"] { color:#fff !important; }
