@@ -64,10 +64,13 @@
     if (!header || PRIVATE.has(page)) return;
 
     header.classList.add("addiba-global-header");
-    let nav = header.querySelector(":scope > nav, nav, .main-nav, #mainNav");
+    const container = header.querySelector(":scope > .wrap.nav, :scope > .nav, :scope > .container, :scope > .header-inner")
+      || header.firstElementChild || header;
+
+    let nav = container.querySelector(":scope > nav, nav.addiba-global-nav, .main-nav, #mainNav");
     if (!nav) {
       nav = document.createElement("nav");
-      header.append(nav);
+      container.append(nav);
     }
 
     const links = brand ? BRAND[brand] : GLOBAL;
@@ -80,17 +83,18 @@
     nav.setAttribute("aria-label", brand ? "Navigation " + brand : "Navigation ADDIBA");
     if (!nav.id) nav.id = "addiba-global-menu";
 
-    let toggle = header.querySelector(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle, .toggle");
+    let toggle = container.querySelector(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle, .toggle")
+      || header.querySelector(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle, .toggle");
     if (!toggle) {
       toggle = document.createElement("button");
-      toggle.type = "button";
-      header.appendChild(toggle);
+      container.insertBefore(toggle, nav);
+    } else if (toggle.parentElement !== container) {
+      container.insertBefore(toggle, nav);
     }
 
     toggle.classList.add("addiba-global-toggle");
-    if (toggle.parentElement !== header) header.appendChild(toggle);
     toggle.type = "button";
-    toggle.textContent = "☰";
+    toggle.innerHTML = '<span></span><span></span><span></span>';
     toggle.setAttribute("aria-controls", nav.id);
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Ouvrir le menu");
@@ -99,14 +103,12 @@
       nav.classList.remove("is-open", "open");
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Ouvrir le menu");
-      toggle.textContent = "☰";
       if (restoreFocus) toggle.focus();
     };
 
     if (!toggle.dataset.addibaBound) {
       toggle.dataset.addibaBound = "1";
 
-      /* Un seul gestionnaire propriétaire du bouton, même si un ancien script subsiste. */
       toggle.addEventListener("click", event => {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -115,7 +117,6 @@
           nav.classList.add("is-open");
           toggle.setAttribute("aria-expanded", "true");
           toggle.setAttribute("aria-label", "Fermer le menu");
-          toggle.textContent = "×";
         } else {
           close();
         }
@@ -135,7 +136,7 @@
       });
 
       window.addEventListener("resize", () => {
-        if (window.matchMedia("(min-width: 1101px)").matches) close();
+        if (window.matchMedia("(min-width: 761px)").matches) close();
       });
     }
   }
