@@ -74,6 +74,7 @@
       (nav.parentElement || header).insertBefore(toggle, nav);
     }
     toggle.classList.add("addiba-global-toggle");
+    toggle.textContent = "☰";
     toggle.type = "button";
     toggle.setAttribute("aria-controls", nav.id);
     toggle.setAttribute("aria-expanded", "false");
