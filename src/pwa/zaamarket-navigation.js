@@ -109,10 +109,12 @@
     `;
     document.head.append(style);
   }
-\n  function init() {
+
+  function init() {
     const header = document.querySelector("body.zaamarket-page > header");
     if (!header) return;
-    header.classList.add("site-header", "zaamarket-site-header");\n    applyBrandStyles();
+    header.classList.add("site-header", "zaamarket-site-header");
+    applyBrandStyles();
     header.replaceChildren();
     const inner = document.createElement("div");
     inner.className = "zaamarket-header-inner";
@@ -147,6 +149,7 @@
     header.append(inner);
     const close = () => {
       header.classList.remove("menu-open");
+      nav.classList.remove("is-open");
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Ouvrir le menu");
       document.body.style.overflow = "";
@@ -154,6 +157,7 @@
     toggle.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") !== "true";
       header.classList.toggle("menu-open", open);
+      nav.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
       document.body.style.overflow = open ? "hidden" : "";
