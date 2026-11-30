@@ -8,7 +8,7 @@ export function bindPeopleForms(ctx) {
     event.preventDefault();
     const form = event.currentTarget;
     const f = new FormData(form);
-    const row = { nom_complet:String(f.get("nom_complet")||"").trim(), poste:String(f.get("fonction")||"").trim(), email:String(f.get("email")||"").trim()||null, telephone:String(f.get("telephone")||"").trim()||null, entreprise_id:String(f.get("entreprise_id")||"").trim(), user_id:null };
+    const row = { nom_complet:String(f.get("nom_complet")||"").trim(), poste:String(f.get("fonction")||"").trim(), email:String(f.get("email")||"").trim()||null, telephone:String(f.get("telephone")||"").trim()||null, entreprise_id:String(f.get("entreprise_id")||"").trim() };
     if (!row.entreprise_id) { context.say("Sélectionnez une entreprise approuvée."); return; }
     const { error } = await supabase.from("dirigeants").insert(row);
     if (error) { context.fail(error); return; }
