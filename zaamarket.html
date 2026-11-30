@@ -64,6 +64,16 @@
     }
     .main-nav a:hover,
     .main-nav a:focus-visible { color: var(--orange); }
+    /* Couleurs du menu ZAAMARKET verrouillées, même après focus mobile */
+    .site-header #zaamarket-navigation a,
+    .site-header #zaamarket-navigation a:link,
+    .site-header #zaamarket-navigation a:visited { color:#f5f5f5 !important; }
+    .site-header #zaamarket-navigation a:hover,
+    .site-header #zaamarket-navigation a:focus,
+    .site-header #zaamarket-navigation a:focus-visible,
+    .site-header #zaamarket-navigation a[aria-current="page"] { color:#f5a623 !important; }
+    .site-header #zaamarket-navigation a:focus-visible { outline:2px solid #f5a623 !important; outline-offset:3px; }
+
     .market-menu-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff10;color:#fff;font-size:21px;cursor:pointer}
     .market-menu-toggle:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
@@ -230,7 +240,7 @@
 <link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
   <link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
-<link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css">
+<link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css?v=zaa-20261130-2">
 </head>
 <body class="zaamarket-page">
   <header class="site-header">
