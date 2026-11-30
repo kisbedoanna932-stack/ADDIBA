@@ -172,7 +172,20 @@ async function enterTools(authUser){
  }
  user=authUser;initializedUserId=authUser.id;$("#auth").classList.add("hide");$("#app").classList.remove("hide");
  const wanted=new URLSearchParams(location.search).get("outil");
- selectDomain(domains.some(d=>d.key===wanted)?wanted:domains[0].key);
+ const selectedDomain=domains.find(d=>d.key===wanted);
+ if(selectedDomain){
+   document.body.classList.add("single-domain");
+   const titles={developpement_web:"Studio Web",applications_mobiles:"Atelier mobile",intelligence_artificielle:"Laboratoire IA",cybersecurite:"Audit cybersécurité",transformation_numerique:"Atelier processus",recherche_innovation:"Carnet de recherche"};
+   $("#workspace-heading").textContent=titles[selectedDomain.key];
+   $("#workspace-intro").textContent=selectedDomain.desc+" Cet espace est réservé à ce domaine ; tes travaux y sont conservés séparément.";
+   diag("Espace indépendant",selectedDomain.key);
+   selectDomain(selectedDomain.key);
+ }else{
+   document.body.classList.remove("single-domain");
+   $("#workspace-heading").textContent="Les outils ALTEVA";
+   $("#workspace-intro").textContent="Choisis un laboratoire pour travailler dans son espace dédié.";
+   selectDomain(domains[0].key);
+ }
 }
 try {
  diag("Lecture de session", "appel getSession()");
