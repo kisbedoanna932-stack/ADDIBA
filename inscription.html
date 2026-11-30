@@ -33,7 +33,10 @@
 <input id="secteur" name="secteur" maxlength="120">
 <div id="password-field">
 <label for="password">Mot de passe * (8 caractères minimum)</label>
-<input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+<input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-help">
+<p id="password-help" class="field-help">Utilisez au moins 8 caractères et évitez un mot de passe déjà utilisé ailleurs.</p>
+<label for="password-confirm">Confirmer le mot de passe *</label>
+<input id="password-confirm" name="password-confirm" type="password" autocomplete="new-password" minlength="8" required>
 </div>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 <button type="submit">Créer ma demande</button>
@@ -43,7 +46,7 @@
 </section>
 <p class="foot">ADDIBA — Un groupe. Plusieurs marques. Une vision commune.</p>
 </main>
-<script type="module" src="src/features/auth/auth.js"></script>
+<script type="module" src="src/features/auth/auth.js?v=20261130-auth-confirm-8"></script>
 <script src="./src/pwa/addiba-pwa.js" defer></script>
   <script src="./src/pwa/addiba-navigation.js" defer></script>
 </body>
