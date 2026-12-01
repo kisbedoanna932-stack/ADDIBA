@@ -14,7 +14,7 @@
       ["Accueil", "zaamarket.html"], ["À propos", "zaamarket-apropos.html"],
       ["Notre approche", "zaamarket-approche.html"], ["Catégories", "zaamarket-categories.html"],
       ["Services", "zaamarket-services.html"], ["Vendeurs", "zaamarket-vendeurs.html"],
-      ["Panier", "zaamarket-panier.html"], ["Groupe ADDIBA", "index.html"]
+      ["Mon panier", "zaamarket-panier.html"], ["Groupe ADDIBA", "index.html"]
     ],
     ALTEVA: [
       ["Accueil", "alteva.html"], ["À propos", "alteva-apropos.html"],
