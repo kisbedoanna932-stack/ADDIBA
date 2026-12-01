@@ -58,7 +58,7 @@ jobs:
       - name: Installer Android API 37
         run: |
           yes | sdkmanager --licenses
-          sdkmanager --install "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+          sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Construire l'APK de test
         run: |
