@@ -7,6 +7,34 @@
 
 <link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
   <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
+<style id="founder-header-final-fix">
+/* En-tête espace fondateur : les deux commandes doivent rester lisibles et centrées */
+body .layout .main header.topbar .topbar-actions{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:12px!important;width:min(100%,380px)!important;
+  margin-left:auto!important;margin-right:auto!important;text-align:center!important;
+}
+body .layout .main header.topbar .topbar-actions .topbar-home,
+body .layout .main header.topbar .topbar-actions .user-chip{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:380px!important;min-height:52px!important;
+  padding:13px 18px!important;box-sizing:border-box!important;text-align:center!important;
+  white-space:normal!important;line-height:1.4!important;font-size:15px!important;
+  font-weight:800!important;border-radius:12px!important;
+}
+body .layout .main header.topbar .topbar-actions .topbar-home{
+  color:#101f3c!important;background:#fff!important;border:2px solid #1b365c!important;
+}
+body .layout .main header.topbar .topbar-actions .user-chip{
+  color:#101f3c!important;background:#fff!important;border:2px solid #20bd83!important;
+}
+body .layout .main header.topbar .topbar-actions #founder-name{display:block!important;width:100%!important;text-align:center!important}
+@media(max-width:900px){
+ body .layout .main header.topbar{align-items:center!important;text-align:center!important}
+ body .layout .main header.topbar>div:first-child{width:100%!important;text-align:center!important}
+ body .layout .main header.topbar .topbar-actions{width:100%!important;margin:0 auto!important}
+}
+</style>
 </head>
 <body class="addiba-alteva-layout"><div class="layout"><aside class="sidebar"><a class="brand" href="index.html">ADDIBA</a><p class="side-caption">ADMINISTRATION DU GROUPE</p><button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="side-nav"><span class="toggle-icon" aria-hidden="true">☰</span><span>Menu ADDIBA</span></button><nav id="side-nav">
 <button class="nav active" data-view="overview">Vue générale</button><button class="nav" data-view="login">Connexion</button><button class="nav" data-view="companies">Entreprises</button><button class="nav" data-view="brands">Marques</button><button class="nav" data-view="direction">Direction</button><button class="nav" data-view="rh">Ressources humaines</button><button class="nav" data-view="projects">Projets</button><button class="nav" data-view="finance">Finances</button><button class="nav" data-view="documents">Documents</button><button class="nav" data-view="messages">Messages reçus</button><button class="nav" data-view="reports">Rapports</button><button class="nav" data-view="security">Sécurité</button><a class="nav" href="alteva-gestion.html">Demandes ALTEVA ↗</a></nav><button id="logout-button" class="logout">Se déconnecter</button></aside>
