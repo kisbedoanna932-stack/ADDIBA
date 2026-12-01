@@ -141,3 +141,9 @@ body.zaamarket-page .zaamarket-install-button{
   flex:0 0 auto!important;margin:0 0 0 8px!important;
  }
 }
+
+/* Position demandee : bouton Installer ADDIBA en bas a droite */
+body.zaamarket-page .zaamarket-install-button{
+ position:fixed!important;right:14px!important;bottom:14px!important;
+ top:auto!important;left:auto!important;z-index:10020!important;margin:0!important;
+}
