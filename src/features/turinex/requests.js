@@ -8,6 +8,9 @@ const serviceField=form?.querySelector('[name="service_type"]');
 const requestedService=new URLSearchParams(window.location.search).get("service_type");
 const allowedServices=new Set(["transport_personnes","location_vehicule","livraison_colis","transport_marchandises","logistique","mobilite_intelligente","partenariat"]);
 if(serviceField&&allowedServices.has(requestedService))serviceField.value=requestedService;
+const requestTypeField=form?.querySelector('[name="request_type"]');
+if(requestTypeField&&requestedService==="partenariat")requestTypeField.value="partenariat";
+else if(requestTypeField&&requestedService)requestTypeField.value="devis";
 function updateServiceFields(){
  const type=serviceField?.value||"";
  const visible={passengers:type==="transport_personnes",vehicle:["transport_personnes","location_vehicule","transport_marchandises"].includes(type),parcel:type==="livraison_colis",cargo:["transport_marchandises","logistique"].includes(type)};
