@@ -8,15 +8,26 @@ ADDIBA conserve son site web GitHub Pages et prépare une application Android/iO
 - Compilation mobile : `npm run build:mobile` copie les pages, styles, modules, images et icônes dans `www/`.
 - Conteneur natif : Capacitor 9.
 - Données et authentification : projet Supabase existant.
-- Identifiant d'application prévu : `bf.addiba.mobile` (à conserver une fois la première version publiée).
+- Identifiant d'application prévu : `bf.addiba.mobile`. Il doit rester stable après publication ; le confirmer avant la première mise en ligne sur un store.
 
-## Prérequis
+## Générer un APK Android de test depuis GitHub
 
-- Node.js 24 ou supérieur.
-- Android : Android Studio 2026.1.4 ou supérieur et Android SDK.
-- iOS : un Mac compatible avec Xcode 27 ou supérieur. La compilation iOS nécessite macOS/Xcode.
+Un workflow GitHub Actions construit automatiquement un APK Android de débogage :
 
-## Installation et préparation Android
+1. Ouvrir l'onglet **Actions** du dépôt ADDIBA.
+2. Choisir **ADDIBA Android APK**.
+3. Cliquer sur **Run workflow** si aucune compilation ne vient de démarrer automatiquement.
+4. Attendre que toutes les étapes soient terminées avec succès.
+5. Ouvrir l'exécution terminée et télécharger l'artefact **ADDIBA-Android-debug**.
+6. Extraire le fichier ZIP puis installer `app-debug.apk` sur un téléphone Android en autorisant temporairement l'installation depuis cette source.
+
+Lien direct : https://github.com/kisbedoanna932-stack/ADDIBA/actions/workflows/android-apk.yml
+
+Cet APK est une version de test signée en mode debug. Il n'est pas destiné à Google Play. Il faudra générer un AAB de production signé avec une clé de signature conservée en sécurité, puis tester cette version avant publication.
+
+## Installation et préparation Android sur ordinateur
+
+Prérequis : Node.js 24 ou supérieur, Android Studio 2026.1.4 ou supérieur et Android SDK.
 
 ```bash
 npm install
@@ -30,6 +41,8 @@ Dans Android Studio, tester l'application sur plusieurs appareils et construire 
 
 ## Préparation iOS (sur Mac)
 
+Prérequis : macOS et Xcode 27 ou supérieur.
+
 ```bash
 npm install
 npm run build:mobile
@@ -38,7 +51,7 @@ npx cap sync ios
 npx cap open ios
 ```
 
-Dans Xcode, configurer la signature Apple, tester sur simulateur et appareil, puis archiver l'application pour App Store Connect.
+Dans Xcode, configurer la signature Apple, tester sur simulateur et appareil, puis archiver l'application pour App Store Connect. La compilation iOS physique et la publication nécessitent une signature et un compte Apple Developer.
 
 ## Avant toute publication
 
@@ -52,4 +65,4 @@ Dans Xcode, configurer la signature Apple, tester sur simulateur et appareil, pu
 
 ## Important
 
-Cette configuration prépare le projet Capacitor, mais ne constitue pas encore un fichier APK/AAB/IPA publiable. Les projets natifs doivent être générés et compilés avec les outils Android/iOS requis, puis testés et signés.
+Le workflow automatise la génération d'un APK Android de test. Il ne crée pas à lui seul un AAB de production signé ni un IPA publiable. Les projets natifs doivent être testés, configurés, signés et validés avant leur publication.
