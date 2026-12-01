@@ -44,6 +44,9 @@
   let installPrompt = null;
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
+    // ZAAMARKET possède déjà son bouton flottant dédié : ne pas créer le bouton générique.
+    const currentPage = location.pathname.split("/").pop() || "";
+    if (currentPage === "zaamarket.html" || currentPage.startsWith("zaamarket-")) return;
     installPrompt = event;
     if (document.querySelector(".addiba-install")) return;
     const button = document.createElement("button");
