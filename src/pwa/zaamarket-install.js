@@ -8,6 +8,29 @@
     button.type = "button";
     button.className = "zaamarket-install-button";
     button.textContent = "Installer ADDIBA";
+    /* Taille imposée directement au bouton pour éviter les styles concurrents. */
+    button.style.setProperty("position", "fixed", "important");
+    button.style.setProperty("right", "12px", "important");
+    button.style.setProperty("bottom", "12px", "important");
+    button.style.setProperty("left", "auto", "important");
+    button.style.setProperty("top", "auto", "important");
+    button.style.setProperty("z-index", "10020", "important");
+    button.style.setProperty("display", "inline-flex", "important");
+    button.style.setProperty("align-items", "center", "important");
+    button.style.setProperty("justify-content", "center", "important");
+    button.style.setProperty("width", "190px", "important");
+    button.style.setProperty("min-width", "190px", "important");
+    button.style.setProperty("height", "56px", "important");
+    button.style.setProperty("min-height", "56px", "important");
+    button.style.setProperty("padding", "0 16px", "important");
+    button.style.setProperty("font-size", "15px", "important");
+    button.style.setProperty("font-weight", "800", "important");
+    button.style.setProperty("line-height", "1.2", "important");
+    button.style.setProperty("border-radius", "12px", "important");
+    button.style.setProperty("box-sizing", "border-box", "important");
+    button.style.setProperty("white-space", "nowrap", "important");
+    button.style.setProperty("background", "#20bd83", "important");
+    button.style.setProperty("color", "#101f3c", "important");
     button.setAttribute("aria-label", "Installer ADDIBA");
     button.addEventListener("click", async () => {
       if (installPrompt) {
