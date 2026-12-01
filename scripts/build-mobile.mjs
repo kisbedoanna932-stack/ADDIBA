@@ -44,4 +44,28 @@ async function copyWebFiles(source, destination, relative = "") {
 await rm(output, { recursive: true, force: true });
 await copyWebFiles(root, output);
 
-console.log("ADDIBA : fichiers web copiés dans ./www pour Capacitor.");
+async function prepareHtmlForNative(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  for (const entry of entries) {
+    const target = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      await prepareHtmlForNative(target);
+      continue;
+    }
+    if (!entry.isFile() || !entry.name.toLowerCase().endsWith(".html")) continue;
+
+    let html = await (await import("node:fs/promises")).readFile(target, "utf8");
+    if (!html.includes('href="src/pwa/addiba-native.css"')) {
+      html = html.replace(/<\\/head>/i, '  <link rel="stylesheet" href="src/pwa/addiba-native.css">\\n</head>');
+    }
+    html = html.replace(/<meta\\s+name=["']viewport["']\\s+content=["']([^"']*)["']\\s*\\/?>/i, (match, content) => {
+      const viewport = content.includes("viewport-fit=") ? content : content + ", viewport-fit=cover";
+      return match.replace(content, viewport);
+    });
+    const fs = await import("node:fs/promises");
+    await fs.writeFile(target, html, "utf8");
+  }
+}
+
+await prepareHtmlForNative(output);
+console.log("ADDIBA : fichiers web copiés et préparés dans ./www pour Capacitor.");
