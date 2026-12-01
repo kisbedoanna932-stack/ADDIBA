@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v44";
+const CACHE_NAME = "addiba-shell-v45";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -80,6 +80,8 @@ const CORE_FILES = [
   "./src/features/turinex/management.js",
   "./src/features/turinex/operations.js",
   "./src/features/turinex/requests.js",
+  "./src/features/turinex/operations.js?v=20261201-validation-1",
+  "./src/features/turinex/requests.js?v=20261201-service-validation-1",
   "./src/features/zaamarket/orders.js",
   "./src/features/zaamarket/storefront.js",
   "./src/lib/supabase-client.js",
