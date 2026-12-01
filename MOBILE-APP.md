@@ -1,33 +1,33 @@
 # ADDIBA — préparation de l'application mobile
 
-ADDIBA conserve son site web GitHub Pages et prépare une application Android/iOS avec Capacitor 9.
+ADDIBA conserve son site web GitHub Pages et prépare une application Android/iOS avec **Capacitor 8**. Le code web existant est réutilisé dans un conteneur natif.
 
 ## Architecture
 
 - Application web existante : HTML, CSS et JavaScript.
 - Compilation mobile : `npm run build:mobile` copie les pages, styles, modules, images et icônes dans `www/`.
-- Conteneur natif : Capacitor 9.
+- Conteneur natif : Capacitor 8 (`@capacitor/core`, `@capacitor/android`, `@capacitor/ios`).
 - Données et authentification : projet Supabase existant.
-- Identifiant d'application prévu : `bf.addiba.mobile`. Il doit rester stable après publication ; le confirmer avant la première mise en ligne sur un store.
+- Identifiant d'application prévu : `bf.addiba.mobile`. À confirmer avant la première publication et à conserver ensuite.
 
 ## Générer un APK Android de test depuis GitHub
 
-Un workflow GitHub Actions construit automatiquement un APK Android de débogage :
+Le workflow **ADDIBA Android APK** construit un APK de débogage :
 
 1. Ouvrir l'onglet **Actions** du dépôt ADDIBA.
 2. Choisir **ADDIBA Android APK**.
-3. Cliquer sur **Run workflow** si aucune compilation ne vient de démarrer automatiquement.
-4. Attendre que toutes les étapes soient terminées avec succès.
-5. Ouvrir l'exécution terminée et télécharger l'artefact **ADDIBA-Android-debug**.
-6. Extraire le fichier ZIP puis installer `app-debug.apk` sur un téléphone Android en autorisant temporairement l'installation depuis cette source.
+3. Cliquer sur **Run workflow** si aucune compilation n'est déjà en cours.
+4. Attendre la fin de l'exécution avec le statut **Success**.
+5. Ouvrir cette exécution et télécharger l'artefact **ADDIBA-Android-debug**.
+6. Extraire le ZIP puis installer `app-debug.apk` sur un téléphone Android. Android peut demander d'autoriser temporairement l'installation depuis cette source.
 
 Lien direct : https://github.com/kisbedoanna932-stack/ADDIBA/actions/workflows/android-apk.yml
 
-Cet APK est une version de test signée en mode debug. Il n'est pas destiné à Google Play. Il faudra générer un AAB de production signé avec une clé de signature conservée en sécurité, puis tester cette version avant publication.
+**Important :** cet APK de débogage sert aux essais. Il n'est pas destiné à Google Play. Pour la publication, il faudra générer un Android App Bundle (`.aab`) de production, le signer avec une clé de publication conservée en sécurité, puis tester la version signée.
 
-## Installation et préparation Android sur ordinateur
+## Préparer Android sur ordinateur
 
-Prérequis : Node.js 24 ou supérieur, Android Studio 2026.1.4 ou supérieur et Android SDK.
+Prérequis Capacitor 8 : Node.js 22 ou supérieur, Android Studio 2025.2.1 ou supérieur et Android SDK (API 24 minimum ; le workflow CI utilise Android API 36).
 
 ```bash
 npm install
@@ -37,11 +37,11 @@ npx cap sync android
 npx cap open android
 ```
 
-Dans Android Studio, tester l'application sur plusieurs appareils et construire un Android App Bundle (.aab) signé pour Google Play.
+Dans Android Studio, tester l'application sur plusieurs appareils et construire un `.aab` signé pour Google Play.
 
-## Préparation iOS (sur Mac)
+## Préparer iOS (sur Mac)
 
-Prérequis : macOS et Xcode 27 ou supérieur.
+Prérequis Capacitor 8 : macOS, Xcode 26.0 ou supérieur et les Xcode Command Line Tools. Un Mac est nécessaire pour les compilations locales iOS.
 
 ```bash
 npm install
@@ -51,18 +51,26 @@ npx cap sync ios
 npx cap open ios
 ```
 
-Dans Xcode, configurer la signature Apple, tester sur simulateur et appareil, puis archiver l'application pour App Store Connect. La compilation iOS physique et la publication nécessitent une signature et un compte Apple Developer.
+Dans Xcode, configurer la signature Apple, tester sur simulateur et appareil, puis archiver l'application pour App Store Connect. La publication nécessite un compte Apple Developer et une signature valide.
 
-## Avant toute publication
+## Sécurité et contrôles avant publication
 
-- Vérifier tous les parcours, les comptes, les permissions et les règles RLS Supabase.
-- Tester les demandes, commandes, paiements et notifications dans un environnement de test.
-- Ajouter les écrans et liens de confidentialité, les mentions légales et les coordonnées d'assistance.
-- Préparer les fiches de confidentialité Google Play et App Store, les captures d'écran et les icônes finales.
-- Tester les versions signées sur appareils réels.
-- Ne jamais embarquer de clé Supabase `service_role` ou de secret serveur dans l'application.
-- Ne pas considérer une demande de trajet, de livraison ou de location comme une prestation confirmée tant qu'un opérateur ne l'a pas acceptée.
+- Ne jamais intégrer une clé Supabase `service_role` ou une clé secrète dans le site, l'APK, l'IPA ou le dépôt.
+- La clé publishable/anon est publique par conception : la sécurité dépend des policies RLS et des contrôles côté base.
+- Conserver RLS activé sur toutes les tables exposées et tester les accès entre entreprises avec plusieurs comptes réels.
+- Les fonctions `SECURITY DEFINER` doivent garder un `search_path` fixe, vérifier l'identité et l'autorisation dans leur corps, et avoir des droits d'exécution minimaux.
+- Garder les documents privés dans un bucket privé et utiliser des URL signées à durée limitée.
+- Exiger HTTPS et ne pas autoriser le contenu mixte HTTP dans le conteneur natif.
+- Valider les entrées côté client et côté base/serveur ; limiter les tentatives et journaliser les opérations sensibles sans enregistrer de secrets.
+- Tester inscription, approbation, refus, révocation, commandes, paiements, demandes de service et séparation entre entreprises.
+- Préparer les mentions légales, la politique de confidentialité, les coordonnées d'assistance et les déclarations de confidentialité des deux boutiques.
+- Prévoir les sauvegardes et tester réellement une restauration avant le lancement.
 
-## Important
+## État réel
 
-Le workflow automatise la génération d'un APK Android de test. Il ne crée pas à lui seul un AAB de production signé ni un IPA publiable. Les projets natifs doivent être testés, configurés, signés et validés avant leur publication.
+- Le site web existant reste indépendant de la compilation mobile.
+- Le workflow GitHub construit un APK de test ; attendre son statut **Success** et vérifier l'artefact avant de le considérer comme disponible.
+- Aucun AAB de production signé ni IPA publiable n'est créé par ce workflow.
+- Les applications natives doivent encore être testées sur appareils réels, configurées, signées et validées avant publication.
+- L'audit Supabase est en lecture seule : il a confirmé RLS activé sur les tables publiques examinées. Deux RPC privilégiées sont signalées par Advisor, mais leur code comporte des contrôles explicites de connexion/autorisation et leur exécution est nécessaire aux parcours ZAAMARKET. Ne pas les désactiver sans tests de régression.
+- Supabase signale aussi la protection contre les mots de passe compromis désactivée ; l'activation dépend du niveau d'abonnement du projet.
