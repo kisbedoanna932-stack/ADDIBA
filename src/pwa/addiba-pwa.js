@@ -1,4 +1,5 @@
 (() => {
+  const isNativeApp = Boolean(window.Capacitor?.isNativePlatform?.());
   const announce = (message, offline = false) => {
     let node = document.querySelector(".addiba-connectivity");
     if (!node) {
@@ -23,7 +24,7 @@
   window.addEventListener("online", updateConnection);
   window.addEventListener("offline", updateConnection);
 
-  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  if (!isNativeApp && "serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./service-worker.js", { scope: "./", updateViaCache: "none" })
         .then((registration) => {
@@ -48,7 +49,7 @@
       ? "zaamarket-install-button" : "addiba-install";
   };
   const createInstallButton = () => {
-    if (!document.body || document.querySelector("." + installButtonClass())) return;
+    if (isNativeApp || !document.body || document.querySelector("." + installButtonClass())) return;
     const button = document.createElement("button");
     button.className = installButtonClass();
     button.type = "button";
@@ -67,6 +68,7 @@
     document.body.appendChild(button);
   };
   window.addEventListener("beforeinstallprompt", (event) => {
+    if (isNativeApp) return;
     event.preventDefault();
     installPrompt = event;
     createInstallButton();
