@@ -56,9 +56,9 @@ async function prepareHtmlForNative(directory) {
 
     let html = await (await import("node:fs/promises")).readFile(target, "utf8");
     if (!html.includes('href="src/pwa/addiba-native.css"')) {
-      html = html.replace(/<\\/head>/i, '  <link rel="stylesheet" href="src/pwa/addiba-native.css">\\n</head>');
+      html = html.replace(/<\/head>/i, '  <link rel="stylesheet" href="src/pwa/addiba-native.css">\n</head>');
     }
-    html = html.replace(/<meta\\s+name=["']viewport["']\\s+content=["']([^"']*)["']\\s*\\/?>/i, (match, content) => {
+    html = html.replace(/<meta\s+name=["']viewport["']\s+content=["']([^"']*)["']\s*\/?>/i, (match, content) => {
       const viewport = content.includes("viewport-fit=") ? content : content + ", viewport-fit=cover";
       return match.replace(content, viewport);
     });
