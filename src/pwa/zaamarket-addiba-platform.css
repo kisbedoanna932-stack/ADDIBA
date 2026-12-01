@@ -103,3 +103,24 @@ body.zaamarket-page > header.zaamarket-site-header :focus-visible{
 @media(prefers-reduced-motion:reduce){
  body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle span{transition:none!important}
 }
+
+
+/* Bouton Installer ADDIBA : aligné dans l'en-tête ZAAMARKET, jamais en bas de l'écran. */
+body.zaamarket-page .addiba-install.addiba-install-in-header{
+ position:static!important;inset:auto!important;z-index:auto!important;
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:max-content!important;min-height:40px!important;height:40px!important;
+ margin:0 0 0 10px!important;padding:0 13px!important;border:1px solid #20bd83!important;
+ border-radius:8px!important;background:#20bd83!important;color:#101f3c!important;
+ box-shadow:none!important;font:800 12px/1.2 Inter,system-ui,sans-serif!important;
+ opacity:1!important;transform:none!important;pointer-events:auto!important;white-space:nowrap!important;
+ order:4!important;
+}
+@media(max-width:1050px){
+ body.zaamarket-page .addiba-install.addiba-install-in-header{
+  order:2!important;margin:0 0 0 auto!important;min-height:38px!important;height:38px!important;
+  padding:0 10px!important;font-size:11px!important;
+ }
+ body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle{order:3!important;margin-left:8px!important}
+}
+/* Empêcher tout retour littéral échappé de créer un espace parasite dans l'en-tête. */
