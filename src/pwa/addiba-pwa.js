@@ -42,27 +42,40 @@
   }
 
   let installPrompt = null;
-  window.addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault();
-    installPrompt = event;
-    const currentPage = location.pathname.split("/").pop() || "";
-    const isZaamarket = currentPage === "zaamarket.html" || currentPage.startsWith("zaamarket-");
-    const buttonClass = isZaamarket ? "zaamarket-install-button" : "addiba-install";
-    if (document.querySelector("." + buttonClass)) return;
+  const installButtonClass = () => {
+    const page = location.pathname.split("/").pop() || "";
+    return page === "zaamarket.html" || page.startsWith("zaamarket-")
+      ? "zaamarket-install-button" : "addiba-install";
+  };
+  const createInstallButton = () => {
+    if (!document.body || document.querySelector("." + installButtonClass())) return;
     const button = document.createElement("button");
-    button.className = buttonClass;
+    button.className = installButtonClass();
     button.type = "button";
     button.textContent = "Installer ADDIBA";
     button.setAttribute("aria-label", "Installer ADDIBA");
     button.addEventListener("click", async () => {
-      if (!installPrompt) return;
-      installPrompt.prompt();
-      await installPrompt.userChoice;
-      installPrompt = null;
-      button.remove();
+      if (installPrompt) {
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        button.remove();
+      } else {
+        alert("Pour installer ADDIBA, ouvrez le menu ⋮ de votre navigateur puis choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».");
+      }
     });
     document.body.appendChild(button);
+  };
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    createInstallButton();
   });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", createInstallButton, { once: true });
+  } else {
+    createInstallButton();
+  }
 
   window.addEventListener("appinstalled", () => {
     document.querySelector(".addiba-install")?.remove();
