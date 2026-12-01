@@ -17,7 +17,7 @@
       ["Panier", "zaamarket-panier.html"], ["Groupe ADDIBA", "index.html"]
     ],
     ALTEVA: [
-      ["Accueil ALTEVA", "alteva.html"], ["À propos", "alteva-apropos.html"],
+      ["Accueil", "alteva.html"], ["À propos", "alteva-apropos.html"],
       ["Domaines", "alteva-domaines.html"], ["Vision & engagement", "alteva-vision.html"],
       ["Faire une demande", "alteva-demande.html"], ["Studio ALTEVA", "alteva-outils.html"],
       ["Studio Web", "alteva-studio-web.html"], ["Atelier mobile", "alteva-atelier-mobile.html"],
