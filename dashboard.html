@@ -114,21 +114,25 @@ button,input,textarea,select{font:inherit}
   .founder div:last-child{display:none}
 }
 
-/* Lisibilité et centrage des informations du fondateur */
-.topbar{flex-wrap:wrap}
-.founder{justify-content:center;text-align:center;flex-shrink:0;min-width:max-content}
-.founder strong{display:block;color:#101f3c;font-size:14px;font-weight:800;line-height:1.35;white-space:normal}
-.founder small{display:block;color:#526078;font-size:12px;font-weight:600;line-height:1.35}
-.founder div:last-child{display:block!important;text-align:center}
-a[href="index.html"]{display:inline-flex;align-items:center;justify-content:center;text-align:center;color:#fff!important;background:#192e50;border:1px solid #192e50;border-radius:9px;padding:10px 15px;font-weight:700;text-decoration:none;line-height:1.4;max-width:100%;white-space:normal}
+/* Centrage et lisibilité des deux éléments demandés */
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px}
+.topbar-heading{min-width:0}
+.topbar-heading h2{color:#101f3c;font-weight:800}
+.topbar-heading small{color:#40516b;font-weight:600}
+.back-group-link{display:flex;align-items:center;justify-content:center;justify-self:center;max-width:100%;padding:11px 16px;border-radius:10px;background:#192e50;color:#fff!important;border:1px solid #192e50;text-align:center;text-decoration:none;font-size:14px;font-weight:800;line-height:1.4;white-space:normal}
+.back-group-link:focus-visible{outline:3px solid #20bd83;outline-offset:3px}
+.founder{justify-self:end;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;text-align:center}
+.founder .founder-label{display:block!important;text-align:center}
+.founder strong{display:block;color:#101f3c;font-size:15px;font-weight:800;line-height:1.35;white-space:normal}
+.founder small{display:block;color:#40516b;font-size:12px;font-weight:700;line-height:1.35}
 @media(max-width:700px){
-  .topbar{justify-content:center;text-align:center}
-  .topbar>div:first-child{justify-content:center;flex:1 1 100%;text-align:center}
-  .topbar>div:first-child>div{text-align:center}
-  .founder{flex:1 1 100%;justify-content:center;gap:9px}
-  .founder div:last-child{display:block!important}
-  .founder strong{font-size:14px}
-  a[href="index.html"]{margin:8px auto;max-width:100%}
+  .topbar{grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px;padding:14px 12px;text-align:center}
+  .topbar-heading{justify-content:center;width:100%;text-align:center}
+  .topbar-heading>div{text-align:center}
+  .back-group-link{justify-self:center;width:100%;max-width:340px;font-size:14px;padding:12px 14px}
+  .founder{justify-self:center;width:100%;justify-content:center;gap:9px}
+  .founder .founder-label{display:block!important}
+  .founder strong{font-size:15px}
 }
 </style>
 
@@ -165,13 +169,14 @@ a[href="index.html"]{display:inline-flex;align-items:center;justify-content:cent
 
 <div class="main">
 <header class="topbar">
-  <div style="display:flex;align-items:center;gap:13px">
+  <div class="topbar-heading" style="display:flex;align-items:center;gap:13px">
     <button class="mobile-menu" id="mobileMenu" type="button">☰</button>
     <div><h2>Administration ADDIBA</h2><small>Espace réservé au fondateur</small></div>
   </div>
+  <a class="back-group-link" href="index.html">← Retour au groupe ADDIBA</a>
   <div class="founder">
     <div class="avatar">F</div>
-    <div><strong id="founderName">Fondateur ADDIBA</strong><small>Fondateur</small></div>
+    <div class="founder-label"><strong id="founderName">Fondateur ADDIBA</strong><small>Fondateur</small></div>
   </div>
 </header>
 
