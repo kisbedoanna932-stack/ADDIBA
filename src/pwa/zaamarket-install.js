@@ -20,7 +20,7 @@
       deferredPrompt = null;
     });
     const toggle = header.querySelector(".market-menu-toggle");
-    if (toggle) header.insertBefore(button, toggle);
+    if (toggle) toggle.insertAdjacentElement("afterend", button);
     else header.appendChild(button);
   };
   window.addEventListener("beforeinstallprompt", event => {
