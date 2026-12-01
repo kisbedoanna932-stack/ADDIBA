@@ -56,13 +56,8 @@
       installPrompt = null;
       button.remove();
     });
-    const headerTarget = document.querySelector("body.zaamarket-page .zaamarket-header-inner, body.zaamarket-page .header-inner");
-    if (headerTarget) {
-      button.classList.add("addiba-install-in-header");
-      headerTarget.appendChild(button);
-    } else {
-      document.body.appendChild(button);
-    }
+    /* ZAAMARKET conserve le bouton flottant en bas à droite, comme auparavant. */
+    document.body.appendChild(button);
   });
 
   window.addEventListener("appinstalled", () => {
