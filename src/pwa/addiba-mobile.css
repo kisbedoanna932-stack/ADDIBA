@@ -93,13 +93,19 @@ table { max-width: 100%; }
 /* Sur téléphone, le bouton d'installation ne doit jamais recouvrir le contenu. */
 @media (max-width: 760px) {
   .addiba-install {
-    position: static !important;
-    display: block !important;
-    width: fit-content !important;
+    position: fixed !important;
+    z-index: 9997 !important;
+    right: 16px !important;
+    left: auto !important;
+    bottom: calc(18px + var(--addiba-safe-bottom)) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
     max-width: calc(100% - 32px) !important;
-    min-height: 44px !important;
-    margin: 22px auto 18px !important;
+    min-height: 46px !important;
+    margin: 0 !important;
     padding: 0 16px !important;
-    white-space: normal !important;
+    white-space: nowrap !important;
   }
 }
