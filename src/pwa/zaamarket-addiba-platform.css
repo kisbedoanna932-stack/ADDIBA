@@ -127,3 +127,17 @@ body.zaamarket-page .zaamarket-install-button{
  body.zaamarket-page .zaamarket-install-button{order:2!important;margin:0 0 0 auto!important;min-height:38px!important;height:38px!important;padding:0 10px!important;font-size:11px!important}
  body.zaamarket-page > header.zaamarket-site-header .market-menu-toggle{order:3!important;margin-left:8px!important}
 }
+
+
+/* Le bouton reste dans la barre et occupe son extrémité droite */
+@media(max-width:1050px){
+ body.zaamarket-page > header.zaamarket-site-header .zaamarket-header-inner{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ }
+ body.zaamarket-page > header.zaamarket-site-header .zaamarket-header-inner > .logo{order:1!important;margin-right:auto!important}
+ body.zaamarket-page > header.zaamarket-site-header .zaamarket-header-inner > .market-menu-toggle{order:2!important;flex:0 0 42px!important;margin:0 0 0 8px!important}
+ body.zaamarket-page > header.zaamarket-site-header .zaamarket-header-inner > .zaamarket-install-button{
+  order:3!important;position:static!important;inset:auto!important;transform:none!important;
+  flex:0 0 auto!important;margin:0 0 0 8px!important;
+ }
+}
