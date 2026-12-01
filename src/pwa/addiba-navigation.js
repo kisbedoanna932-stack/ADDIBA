@@ -26,7 +26,7 @@
       ["Espace client", "alteva-espace-client.html"], ["Groupe ADDIBA", "index.html"]
     ],
     TURINEX: [
-      ["Accueil TURINEX", "turinex.html"], ["À propos", "turinex-apropos.html"],
+      ["Accueil", "turinex.html"], ["À propos", "turinex-apropos.html"],
       ["Activités", "turinex-activites.html"], ["Engagements", "turinex-engagement.html"],
       ["Solutions", "turinex-solutions.html"], ["Parcours & demandes", "turinex-parcours.html"],
       ["Opérations", "turinex-operations.html"], ["Espace client", "turinex-espace-client.html"],
