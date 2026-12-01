@@ -36,6 +36,17 @@ form?.addEventListener("submit",async event=>{
  show("Enregistrement de votre demande…","success");
  try{
   const values=Object.fromEntries(new FormData(form).entries());
+  const requiredByService={
+   transport_personnes:["origin","destination","requested_date","passengers"],
+   location_vehicule:["requested_date","vehicle_type"],
+   livraison_colis:["origin","destination","requested_date","parcel_description"],
+   transport_marchandises:["origin","destination","requested_date","cargo_description"],
+   logistique:["organization"],
+   partenariat:["organization","phone"]
+  };
+  const labels={origin:"lieu de départ",destination:"destination",requested_date:"date souhaitée",passengers:"nombre de passagers",vehicle_type:"type de véhicule",parcel_description:"description du colis",cargo_description:"description des marchandises",organization:"nom de l’entreprise ou de l’organisation",phone:"téléphone"};
+  const missing=(requiredByService[values.service_type]||[]).filter(key=>!String(values[key]||"").trim());
+  if(missing.length){show("Pour ce service, veuillez renseigner : "+missing.map(key=>labels[key]).join(", ")+".");return;}
   const {data:auth}=await supabase.auth.getUser();
   const passengers=values.passengers?Number(values.passengers):null;
   const payload={
