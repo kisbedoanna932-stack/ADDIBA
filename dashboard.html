@@ -113,6 +113,23 @@ button,input,textarea,select{font:inherit}
   .section{padding:18px}
   .founder div:last-child{display:none}
 }
+
+/* Lisibilité et centrage des informations du fondateur */
+.topbar{flex-wrap:wrap}
+.founder{justify-content:center;text-align:center;flex-shrink:0;min-width:max-content}
+.founder strong{display:block;color:#101f3c;font-size:14px;font-weight:800;line-height:1.35;white-space:normal}
+.founder small{display:block;color:#526078;font-size:12px;font-weight:600;line-height:1.35}
+.founder div:last-child{display:block!important;text-align:center}
+a[href="index.html"]{display:inline-flex;align-items:center;justify-content:center;text-align:center;color:#fff!important;background:#192e50;border:1px solid #192e50;border-radius:9px;padding:10px 15px;font-weight:700;text-decoration:none;line-height:1.4;max-width:100%;white-space:normal}
+@media(max-width:700px){
+  .topbar{justify-content:center;text-align:center}
+  .topbar>div:first-child{justify-content:center;flex:1 1 100%;text-align:center}
+  .topbar>div:first-child>div{text-align:center}
+  .founder{flex:1 1 100%;justify-content:center;gap:9px}
+  .founder div:last-child{display:block!important}
+  .founder strong{font-size:14px}
+  a[href="index.html"]{margin:8px auto;max-width:100%}
+}
 </style>
 
 <link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
