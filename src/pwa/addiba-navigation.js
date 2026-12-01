@@ -102,8 +102,12 @@
     if (!logo) {
       logo = document.createElement("a");
       logo.className = "logo";
-      logo.href = brand === "ALTEVA" ? "alteva.html" : brand === "TURINEX" ? "turinex.html" : "index.html";
-      logo.innerHTML = brand === "ALTEVA" ? 'ALT<span>EVA</span>' : brand === "TURINEX" ? 'TURIN<span>EX</span>' : 'ADDI<span>BA</span>';
+      logo.href = brand === "ZAAMARKET" ? "zaamarket.html"
+        : brand === "ALTEVA" ? "alteva.html"
+        : brand === "TURINEX" ? "turinex.html" : "index.html";
+      logo.innerHTML = brand === "ZAAMARKET" ? 'ZAA<span>MARKET</span>'
+        : brand === "ALTEVA" ? 'ALT<span>EVA</span>'
+        : brand === "TURINEX" ? 'TURIN<span>EX</span>' : 'ADDI<span>BA</span>';
       container.insertBefore(logo, container.firstChild);
     }
 
