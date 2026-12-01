@@ -44,15 +44,16 @@
   let installPrompt = null;
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
-    // ZAAMARKET possède déjà son bouton flottant dédié : ne pas créer le bouton générique.
-    const currentPage = location.pathname.split("/").pop() || "";
-    if (currentPage === "zaamarket.html" || currentPage.startsWith("zaamarket-")) return;
     installPrompt = event;
-    if (document.querySelector(".addiba-install")) return;
+    const currentPage = location.pathname.split("/").pop() || "";
+    const isZaamarket = currentPage === "zaamarket.html" || currentPage.startsWith("zaamarket-");
+    const buttonClass = isZaamarket ? "zaamarket-install-button" : "addiba-install";
+    if (document.querySelector("." + buttonClass)) return;
     const button = document.createElement("button");
-    button.className = "addiba-install";
+    button.className = buttonClass;
     button.type = "button";
     button.textContent = "Installer ADDIBA";
+    button.setAttribute("aria-label", "Installer ADDIBA");
     button.addEventListener("click", async () => {
       if (!installPrompt) return;
       installPrompt.prompt();
@@ -60,12 +61,12 @@
       installPrompt = null;
       button.remove();
     });
-    /* ZAAMARKET conserve le bouton flottant en bas à droite, comme auparavant. */
     document.body.appendChild(button);
   });
 
   window.addEventListener("appinstalled", () => {
     document.querySelector(".addiba-install")?.remove();
+    document.querySelector(".zaamarket-install-button")?.remove();
     announce("ADDIBA est installée sur cet appareil.");
   });
 })();
