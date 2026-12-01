@@ -8,11 +8,13 @@
 
 <link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
   <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
+  <link rel="stylesheet" href="./src/pwa/zaamarket-addiba-platform.css?v=20261203-full-addiba-2">
 </head>
 <body class="zaamarket-page addiba-alteva-layout"><header><strong>ADDIBA / ZAAMARKET — Commandes</strong><nav><a href="./espace-fondateur.html">← Espace fondateur</a>　<a href="./zaamarket.html">Voir ZAAMARKET</a></nav></header>
 <main class="wrap"><section class="intro"><h1>Gestion des commandes ZAAMARKET</h1><p class="muted">Suivi des commandes réellement enregistrées. Les changements de statut passent par la fonction serveur sécurisée et respectent les transitions autorisées.</p><div id="notice" class="notice" role="status">Vérification de l'accès fondateur…</div></section>
 <section class="stats"><div class="stat"><span>Total</span><strong id="total">—</strong></div><div class="stat"><span>À confirmer</span><strong id="pending">—</strong></div><div class="stat"><span>En préparation</span><strong id="prep">—</strong></div><div class="stat"><span>Expédiées</span><strong id="sent">—</strong></div></section>
 <section class="panel"><div class="toolbar"><input id="search" type="search" placeholder="Référence, client, ville…"><select id="filter"><option value="">Tous les statuts</option><option value="a_confirmer">À confirmer</option><option value="en_attente_paiement">En attente de paiement</option><option value="confirmee">Confirmée</option><option value="en_preparation">En préparation</option><option value="expediee">Expédiée</option><option value="livree">Livrée</option><option value="annulee">Annulée</option></select><button id="refresh" type="button">Actualiser</button></div></section>
 <div id="orders"><p class="empty">Chargement…</p></div></main>
-<script type="module" src="./src/features/zaamarket/orders.js?v=20261130-all-orders-1"></script><script src="./src/pwa/addiba-pwa.js" defer></script><script src="./src/pwa/addiba-navigation.js?v=20261130-menu-5" defer></script>
+<script type="module" src="./src/features/zaamarket/orders.js?v=20261130-all-orders-1"></script><script src="./src/pwa/addiba-pwa.js" defer></script>
+  <script src="./src/pwa/zaamarket-navigation.js?v=20261203-full-addiba-2" defer></script>
 </body></html>
