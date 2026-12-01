@@ -70,22 +70,19 @@
   }
 
   function init() {
-    // ZAAMARKET conserve son système de navigation de marque, harmonisé visuellement avec ADDIBA.
-    if (brand === "ZAAMARKET") {
-      document.body.classList.add("zaamarket-page");
-      loadStyle("zaamarket-addiba-theme.css");
-      return;
-    }
-
     // Les espaces privés gardent leurs menus et leurs contrôles propres.
     if (PRIVATE.has(page)) return;
 
     document.body.classList.toggle("addiba-brand-group", brand === null);
+    document.body.classList.toggle("addiba-brand-zaamarket", brand === "ZAAMARKET");
     document.body.classList.toggle("addiba-brand-alteva", brand === "ALTEVA");
     document.body.classList.toggle("addiba-brand-turinex", brand === "TURINEX");
     loadStyle("addiba-navigation.css");
-    loadStyle("addiba-mobile.css");
-    loadStyle("addiba-brand-polish.css");
+    // Préserver les styles existants du bouton flottant Installer ADDIBA.
+    if (brand !== "ZAAMARKET") {
+      loadStyle("addiba-mobile.css");
+      loadStyle("addiba-brand-polish.css");
+    }
 
     const header = document.querySelector("body > header, body > .site-header");
     if (!header) return;
