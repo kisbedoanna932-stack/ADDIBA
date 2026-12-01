@@ -12,6 +12,7 @@
 
 <link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
   <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
+  <link rel="stylesheet" href="./src/pwa/zaamarket-addiba-platform.css?v=20261203-full-addiba-2">
 </head>
 <body class="zaamarket-page addiba-alteva-layout">
 <header><a href="./zaamarket-gestion.html" aria-current="page">ZAAMARKET <span style="color:#20bd83">/</span> Gestion du catalogue</a><a href="./espace-fondateur.html">← Espace fondateur ADDIBA</a></header>
@@ -268,5 +269,6 @@ $("bulkImportButton").addEventListener("click",async()=>{
 $("refreshButton").addEventListener("click",async()=>{const b=$("refreshButton");b.disabled=true;b.textContent="Actualisation…";try{await loadProducts();message("Catalogue actualisé.","success")}catch(e){message(e.message||"Erreur de chargement.","error")}finally{b.disabled=false;b.textContent="Actualiser"}});
 try{if(await authorize()){await loadCategories();await loadProducts()}}catch(e){console.error(e);message(e.message||"Initialisation impossible.","error")}
 </script>
-<script src="./src/pwa/addiba-navigation.js?v=20261130-menu-5" defer></script>
+
+  <script src="./src/pwa/zaamarket-navigation.js?v=20261203-full-addiba-2" defer></script>
 </body></html>
