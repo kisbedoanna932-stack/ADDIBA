@@ -111,6 +111,14 @@
       container.insertBefore(logo, container.firstChild);
     }
 
+    // Sur toutes les pages ZAAMARKET, imposer le logo de la marque,
+    // même si un ancien en-tête contient encore le logo générique ADDIBA.
+    if (brand === "ZAAMARKET") {
+      logo.href = "./zaamarket.html";
+      logo.innerHTML = 'ZAA<span>MARKET</span>';
+      logo.setAttribute("aria-label", "ZAAMARKET, accueil");
+    }
+
     let nav = container.querySelector(":scope > nav, nav.addiba-global-nav, .main-nav, #mainNav");
     if (!nav) {
       nav = document.createElement("nav");
