@@ -1,4 +1,4 @@
-const CACHE = "addiba-finance-shell-v7";
+const CACHE = "addiba-finance-shell-v8";
 const FILES = [
   "./",
   "./index.html",
