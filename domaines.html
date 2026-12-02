@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101f3c">
 <title>Tous les domaines | ADDIBA</title>
 <meta name="description" content="Le portail central des domaines et espaces de travail ADDIBA.">
-<link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
+<link rel="stylesheet" href="./src/pwa/addiba-mobile.css?v=20261201-install-size-4">
 <link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261130-menu-4">
 <style>
 :root{--navy:#101f3c;--navy2:#1b365c;--green:#20bd83;--paper:#f5f7fb;--muted:#637087}
@@ -15,13 +15,13 @@ header{background:var(--navy);color:white;padding:18px 6%;display:flex;align-ite
 header a{color:white;text-decoration:none;font-weight:800}.logo{font-size:23px;letter-spacing:1px}.logo span{color:var(--green)}
 nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:14px}
 main{max-width:1180px;margin:auto;padding:56px 22px 80px}
-.hero{text-align:center;padding:32px 12px 42px}.eyebrow{color:#07865d;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:2px}
+.hero{text-align:center;padding:32px 12px 42px}.domains-intro{background:transparent!important;color:#17243c!important;border:0!important;box-shadow:none!important;border-radius:0!important}.domains-intro .eyebrow{color:#20bd83!important;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:2px}.domains-intro h1{color:var(--navy)!important}.domains-intro p{color:var(--muted)!important}
 h1{font-size:clamp(34px,5vw,54px);line-height:1.1;color:var(--navy);margin:12px 0}
 .hero p{max-width:760px;margin:0 auto;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .card{background:#fff;border:1px solid #e3e9f1;border-radius:15px;padding:23px;box-shadow:0 8px 24px #101f3c0b;display:flex;flex-direction:column;min-height:230px}
 .card h2{font-size:21px;color:var(--navy);margin:12px 0 6px}.card p{color:var(--muted);font-size:14px;margin:0 0 18px}
-.symbol{width:44px;height:44px;border-radius:12px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:900;font-size:20px}
+.symbol{width:44px;height:44px;border-radius:12px;background:transparent!important;color:#20bd83!important;display:grid;place-items:center;font-weight:900;font-size:24px}
 .status{font-size:11px;text-transform:uppercase;letter-spacing:.7px;font-weight:800;color:#087a56;margin-top:auto;padding-bottom:8px}
 .status.pending{color:#946200}
 .card a{color:#087a56;font-weight:800;text-decoration:none;font-size:14px}
@@ -33,11 +33,32 @@ footer{text-align:center;background:#081529;color:#dce5f3;padding:25px;font-size
 
 <link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
   <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
+<style>
+/* Introduction de la page : aucun panneau, cadre ou fond décoratif. */
+body.addiba-alteva-layout section.domains-intro,
+body.addiba-alteva-layout .domains-intro{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  color:#17243c!important;
+}
+body.addiba-alteva-layout .domains-intro::before,
+body.addiba-alteva-layout .domains-intro::after{
+  content:none!important;
+  display:none!important;
+}
+body.addiba-alteva-layout .domains-intro .eyebrow{color:#20bd83!important}
+body.addiba-alteva-layout .domains-intro h1{color:#101f3c!important}
+body.addiba-alteva-layout .domains-intro p{color:#637087!important}
+</style>
 </head>
 <body class="addiba-alteva-layout">
 <header><a class="logo" href="./index.html">ADDI<span>BA</span></a><nav aria-label="Navigation principale"><a href="./index.html">Accueil</a><a href="./a-propos.html">À propos</a><a href="./projets.html">Projets</a><a href="./connexion.html">Connexion</a><a href="./contact.html">Contact</a></nav></header>
 <main>
-<section class="hero"><span class="eyebrow">Portail central des activités</span><h1>Tous les domaines ADDIBA</h1><p>Un point d’entrée commun pour découvrir les domaines, retrouver les outils déjà disponibles et identifier clairement les espaces qui restent à construire. Les marques et les services partagent la même plateforme, sans confondre leurs responsabilités.</p></section>
+<section class="hero domains-intro"><span class="eyebrow">Portail central des activités</span><h1>Tous les domaines ADDIBA</h1><p>Un point d’entrée commun pour découvrir les domaines, retrouver les outils déjà disponibles et identifier clairement les espaces qui restent à construire. Les marques et les services partagent la même plateforme, sans confondre leurs responsabilités.</p></section>
 <section class="grid" aria-label="Domaines ADDIBA">
 <article class="card"><div class="symbol">⌘</div><h2>Développement web</h2><p>Création de sites, applications web, interfaces SaaS, éditeur de code, aperçu, vérification et export de projets.</p><span class="status">Outil disponible</span><a href="./alteva-studio-web.html">Ouvrir le studio web →</a></article>
 <article class="card"><div class="symbol">▣</div><h2>Applications mobiles</h2><p>Conception de parcours mobiles, écrans et prototypes adaptés aux appareils mobiles.</p><span class="status">Atelier disponible</span><a href="./alteva-atelier-mobile.html">Ouvrir l’atelier mobile →</a></article>
@@ -53,7 +74,12 @@ footer{text-align:center;background:#081529;color:#dce5f3;padding:25px;font-size
 <article class="card"><div class="symbol">✚</div><h2>Services professionnels</h2><p>Espaces de travail, demandes de services, collaboration et accompagnement numérique via les marques du groupe.</p><span class="status">Demandes disponibles, offres à étendre</span><a href="./alteva.html">Explorer les services ALTEVA →</a></article>
 <article class="card"><div class="symbol">⇄</div><h2>Transport & logistique</h2><p>Univers TURINEX : demandes de transport, opérations, flotte et suivi logistique selon les accès accordés.</p><span class="status">Modules de gestion disponibles, tests à compléter</span><a href="./turinex-operations.html">Accéder aux opérations →</a></article>
 </section>
-<p class="note"><strong>Transparence sur l’état réel :</strong> cette page rassemble les portes d’entrée des domaines. Elle ne signifie pas que chaque service est déjà prêt pour une exploitation commerciale. Les fonctions marquées « à développer » ou « pré-lancement » ne doivent pas être présentées comme actives. Les comptes, autorisations et données restent gérés par ADDIBA et Supabase.</p>
+<div class="note internal-transparency-note" hidden aria-hidden="true">
+<strong>Transparence sur l’état réel :</strong> cette page rassemble les portes d’entrée des domaines. Elle ne signifie pas que chaque service est déjà prêt pour une exploitation commerciale. Les fonctions marquées « à développer » ou « pré-lancement » ne doivent pas être présentées comme actives. Les comptes, autorisations et données restent gérés par ADDIBA et Supabase.
+</div>
+<style>
+.internal-transparency-note{display:none!important;visibility:hidden!important}
+</style>
 </main>
 <footer>© 2026 ADDIBA · <a href="./index.html">Un groupe. Plusieurs marques. Une vision commune.</a></footer>
 <script src="./src/pwa/addiba-pwa.js" defer></script><script src="./src/pwa/addiba-navigation.js?v=20261130-menu-4" defer></script>

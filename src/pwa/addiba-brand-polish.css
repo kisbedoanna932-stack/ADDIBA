@@ -125,3 +125,382 @@ body.zaamarket-page .site-footer,body.zaamarket-page footer,
 body.turinex-page .site-footer,body.turinex-page footer{background:#101f3c!important;color:#fff!important}
 body.zaamarket-page .site-footer a,body.zaamarket-page footer a,
 body.turinex-page .site-footer a,body.turinex-page footer a{color:#20bd83!important}
+
+
+/* ZAAMARKET — rattacher le menu partagé à son véritable en-tête.
+   Neutralise l'ancien menu plein écran fixe, qui détachait la navigation du header. */
+@media(max-width:1100px){
+  body.zaamarket-page > header.addiba-global-header,
+  body.zaamarket-page > header.addiba-global-header.menu-open{
+    position:sticky!important;top:0!important;inset:auto!important;
+    display:block!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;margin:0!important;
+    padding:8px 0!important;overflow:visible!important;background:#101f3c!important;
+    z-index:12000!important;
+  }
+  body.zaamarket-page > header.addiba-global-header.menu-open .addiba-header-inner{
+    position:relative!important;display:flex!important;flex-flow:row wrap!important;
+    align-items:center!important;justify-content:space-between!important;
+    width:90%!important;min-height:58px!important;height:auto!important;
+    margin:0 auto!important;padding:0!important;gap:0 12px!important;
+  }
+  body.zaamarket-page > header.addiba-global-header.menu-open .addiba-header-inner > .logo,
+  body.zaamarket-page > header.addiba-global-header.menu-open .addiba-header-inner > .addiba-global-toggle{
+    position:static!important;inset:auto!important;transform:none!important;
+  }
+  body.zaamarket-page > header.addiba-global-header.menu-open .addiba-header-inner > .logo{
+    order:1!important;flex:0 0 auto!important;margin:0 auto 0 0!important;
+  }
+  body.zaamarket-page > header.addiba-global-header.menu-open .addiba-header-inner > .addiba-global-toggle{
+    order:2!important;flex:0 0 44px!important;margin:0 0 0 auto!important;
+  }
+  body.zaamarket-page > header.addiba-global-header.menu-open nav.addiba-global-nav,
+  body.zaamarket-page > header.addiba-global-header.menu-open nav.addiba-global-nav.is-open,
+  body.zaamarket-page > header.addiba-global-header.menu-open nav.addiba-global-nav.open{
+    position:static!important;inset:auto!important;order:3!important;
+    display:flex!important;flex:0 0 100%!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:min(70vh,620px)!important;
+    flex-flow:column nowrap!important;align-items:stretch!important;justify-content:flex-start!important;
+    gap:3px!important;margin:10px 0 0!important;padding:10px 0 8px!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    border-top:1px solid rgba(255,255,255,.16)!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+}
+
+
+
+/* CORRECTION PRIORITAIRE — menu ZAAMARKET sur la même présentation que les autres pages ADDIBA.
+   Aucun fond, contour ou encadrement sur les liens au survol ou à la sélection. */
+body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:hover,
+body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:focus,
+body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:focus-visible,
+body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a[aria-current="page"],
+body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a.is-current {
+  color:#20bd83!important;
+  -webkit-text-fill-color:#20bd83!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+}
+body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a {
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  background:transparent!important;
+  transition:color .16s ease!important;
+}
+@media(max-width:1100px) {
+  body.zaamarket-page > header.addiba-global-header,
+  body.zaamarket-page > header.addiba-global-header.menu-open {
+    position:sticky!important;
+    top:0!important;
+    inset:auto!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:8px 0!important;
+    overflow:visible!important;
+    background:#101f3c!important;
+  }
+  body.zaamarket-page > header.addiba-global-header .addiba-header-inner,
+  body.zaamarket-page > header.addiba-global-header.menu-open .addiba-header-inner {
+    position:relative!important;
+    display:flex!important;
+    flex-flow:row wrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    width:90%!important;
+    min-height:58px!important;
+    height:auto!important;
+    margin:0 auto!important;
+    padding:0!important;
+    gap:0 12px!important;
+  }
+  body.zaamarket-page > header.addiba-global-header .addiba-header-inner > .logo,
+  body.zaamarket-page > header.addiba-global-header .addiba-header-inner > .addiba-global-toggle {
+    position:static!important;
+    inset:auto!important;
+    transform:none!important;
+  }
+  body.zaamarket-page > header.addiba-global-header .addiba-header-inner > .logo {
+    order:1!important;
+    flex:0 0 auto!important;
+    margin:0 auto 0 0!important;
+  }
+  body.zaamarket-page > header.addiba-global-header .addiba-header-inner > .addiba-global-toggle {
+    order:2!important;
+    flex:0 0 44px!important;
+    margin:0 0 0 auto!important;
+  }
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav,
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav.is-open,
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav.open {
+    position:static!important;
+    inset:auto!important;
+    order:3!important;
+    display:none!important;
+    flex:0 0 100%!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:min(70vh,620px)!important;
+    margin:10px 0 0!important;
+    padding:8px 0 4px!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    flex-flow:column nowrap!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:3px!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  body.zaamarket-page > header.addiba-global-header.menu-open nav.addiba-global-nav,
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav.is-open,
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav.open {
+    display:flex!important;
+  }
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a,
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav.is-open a,
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav.open a {
+    display:flex!important;
+    width:100%!important;
+    min-height:48px!important;
+    margin:0!important;
+    padding:11px 14px!important;
+    justify-content:flex-start!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    font-size:16px!important;
+    text-align:left!important;
+  }
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:hover,
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:focus,
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:focus-visible,
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a[aria-current="page"],
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a.is-current {
+    color:#20bd83!important;
+    -webkit-text-fill-color:#20bd83!important;
+    background:transparent!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+  }
+}
+
+
+/* Survol vert du texte uniquement, sans fond ni encadrement. */
+body.zaamarket-page header.addiba-global-header nav.addiba-global-nav a:hover,
+body.addiba-brand-alteva header.addiba-global-header nav.addiba-global-nav a:hover,
+body.addiba-brand-turinex header.addiba-global-header nav.addiba-global-nav a:hover,
+body.addiba-brand-group header.addiba-global-header nav.addiba-global-nav a:hover,
+body.zaamarket-page header.zaamarket-site-header nav.main-nav a:hover{
+ color:#20bd83!important;-webkit-text-fill-color:#20bd83!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ outline:none!important;box-shadow:none!important;
+}
+body.zaamarket-page header.addiba-global-header nav.addiba-global-nav a,
+body.addiba-brand-alteva header.addiba-global-header nav.addiba-global-nav a,
+body.addiba-brand-turinex header.addiba-global-header nav.addiba-global-nav a,
+body.addiba-brand-group header.addiba-global-header nav.addiba-global-nav a{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+
+
+/* SURVOL MENU VERT — effet visible directement sur les liens des trois marques.
+   Aucun fond, encadrement ou surlignage orange : seul le libellé du lien devient vert. */
+body.addiba-brand-zaamarket header nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-alteva header nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-turinex header nav a:is(:hover,:focus,:focus-visible,:active) {
+  color:#20bd83!important;
+  -webkit-text-fill-color:#20bd83!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+  transition:color .16s ease!important;
+}
+
+/* SURVOL CORRECT DEMANDE — ZAAMARKET, ALTEVA et TURINEX.
+   Le fond du lien devient vert ; le texte reste blanc. Aucun cadre. */
+body.addiba-brand-zaamarket header nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-alteva header nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-turinex header nav a:is(:hover,:focus,:focus-visible,:active),
+body.zaamarket-page header nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-zaamarket #mainNav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-alteva #mainNav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-turinex #mainNav a:is(:hover,:focus,:focus-visible,:active),
+body.zaamarket-page #mainNav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-zaamarket nav.addiba-global-nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-alteva nav.addiba-global-nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-turinex nav.addiba-global-nav a:is(:hover,:focus,:focus-visible,:active) {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#20bd83!important;
+  border:0!important;
+  border-color:transparent!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+  transition:background-color .16s ease!important;
+}
+
+/* MENU TACTILE ET SURVOL — les trois marques, toutes leurs pages.
+   Liens au repos : texte blanc. Au survol ou pendant l'appui tactile :
+   fond vert, texte blanc, sans bordure ni encadrement. */
+body.addiba-brand-zaamarket header nav a,
+body.addiba-brand-alteva header nav a,
+body.addiba-brand-turinex header nav a,
+body.zaamarket-page header nav a {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body.addiba-brand-zaamarket header nav a[aria-current="page"],
+body.addiba-brand-alteva header nav a[aria-current="page"],
+body.addiba-brand-turinex header nav a[aria-current="page"],
+body.zaamarket-page header nav a[aria-current="page"] {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:transparent!important;
+}
+body.addiba-brand-zaamarket header nav a:hover,
+body.addiba-brand-zaamarket header nav a:active,
+body.addiba-brand-zaamarket header nav a:focus-visible,
+body.addiba-brand-alteva header nav a:hover,
+body.addiba-brand-alteva header nav a:active,
+body.addiba-brand-alteva header nav a:focus-visible,
+body.addiba-brand-turinex header nav a:hover,
+body.addiba-brand-turinex header nav a:active,
+body.addiba-brand-turinex header nav a:focus-visible,
+body.zaamarket-page header nav a:hover,
+body.zaamarket-page header nav a:active,
+body.zaamarket-page header nav a:focus-visible {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#20bd83!important;
+  border:0!important;
+  border-color:transparent!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+@media (hover:none), (pointer:coarse) {
+  body.addiba-brand-zaamarket header nav a:active,
+  body.addiba-brand-alteva header nav a:active,
+  body.addiba-brand-turinex header nav a:active,
+  body.zaamarket-page header nav a:active {
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    background:#20bd83!important;
+  }
+}
+
+
+/* EFFET TACTILE TRANSLUCIDE — toutes les pages publiques ZAAMARKET,
+   ALTEVA et TURINEX. Le vert est un voile léger, jamais un bloc opaque.
+   Le texte reste blanc ; aucun cadre ni contour. */
+body.addiba-brand-zaamarket header nav a,
+body.addiba-brand-alteva header nav a,
+body.addiba-brand-turinex header nav a,
+body.zaamarket-page header nav a {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+body.addiba-brand-zaamarket header nav a[aria-current="page"],
+body.addiba-brand-alteva header nav a[aria-current="page"],
+body.addiba-brand-turinex header nav a[aria-current="page"],
+body.zaamarket-page header nav a[aria-current="page"] {
+  background-color:transparent!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+@media (hover:hover) and (pointer:fine) {
+  body.addiba-brand-zaamarket header nav a:hover,
+  body.addiba-brand-zaamarket header nav a:focus-visible,
+  body.addiba-brand-alteva header nav a:hover,
+  body.addiba-brand-alteva header nav a:focus-visible,
+  body.addiba-brand-turinex header nav a:hover,
+  body.addiba-brand-turinex header nav a:focus-visible,
+  body.zaamarket-page header nav a:hover,
+  body.zaamarket-page header nav a:focus-visible {
+    background-color:rgba(32,189,131,.28)!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    text-decoration:none!important;
+  }
+}
+@media (pointer:coarse) {
+  body.addiba-brand-zaamarket header nav a:active,
+  body.addiba-brand-alteva header nav a:active,
+  body.addiba-brand-turinex header nav a:active,
+  body.zaamarket-page header nav a:active {
+    background-color:rgba(32,189,131,.28)!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    text-decoration:none!important;
+    -webkit-tap-highlight-color:transparent!important;
+  }
+}
+
+/* CORRECTION DES CLASSES REELLES DES PAGES ALTEVA ET TURINEX.
+   Voile vert translucide uniquement pendant le survol / l'appui.
+   Le texte garde exactement sa couleur habituelle (blanc dans le menu). */
+body.addiba-alteva-layout header.site-header nav[aria-label="Navigation ALTEVA"] a,
+body.turinex-page header.site-header nav[aria-label="Navigation TURINEX"] a {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+@media (hover:hover) and (pointer:fine) {
+  body.addiba-alteva-layout header.site-header nav[aria-label="Navigation ALTEVA"] a:hover,
+  body.addiba-alteva-layout header.site-header nav[aria-label="Navigation ALTEVA"] a:focus-visible,
+  body.turinex-page header.site-header nav[aria-label="Navigation TURINEX"] a:hover,
+  body.turinex-page header.site-header nav[aria-label="Navigation TURINEX"] a:focus-visible {
+    background-color:rgba(32,189,131,.28)!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    text-decoration:none!important;
+  }
+}
+@media (pointer:coarse) {
+  body.addiba-alteva-layout header.site-header nav[aria-label="Navigation ALTEVA"] a:active,
+  body.turinex-page header.site-header nav[aria-label="Navigation TURINEX"] a:active {
+    background-color:rgba(32,189,131,.28)!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    text-decoration:none!important;
+    -webkit-tap-highlight-color:transparent!important;
+  }
+}

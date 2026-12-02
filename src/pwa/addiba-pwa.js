@@ -43,18 +43,36 @@
   }
 
   let installPrompt = null;
-  const installButtonClass = () => {
-    const page = location.pathname.split("/").pop() || "";
-    return page === "zaamarket.html" || page.startsWith("zaamarket-")
-      ? "zaamarket-install-button" : "addiba-install";
-  };
+  const currentPage = location.pathname.endsWith("/") ? "index.html" : (location.pathname.split("/").pop() || "index.html");
+  const isAddibaHome = currentPage === "index.html";
   const createInstallButton = () => {
-    if (isNativeApp || !document.body || document.querySelector("." + installButtonClass())) return;
+    // Installer ADDIBA est demandé uniquement sur la page d'accueil du groupe.
+    if (!isAddibaHome) {
+      document.querySelectorAll(".addiba-install, .zaamarket-install-button").forEach(button => button.remove());
+      return;
+    }
+    document.body.classList.add("addiba-home-page");
+    if (isNativeApp || !document.body || document.querySelector(".addiba-install")) return;
     const button = document.createElement("button");
-    button.className = installButtonClass();
+    button.className = "addiba-install";
     button.type = "button";
     button.textContent = "Installer ADDIBA";
     button.setAttribute("aria-label", "Installer ADDIBA");
+    // Bouton flottant commun : taille lisible et position fixe en bas à droite.
+    const floatingStyle = {
+      position: "fixed", right: "14px", bottom: "14px", left: "auto", top: "auto",
+      "z-index": "10020", display: "inline-flex", "align-items": "center",
+      "justify-content": "center", width: "auto", "min-width": "0",
+      height: "34px", "min-height": "34px", "max-width": "calc(100vw - 24px)",
+      padding: "0 11px", "box-sizing": "border-box", "border-radius": "9px",
+      border: "1px solid rgba(16,31,60,.10)", background: "#20bd83",
+      color: "#101f3c", "font-size": "11px", "font-weight": "800",
+      "line-height": "1.1", "white-space": "nowrap",
+      "box-shadow": "0 4px 12px rgba(16,31,60,.18)"
+    };
+    Object.entries(floatingStyle).forEach(([property, value]) =>
+      button.style.setProperty(property, value, "important")
+    );
     button.addEventListener("click", async () => {
       if (installPrompt) {
         installPrompt.prompt();
@@ -67,6 +85,7 @@
     });
     document.body.appendChild(button);
   };
+
   window.addEventListener("beforeinstallprompt", (event) => {
     if (isNativeApp) return;
     event.preventDefault();

@@ -1,12 +1,13 @@
 (() => {
   "use strict";
 
+  // Navigation d'origine de l'accueil ADDIBA : conserver les dix liens et leurs destinations.
   const GLOBAL = [
-    ["Accueil", "index.html"], ["À propos", "a-propos.html"],
-    ["Vision et mission", "mission.html"], ["Nos marques", "nos-marques.html"],
-    ["Projets", "projets.html"], ["Domaines", "domaines.html"],
-    ["Contact", "contact.html"], ["Espace fondateur", "connexion.html"],
-    ["Espace entreprise", "connexion.html"], ["Inscrire une entreprise", "inscription.html"]
+    ["Accueil", "#accueil"], ["À propos", "a-propos.html"],
+    ["Nos marques", "#marques"], ["Tous les domaines", "domaines.html"],
+    ["Notre mission", "mission.html"], ["Projets", "projets.html"],
+    ["Espace fondateur", "#fondateur"], ["Espace entreprise", "connexion.html"],
+    ["Contact", "contact.html"], ["Inscrire mon entreprise", "inscription.html"]
   ];
 
   const BRAND = {
@@ -49,9 +50,9 @@
 
   function loadStyle(path) {
     const versions = {
-      "addiba-navigation.css": "20261201-nav-1",
-      "addiba-mobile.css": "20261201-nav-1",
-      "addiba-brand-polish.css": "20261201-nav-1",
+      "addiba-navigation.css": "20261202-home-menu-fit-2",
+      "addiba-mobile.css": "20261201-install-size-fix-4",
+      "addiba-brand-polish.css": "20261202-home-menu-fit-2",
       "zaamarket-addiba-theme.css": "20261201-nav-1"
     };
     const versionedHref = "./src/pwa/" + path + (versions[path] ? "?v=" + versions[path] : "");
@@ -61,6 +62,9 @@
       if (versions[path] && !existing.getAttribute("href")?.includes("v=" + versions[path])) {
         existing.setAttribute("href", versionedHref);
       }
+      // La feuille de finition est replacée en dernier pour que le survol demandé
+      // prime sur les anciens styles propres à chaque marque.
+      if (path === "addiba-brand-polish.css" || path === "addiba-navigation.css") document.head.append(existing);
       return;
     }
     const link = document.createElement("link");
@@ -75,14 +79,17 @@
 
     document.body.classList.toggle("addiba-brand-group", brand === null);
     document.body.classList.toggle("addiba-brand-zaamarket", brand === "ZAAMARKET");
+    // Conserver la classe attendue par le bouton flottant et les styles propres à ZAAMARKET.
+    document.body.classList.toggle("zaamarket-page", brand === "ZAAMARKET");
     document.body.classList.toggle("addiba-brand-alteva", brand === "ALTEVA");
     document.body.classList.toggle("addiba-brand-turinex", brand === "TURINEX");
+    // Charger les mêmes couches de présentation et d'adaptation mobile que les autres marques.
+    // Le CSS commun conserve explicitement Installer ADDIBA fixé en bas à droite.
     loadStyle("addiba-navigation.css");
-    // Préserver les styles existants du bouton flottant Installer ADDIBA.
-    if (brand !== "ZAAMARKET") {
-      loadStyle("addiba-mobile.css");
-      loadStyle("addiba-brand-polish.css");
-    }
+    loadStyle("addiba-mobile.css");
+    loadStyle("addiba-brand-polish.css");
+    // La feuille de navigation doit être la dernière afin de neutraliser les anciens styles de l’accueil.
+    loadStyle("addiba-navigation.css");
 
     const header = document.querySelector("body > header, body > .site-header");
     if (!header) return;
@@ -127,12 +134,16 @@
 
     // Toutes les pages publiques partagent une navigation cohérente et des liens vérifiés.
     const links = brand ? BRAND[brand] : GLOBAL;
-    nav.replaceChildren(...links.map(([label, href]) => {
-      const link = document.createElement("a");
-      link.href = href;
-      link.textContent = label;
-      return link;
-    }));
+    // Sur l'accueil ADDIBA, conserver exactement les liens déjà présents dans index.html.
+    // Les pages de marque continuent d'utiliser leur navigation dédiée.
+    if (brand !== null) {
+      nav.replaceChildren(...links.map(([label, href]) => {
+        const link = document.createElement("a");
+        link.href = href;
+        link.textContent = label;
+        return link;
+      }));
+    }
     nav.querySelectorAll("a[href]").forEach(link => {
       const target = new URL(link.getAttribute("href"), location.href);
       const samePath = target.pathname.replace(/\/$/, "") === location.pathname.replace(/\/$/, "");
@@ -176,6 +187,8 @@
 
     const close = (restoreFocus = false) => {
       nav.classList.remove("is-open", "open");
+      header.classList.remove("menu-open");
+      document.body.classList.remove("addiba-menu-open");
       nav.setAttribute("aria-hidden", String(window.innerWidth <= 1100));
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Ouvrir le menu");
@@ -196,10 +209,18 @@
         const opening = toggle.getAttribute("aria-expanded") !== "true";
         if (opening) {
           nav.classList.add("is-open", "open");
+          header.classList.add("menu-open");
+          document.body.classList.add("addiba-menu-open");
           nav.style.setProperty("display", "flex", "important");
           nav.style.setProperty("visibility", "visible", "important");
           nav.style.setProperty("opacity", "1", "important");
           nav.style.setProperty("pointer-events", "auto", "important");
+          if (brand === null) {
+            nav.style.setProperty("max-height", "calc(100dvh - 105px)", "important");
+            nav.style.setProperty("overflow-y", "auto", "important");
+            nav.style.setProperty("overscroll-behavior", "contain", "important");
+            nav.style.setProperty("-webkit-overflow-scrolling", "touch", "important");
+          }
           toggle.setAttribute("aria-expanded", "true");
           nav.setAttribute("aria-hidden", "false");
           toggle.setAttribute("aria-label", "Fermer le menu");

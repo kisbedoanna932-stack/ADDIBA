@@ -160,29 +160,17 @@ body.zaamarket-page .zaamarket-install-button{
 }
 
 
-/* Ajustement de taille demandé pour le bouton flottant Installer ADDIBA */
-body.zaamarket-page .zaamarket-install-button{
-  min-width:210px!important;
-  min-height:58px!important;
-  padding:0 22px!important;
-  border-radius:12px!important;
-  font-size:16px!important;
-  font-weight:800!important;
-  line-height:1.25!important;
-  right:18px!important;
-  bottom:18px!important;
+/* Bouton flottant Installer ADDIBA — taille réduite, position conservée en bas à droite. */
+body.zaamarket-page .zaamarket-install-button,
+body.zaamarket-page .addiba-install.addiba-install-in-header{
+ position:fixed!important;
+ top:auto!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom, 0px))!important;left:auto!important;
+ z-index:10020!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:0!important;max-width:calc(100vw - 20px)!important;
+ height:30px!important;min-height:30px!important;margin:0!important;padding:0 9px!important;
+ border-radius:8px!important;font-size:10px!important;line-height:1!important;font-weight:800!important;
+ white-space:nowrap!important;box-shadow:0 2px 7px rgba(16,31,60,.16)!important;transform:none!important;
 }
-@media(max-width:480px){
-  body.zaamarket-page .zaamarket-install-button{
-    min-width:200px!important;
-    min-height:56px!important;
-    padding:0 18px!important;
-    font-size:15px!important;
-    right:12px!important;
-    bottom:12px!important;
-  }
-}
-
 
 /* MENU MOBILE — même comportement que les menus ALTEVA et TURINEX. */
 @media(max-width:1050px){
@@ -327,4 +315,262 @@ body.zaamarket-page .addiba-install {
   cursor: pointer !important;
   opacity: 1 !important;
   transform: none !important;
+}
+
+
+/* CORRECTION DEFINITIVE DU MENU MOBILE : logo en haut à gauche,
+   fermeture en haut à droite, liens en dessous. */
+@media (max-width: 1050px) {
+  body.zaamarket-page > header.zaamarket-site-header .zaamarket-header-inner,
+  body.zaamarket-page > header.zaamarket-site-header.menu-open .zaamarket-header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 46px !important;
+    grid-template-rows: 46px auto !important;
+    align-items: center !important;
+    justify-content: initial !important;
+    column-gap: 10px !important;
+    row-gap: 0 !important;
+    width: 90% !important;
+    min-height: 58px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  body.zaamarket-page > header.zaamarket-site-header .zaamarket-header-inner > .logo {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    align-self: center !important;
+    display: inline-flex !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    order: initial !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  body.zaamarket-page > header.zaamarket-site-header .zaamarket-header-inner > .market-menu-toggle {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    display: flex !important;
+    position: static !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    padding: 9px !important;
+    order: initial !important;
+    background: #20bd83 !important;
+    border: 1px solid #20bd83 !important;
+    z-index: 12002 !important;
+  }
+
+  body.zaamarket-page > header.zaamarket-site-header .zaamarket-header-inner > .market-menu-toggle span {
+    background: #101f3c !important;
+  }
+
+  body.zaamarket-page > header.zaamarket-site-header .zaamarket-header-inner > nav.main-nav,
+  body.zaamarket-page > header.zaamarket-site-header.menu-open .zaamarket-header-inner > nav.main-nav {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    align-self: start !important;
+  }
+
+  body.zaamarket-page > header.zaamarket-site-header:not(.menu-open) .zaamarket-header-inner > nav.main-nav {
+    display: none !important;
+  }
+
+  body.zaamarket-page > header.zaamarket-site-header.menu-open .zaamarket-header-inner > nav.main-nav {
+    display: flex !important;
+    position: static !important;
+    max-height: min(70vh, 620px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    margin-top: 10px !important;
+    padding: 10px 0 14px !important;
+  }
+}
+
+
+/* Finition du bouton flottant : il reste fixé en bas à droite, sans rejoindre l'en-tête. */
+body.zaamarket-page .zaamarket-install-button,
+body.zaamarket-page .addiba-install {
+  position: fixed !important;
+  top: auto !important;
+  right: 14px !important;
+  bottom: 14px !important;
+  left: auto !important;
+  z-index: 10020 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 164px !important;
+  min-height: 46px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 15px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: #20bd83 !important;
+  color: #101f3c !important;
+  box-shadow: 0 5px 16px rgba(16,31,60,.2) !important;
+  font: 800 14px/1.2 Inter,system-ui,sans-serif !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 480px) {
+  body.zaamarket-page .zaamarket-install-button,
+  body.zaamarket-page .addiba-install {
+    right: 12px !important;
+    bottom: 12px !important;
+    min-width: 158px !important;
+    min-height: 44px !important;
+    padding: 0 13px !important;
+    font-size: 13px !important;
+  }
+}
+
+
+/* Règle finale : bouton compact et pied de page dégagé. */
+body.zaamarket-page .zaamarket-install-button,
+body.zaamarket-page .addiba-install {
+  position: fixed !important;
+  top: auto !important;
+  right: 12px !important;
+  bottom: 12px !important;
+  left: auto !important;
+  z-index: 10020 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 24px) !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  margin: 0 !important;
+  padding: 0 9px !important;
+  border-radius: 8px !important;
+  font: 800 10px/1 Inter,system-ui,sans-serif !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 7px rgba(16,31,60,.16) !important;
+}
+
+
+/* CORRECTION FINALE — réduire uniquement le bouton Installer ADDIBA.
+   Position conservée : flottant en bas à droite sur toutes les pages. */
+.addiba-install,
+.zaamarket-install-button,
+body.zaamarket-page .addiba-install.addiba-install-in-header {
+  position: fixed !important;
+  inset: auto 10px calc(10px + var(--addiba-safe-bottom, 0px)) auto !important;
+  z-index: 10020 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 20px) !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  font: 800 11px/1 Inter, system-ui, sans-serif !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 7px rgba(16,31,60,.16) !important;
+  transform: none !important;
+}
+
+
+/* Harmonisation finale ZAAMARKET avec ADDIBA : menu compact sous l'en-tête,
+   fond bleu marine, textes blancs, survol vert sans panneau coloré. */
+body.addiba-brand-zaamarket > header.addiba-global-header{
+  position:sticky!important;top:0!important;inset:auto!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  background:#101f3c!important;color:#fff!important;
+}
+body.addiba-brand-zaamarket > header.addiba-global-header .addiba-header-inner{
+  width:min(1160px,90%)!important;min-height:68px!important;height:auto!important;
+  margin:0 auto!important;padding:10px 0!important;display:flex!important;
+  align-items:center!important;justify-content:space-between!important;
+  flex-flow:row wrap!important;gap:0 12px!important;
+}
+body.addiba-brand-zaamarket > header.addiba-global-header .addiba-header-inner > .logo{
+  order:1!important;margin:0 auto 0 0!important;color:#fff!important;
+}
+body.addiba-brand-zaamarket > header.addiba-global-header .addiba-header-inner > .logo span{
+  color:#20bd83!important;
+}
+body.addiba-brand-zaamarket > header.addiba-global-header .addiba-header-inner > .addiba-global-toggle{
+  order:2!important;display:inline-flex!important;margin:0 0 0 auto!important;
+}
+body.addiba-brand-zaamarket > header.addiba-global-header nav.addiba-global-nav a{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+body.addiba-brand-zaamarket > header.addiba-global-header nav.addiba-global-nav a:first-child{
+  color:#20bd83!important;-webkit-text-fill-color:#20bd83!important;
+}
+body.addiba-brand-zaamarket > header.addiba-global-header nav.addiba-global-nav a:hover,
+body.addiba-brand-zaamarket > header.addiba-global-header nav.addiba-global-nav a:focus-visible{
+  color:#20bd83!important;-webkit-text-fill-color:#20bd83!important;
+  background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important;
+}
+@media(max-width:1100px){
+ body.addiba-brand-zaamarket > header.addiba-global-header .addiba-header-inner{
+  min-height:68px!important;flex-wrap:wrap!important;gap:0 12px!important;
+ }
+ body.addiba-brand-zaamarket > header.addiba-global-header nav.addiba-global-nav{
+  display:none!important;order:3!important;flex:0 0 100%!important;width:100%!important;
+  position:static!important;inset:auto!important;height:auto!important;
+  max-height:min(70vh,620px)!important;margin:8px 0 0!important;padding:6px 0!important;
+  overflow-y:auto!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:2px!important;background:transparent!important;
+  border-top:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important;
+ }
+ body.addiba-brand-zaamarket > header.addiba-global-header.menu-open nav.addiba-global-nav,
+ body.addiba-brand-zaamarket > header.addiba-global-header nav.addiba-global-nav.is-open{
+  display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+ }
+ body.addiba-brand-zaamarket > header.addiba-global-header nav.addiba-global-nav a{
+  display:flex!important;width:100%!important;min-height:42px!important;height:auto!important;
+  justify-content:flex-start!important;margin:0!important;padding:8px 12px!important;
+  font-size:15px!important;line-height:1.25!important;white-space:normal!important;
+ }
+}
+
+
+/* Priorité sur les anciens sélecteurs ZAAMARKET : aucun fond au survol ou actif. */
+body.addiba-brand-zaamarket > header.addiba-global-header .addiba-header-inner > nav.addiba-global-nav a:hover,
+body.addiba-brand-zaamarket > header.addiba-global-header .addiba-header-inner > nav.addiba-global-nav a:focus-visible,
+body.addiba-brand-zaamarket > header.addiba-global-header .addiba-header-inner > nav.addiba-global-nav a[aria-current="page"],
+body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a:hover,
+body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a:focus-visible,
+body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a[aria-current="page"]{
+  color:#20bd83!important;-webkit-text-fill-color:#20bd83!important;
+  background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important;
+}
+
+
+/* SURVOL VERT ZAAMARKET — texte vert au survol, au focus et à l'appui, sans fond. */
+body.zaamarket-page header.addiba-global-header nav.addiba-global-nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-zaamarket header.addiba-global-header nav.addiba-global-nav a:is(:hover,:focus,:focus-visible,:active),
+body.zaamarket-page header.zaamarket-site-header nav.main-nav a:is(:hover,:focus,:focus-visible,:active),
+body.zaamarket-page header nav.main-nav a:is(:hover,:focus,:focus-visible,:active),
+body.zaamarket-page #mainNav a:is(:hover,:focus,:focus-visible,:active){
+  color:#20bd83!important;
+  -webkit-text-fill-color:#20bd83!important;
+  background:transparent!important;
+  border:0!important;
+  outline:none!important;
+  box-shadow:none!important;
 }
