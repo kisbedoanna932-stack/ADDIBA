@@ -1,4 +1,4 @@
-const CACHE = "addiba-finance-shell-v9";
+const CACHE = "addiba-finance-shell-v10";
 const FILES = [
   "./",
   "./index.html",
@@ -16,8 +16,8 @@ const FILES = [
   "./app.css",
   "./manifest.webmanifest",
   "./icon.svg",
-  "../icons/addiba-192.svg",
-  "../icons/addiba-512.svg",
+  "../icons/addiba-192.svg?v=3",
+  "../icons/addiba-512.svg?v=3",
   "./data/regions.js",
   "./data/account-types.js"
 ];
