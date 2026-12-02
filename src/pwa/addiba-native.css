@@ -26,3 +26,11 @@ button, a, input, select, textarea {
   right: calc(12px + var(--addiba-safe-right)) !important;
   bottom: calc(12px + var(--addiba-safe-bottom)) !important;
 }
+
+/* La barre d'état Android recouvre la WebView sur certains appareils.
+   Réserve une zone en haut de l'en-tête sans modifier la page web/PWA. */
+@media (max-width: 1100px) {
+  header {
+    padding-top: calc(10px + max(24px, env(safe-area-inset-top, 0px))) !important;
+  }
+}
