@@ -29,21 +29,5 @@ button, a, input, select, textarea {
   bottom: calc(12px + var(--addiba-safe-bottom)) !important;
 }
 
-/* Android edge-to-edge : réserve la hauteur réelle de la barre d'état.
-   Ce fichier est injecté uniquement dans la version native Capacitor. */
-@media (max-width: 1100px) {
-  header {
-    padding-top: calc(10px + var(--addiba-safe-top, 0px)) !important;
-  }
-
-  /* Les pages sans en-tête ne doivent pas démarrer sous la barre système. */
-  body {
-    padding-top: var(--addiba-safe-top, 0px);
-    padding-bottom: var(--addiba-safe-bottom, 0px);
-  }
-
-  /* Les en-têtes gèrent eux-mêmes leur zone supérieure. */
-  body:has(> header) {
-    padding-top: 0;
-  }
-}
+/* Les marges système sont gérées par la WebView native Android.
+   Aucun padding CSS supplémentaire : cela évite un double décalage. */
