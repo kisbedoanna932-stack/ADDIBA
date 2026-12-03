@@ -52,6 +52,9 @@ jobs:
       - name: Générer le projet Android Capacitor
         run: npx cap add android
 
+      - name: Générer les icônes natives ADDIBA
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#101f3c' --iconBackgroundColorDark '#101f3c' --splashBackgroundColor '#101f3c' --splashBackgroundColorDark '#101f3c'
+
       - name: Synchroniser Capacitor
         run: npx cap sync android
 
