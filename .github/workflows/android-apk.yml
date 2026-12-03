@@ -66,7 +66,10 @@ jobs:
               source = path.read_text()
               if "EdgeToEdge.enable(this)" not in source:
                   if "import androidx.activity.EdgeToEdge;" not in source:
-                      source = re.sub(r"(package [^;]+;\s*)", r"\\1\nimport android.os.Bundle;\nimport androidx.activity.EdgeToEdge;\n", source, count=1)
+                      lines = source.splitlines()
+                      package_index = next(i for i, line in enumerate(lines) if line.startswith("package "))
+                      lines[package_index + 1:package_index + 1] = ["", "import android.os.Bundle;", "import androidx.activity.EdgeToEdge;"]
+                      source = "\n".join(lines) + "\n"
                   if re.search(r"void\s+onCreate\s*\(", source):
                       source = source.replace("super.onCreate(savedInstanceState);", "super.onCreate(savedInstanceState);\n        EdgeToEdge.enable(this);", 1)
                   else:
