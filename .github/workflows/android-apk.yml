@@ -52,57 +52,54 @@ jobs:
       - name: Générer le projet Android Capacitor
         run: npx cap add android
 
-      - name: Activer Edge-to-edge dans l'activité Android native
+      - name: Appliquer les marges système directement à la WebView Android
         run: |
           python3 <<'PY'
           from pathlib import Path
           import re
 
           java_files = list(Path("android/app/src/main/java").rglob("MainActivity.java"))
-          kotlin_files = list(Path("android/app/src/main/java").rglob("MainActivity.kt"))
+          if not java_files:
+              raise SystemExit("MainActivity.java Capacitor introuvable : arrêt pour éviter un APK non corrigé")
 
-          if java_files:
-              path = java_files[0]
-              source = path.read_text()
-              if "EdgeToEdge.enable(this)" not in source:
-                  if "import androidx.activity.EdgeToEdge;" not in source:
-                      lines = source.splitlines()
-                      package_index = next(i for i, line in enumerate(lines) if line.startswith("package "))
-                      lines[package_index + 1:package_index + 1] = ["", "import android.os.Bundle;", "import androidx.activity.EdgeToEdge;"]
-                      source = "\n".join(lines) + "\n"
-                  if re.search(r"void\s+onCreate\s*\(", source):
-                      source = source.replace("super.onCreate(savedInstanceState);", "super.onCreate(savedInstanceState);\n        EdgeToEdge.enable(this);", 1)
-                  else:
-                      pos = source.rfind("}")
-                      if pos < 0:
-                          raise SystemExit("Classe MainActivity.java invalide")
-                      source = source[:pos] + """
+          path = java_files[0]
+          old = path.read_text()
+          match = re.search(r"^package\\s+[^;]+;", old, re.MULTILINE)
+          if not match:
+              raise SystemExit("Déclaration package introuvable dans MainActivity.java")
+
+          package_line = match.group(0)
+          source = package_line + """
+
+          import android.os.Bundle;
+          import android.view.View;
+          import androidx.activity.EdgeToEdge;
+          import androidx.core.graphics.Insets;
+          import androidx.core.view.ViewCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
               @Override
               public void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
                   EdgeToEdge.enable(this);
+
+                  View webView = getBridge().getWebView();
+                  ViewCompat.setOnApplyWindowInsetsListener(webView, (view, windowInsets) -> {
+                      Insets bars = windowInsets.getInsets(
+                          WindowInsetsCompat.Type.systemBars() |
+                          WindowInsetsCompat.Type.displayCutout()
+                      );
+                      view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                      return WindowInsetsCompat.CONSUMED;
+                  });
+                  ViewCompat.requestApplyInsets(webView);
               }
-          """ + source[pos:]
-                  path.write_text(source)
-          elif kotlin_files:
-              path = kotlin_files[0]
-              source = path.read_text()
-              if "EdgeToEdge.enable(this)" not in source:
-                  if "import androidx.activity.EdgeToEdge" not in source:
-                      source = re.sub(r"(package [^\n]+\n)", r"\\1\nimport android.os.Bundle\nimport androidx.activity.EdgeToEdge\n", source, count=1)
-                  pos = source.rfind("}")
-                  if pos < 0:
-                      raise SystemExit("Classe MainActivity.kt invalide")
-                  source = source[:pos] + """
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
-                  EdgeToEdge.enable(this)
-              }
-          """ + source[pos:]
-                  path.write_text(source)
-          else:
-              raise SystemExit("MainActivity Capacitor introuvable : arrêt pour éviter un APK non corrigé")
-          print("Edge-to-edge Android activé dans MainActivity.")
+          }
+          """
+          path.write_text(source)
+          print("Marges système natives appliquées à la WebView (haut, bas et côtés).")
           PY
 
       - name: Générer les icônes natives ADDIBA
