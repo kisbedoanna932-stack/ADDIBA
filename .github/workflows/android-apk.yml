@@ -52,7 +52,7 @@ jobs:
       - name: Générer le projet Android Capacitor
         run: npx cap add android
 
-      - name: Appliquer les marges système directement à la WebView Android
+      - name: Corriger les barres système Android et les marges de l'application
         run: |
           python3 <<'PY'
           from pathlib import Path
@@ -64,19 +64,20 @@ jobs:
 
           path = java_files[0]
           old = path.read_text()
-          match = re.search(r"^package\s+[^;]+;", old, re.MULTILINE)
+          match = re.search(r"^package\\s+[^;]+;", old, re.MULTILINE)
           if not match:
               raise SystemExit("Déclaration package introuvable dans MainActivity.java")
 
-          package_line = match.group(0)
-          source = package_line + """
+          source = match.group(0) + """
 
+          import android.graphics.Color;
           import android.os.Bundle;
           import android.view.View;
           import androidx.activity.EdgeToEdge;
           import androidx.core.graphics.Insets;
           import androidx.core.view.ViewCompat;
           import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
           import com.getcapacitor.BridgeActivity;
 
           public class MainActivity extends BridgeActivity {
@@ -85,21 +86,40 @@ jobs:
                   super.onCreate(savedInstanceState);
                   EdgeToEdge.enable(this);
 
-                  View webView = getBridge().getWebView();
-                  ViewCompat.setOnApplyWindowInsetsListener(webView, (view, windowInsets) -> {
-                      Insets bars = windowInsets.getInsets(
+                  getWindow().setStatusBarColor(Color.rgb(16, 31, 60));
+                  getWindow().setNavigationBarColor(Color.rgb(16, 31, 60));
+                  getWindow().setNavigationBarContrastEnforced(false);
+
+                  WindowInsetsControllerCompat controller =
+                      new WindowInsetsControllerCompat(getWindow(), getWindow().getDecorView());
+                  controller.setAppearanceLightStatusBars(false);
+                  controller.setAppearanceLightNavigationBars(false);
+
+                  View content = findViewById(android.R.id.content);
+                  final int initialLeft = content.getPaddingLeft();
+                  final int initialTop = content.getPaddingTop();
+                  final int initialRight = content.getPaddingRight();
+                  final int initialBottom = content.getPaddingBottom();
+
+                  ViewCompat.setOnApplyWindowInsetsListener(content, (view, insets) -> {
+                      Insets bars = insets.getInsets(
                           WindowInsetsCompat.Type.systemBars() |
                           WindowInsetsCompat.Type.displayCutout()
                       );
-                      view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                      view.setPadding(
+                          initialLeft + bars.left,
+                          initialTop + bars.top,
+                          initialRight + bars.right,
+                          initialBottom + bars.bottom
+                      );
                       return WindowInsetsCompat.CONSUMED;
                   });
-                  ViewCompat.requestApplyInsets(webView);
+                  ViewCompat.requestApplyInsets(content);
               }
           }
           """
           path.write_text(source)
-          print("Marges système natives appliquées à la WebView (haut, bas et côtés).")
+          print("Barres système ADDIBA et marges appliquées sur la vue racine Android.")
           PY
 
       - name: Générer les icônes natives ADDIBA
