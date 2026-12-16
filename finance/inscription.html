@@ -1,1 +1,95 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f3c"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./app.css"><title>Créer un compte — ADDIBA FINANCE</title></head><body><header class="top"><a class="logo" href="./index.html"><span class="wordmark">ADDI<span>BA</span></span><span class="service">FINANCE</span></a><a class="back" href="./index.html">← Accueil Finance</a></header><main class="wrap"><section class="panel"><div class="eyebrow">Ouverture d'espace</div><h1>Créer un compte</h1><p class="sub">Un accès sécurisé pour les particuliers et les entreprises.</p><form id="signup"><label>Type de compte</label><select id="kind" required><option value="particulier">Particulier</option><option value="entreprise_addiba">Entreprise membre d'ADDIBA</option><option value="entreprise_externe">Entreprise externe</option></select><label>Nom complet ou raison sociale</label><input id="name" required minlength="2" maxlength="180"><label>Pays (code ISO à 2 lettres)</label><input id="country" value="BF" required minlength="2" maxlength="2"><label>Devise (code ISO à 3 lettres)</label><input id="currency" value="XOF" required minlength="3" maxlength="3"><label>Téléphone (facultatif)</label><input id="phone" type="tel"><label>Adresse e-mail</label><input id="email" type="email" required autocomplete="email"><label>Mot de passe</label><input id="password" type="password" required minlength="8" autocomplete="new-password"><button class="btn" id="submit" type="submit">Créer mon accès</button></form><p id="message" class="notice" role="status" hidden></p><p class="links">Déjà inscrit ? <a href="./connexion.html">Se connecter</a></p></section><p class="foot">La création d'un accès ne crée pas un portefeuille et n'active aucun paiement ni transfert.</p></main><script type="module">import { financeSupabase } from "./finance-client.js";const form=document.getElementById("signup"),msg=document.getElementById("message"),btn=document.getElementById("submit");form.addEventListener("submit",async e=>{e.preventDefault();btn.disabled=true;btn.textContent="Création…";msg.hidden=true;try{const {data,error}=await financeSupabase.auth.signUp({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});if(error)throw error;if(data.session){sessionStorage.setItem("finance_pending_request",JSON.stringify({account_type:document.getElementById("kind").value,legal_name:document.getElementById("name").value.trim(),country_code:document.getElementById("country").value.trim().toUpperCase(),currency_code:document.getElementById("currency").value.trim().toUpperCase(),contact_phone:document.getElementById("phone").value.trim()||null}));location.href="./espace.html";return;}msg.textContent="Compte d'accès créé. Vérifie ton e-mail pour confirmer ton adresse, puis connecte-toi et envoie ta demande d'ouverture depuis ton espace.";msg.hidden=false;form.reset();}catch(err){msg.textContent=err.message||"Inscription impossible. Vérifie les informations.";msg.hidden=false;}finally{btn.disabled=false;btn.textContent="Créer mon accès";}});</script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./app.css">
+<title>Demande d'accès — ADDIBA FINANCE</title>
+</head>
+<body>
+<header class="top"><a class="logo" href="./index.html"><span class="wordmark">ADDI<span>BA</span></span><span class="service">FINANCE</span></a><a class="back" href="./index.html">← Accueil Finance</a></header>
+<main class="wrap">
+<section class="panel">
+<div class="eyebrow">Ouverture d'espace</div>
+<h1>Demander un accès ADDIBA FINANCE</h1>
+<p class="sub">Utilise ton compte ADDIBA existant. ADDIBA FINANCE partage la même authentification : aucun deuxième compte ni mot de passe distinct ne sera créé ici.</p>
+<div id="authNotice" class="notice" role="status">Vérification de ta connexion ADDIBA…</div>
+<p id="loginLink" class="links" hidden><a class="btn" href="./connexion.html">Se connecter avec mon compte ADDIBA</a></p>
+<form id="requestForm" hidden>
+<label for="kind">Type d'espace demandé</label>
+<select id="kind" required>
+<option value="particulier">Particulier</option>
+<option value="entreprise_addiba">Entreprise membre d'ADDIBA</option>
+<option value="entreprise_externe">Entreprise externe</option>
+</select>
+<label for="name">Nom complet ou raison sociale</label>
+<input id="name" required minlength="2" maxlength="180" autocomplete="organization">
+<label for="country">Pays (code ISO à 2 lettres)</label>
+<input id="country" value="BF" required minlength="2" maxlength="2" pattern="[A-Za-z]{2}" autocomplete="country">
+<label for="currency">Devise souhaitée (code ISO à 3 lettres)</label>
+<input id="currency" value="XOF" required minlength="3" maxlength="3" pattern="[A-Za-z]{3}">
+<label for="phone">Téléphone (facultatif)</label>
+<input id="phone" type="tel" autocomplete="tel">
+<button class="btn" id="submit" type="submit">Envoyer ma demande</button>
+</form>
+<p id="message" class="notice" role="status" hidden></p>
+<p class="links"><a href="./espace.html">Accéder à mon espace</a></p>
+</section>
+<p class="foot">Une demande n'active pas de portefeuille, de carte ni de paiement. Les entreprises externes restent en attente jusqu'à validation. Les services financiers réels demeurent désactivés.</p>
+</main>
+<script type="module">
+import { financeSupabase } from "./finance-client.js";
+const $ = id => document.getElementById(id);
+const show = (id, value) => { $(id).textContent = value; $(id).hidden = false; };
+let currentUser = null;
+async function init() {
+  const { data: { user }, error } = await financeSupabase.auth.getUser();
+  if (error) throw error;
+  currentUser = user;
+  if (!user) {
+    show("authNotice", "Connecte-toi avec ton compte ADDIBA existant pour déposer une demande d'accès.");
+    $("loginLink").hidden = false;
+    return;
+  }
+  show("authNotice", "Compte ADDIBA connecté : " + (user.email || "identité confirmée") + ". Tu peux envoyer ta demande.");
+  $("requestForm").hidden = false;
+}
+$("requestForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!currentUser) { show("message", "Connecte-toi d'abord avec ton compte ADDIBA."); return; }
+  const button = $("submit");
+  button.disabled = true;
+  button.textContent = "Envoi en cours…";
+  $("message").hidden = true;
+  try {
+    const payload = {
+      user_id: currentUser.id,
+      account_type: $("kind").value,
+      legal_name: $("name").value.trim(),
+      country_code: $("country").value.trim().toUpperCase(),
+      currency_code: $("currency").value.trim().toUpperCase(),
+      contact_phone: $("phone").value.trim() || null
+    };
+    const { data: existing, error: checkError } = await financeSupabase
+      .from("finance_account_requests")
+      .select("id,status")
+      .eq("user_id", currentUser.id)
+      .in("status", ["pending", "under_review"])
+      .limit(1);
+    if (checkError) throw checkError;
+    if (existing && existing.length) throw new Error("Tu as déjà une demande en attente d'examen. Consulte son statut dans Mon espace.");
+    const { error } = await financeSupabase.from("finance_account_requests").insert(payload);
+    if (error) throw error;
+    show("message", "Demande envoyée et enregistrée. Tu peux suivre son statut dans Mon espace ADDIBA FINANCE.");
+    $("requestForm").hidden = true;
+  } catch (error) {
+    show("message", error.message || "La demande n'a pas pu être envoyée.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Envoyer ma demande";
+  }
+});
+init().catch(error => show("authNotice", "Impossible de vérifier le compte ADDIBA : " + (error.message || "réessaie plus tard.")));
+</script>
+</body>
+</html>
