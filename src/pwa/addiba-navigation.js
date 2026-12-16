@@ -3,10 +3,11 @@
 
   // Navigation d'origine de l'accueil ADDIBA : conserver les dix liens et leurs destinations.
   const GLOBAL = [
-    ["Accueil", "#accueil"], ["À propos", "a-propos.html"],
-    ["Nos marques", "#marques"], ["Tous les domaines", "domaines.html"],
+    ["Accueil", "index.html"], ["À propos", "a-propos.html"],
+    ["Nos marques", "index.html#marques"], ["Tous les domaines", "domaines.html"],
+    ["ADDIBA FINANCE", "finance/index.html"], ["Assistant IA", "assistant-ia.html"],
     ["Notre mission", "mission.html"], ["Projets", "projets.html"],
-    ["Espace fondateur", "#fondateur"], ["Espace entreprise", "connexion.html"],
+    ["Espace fondateur", "index.html#fondateur"], ["Espace entreprise", "connexion.html"],
     ["Contact", "contact.html"], ["Inscrire mon entreprise", "inscription.html"]
   ];
 
@@ -136,7 +137,7 @@
     const links = brand ? BRAND[brand] : GLOBAL;
     // Sur l'accueil ADDIBA, conserver exactement les liens déjà présents dans index.html.
     // Les pages de marque continuent d'utiliser leur navigation dédiée.
-    if (brand !== null) {
+    if (brand !== null || nav.querySelectorAll("a[href]").length === 0) {
       nav.replaceChildren(...links.map(([label, href]) => {
         const link = document.createElement("a");
         link.href = href;
