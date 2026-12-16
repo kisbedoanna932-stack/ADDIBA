@@ -2,29 +2,41 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101f3c">
-<title>ADDIBA FINANCE | Services financiers</title>
-<meta name="description" content="ADDIBA FINANCE : un espace dédié aux services de paiement, d'encaissement et aux solutions financières pour particuliers et entreprises.">
+<title>ADDIBA FINANCE | Services et vision</title>
+<meta name="description" content="ADDIBA FINANCE : vision régionale, services en préparation, espaces particuliers et entreprises, sécurité et conformité.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/pwa/addiba-mobile.css?v=20261201-install-size-4">
 <link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261202-registration-green-3">
+<link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
 <style>
-:root{--navy:#101f3c;--navy2:#1b365c;--green:#20bd83;--paper:#f5f7fb;--muted:#647087}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:#17243c;font:16px/1.65 Inter,Arial,sans-serif}
-header{background:rgba(9,23,46,.98);padding:14px 5.5%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+:root{--navy:#101f3c;--navy2:#1b365c;--green:#20bd83;--paper:#f5f7fb;--muted:#647087;--ink:#17243c;--line:#e3e9f1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,Arial,sans-serif}
+header{background:#101f3c;padding:14px 5.5%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .logo{color:#fff;text-decoration:none;font-size:26px;font-weight:900;letter-spacing:1px}.logo span{color:var(--green)}
 nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.5vw,22px);flex-wrap:wrap}nav a{color:#e8eef8;text-decoration:none;font-size:13px;font-weight:700}nav a:hover{color:var(--green)}nav a.nav-register{background:var(--green);color:#08213a;padding:10px 13px;border-radius:8px}
-.hero{padding:76px 7% 68px;text-align:center;color:white;background:radial-gradient(ellipse at 75% 20%,rgba(39,112,184,.38),transparent 42%),linear-gradient(120deg,#08172f,#102b50 60%,#173d68)}
-.eyebrow{color:#8de8c4;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.1;margin:16px auto;max-width:900px}.hero h1 em{color:#36d69e;font-style:normal}.hero p{max-width:760px;margin:0 auto;color:#d1dced;font-size:16px}
-main{max-width:1180px;margin:auto;padding:55px 22px 75px}.section-heading{text-align:center;margin-bottom:30px}.section-heading h2{color:var(--navy);font-size:clamp(26px,3vw,35px);margin:0}.section-heading span{display:block;width:48px;height:4px;background:var(--green);border-radius:5px;margin:12px auto}.section-heading p{color:var(--muted);max-width:760px;margin:0 auto}
-.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.service{background:white;border:1px solid #e3e9f1;border-radius:16px;padding:27px;box-shadow:0 10px 28px rgba(16,31,60,.06)}.service .num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#e6f8f1;color:#08764f;font-weight:900}.service h3{color:var(--navy);font-size:22px;margin:14px 0 7px}.service p{color:var(--muted);margin:0}.service ul{padding-left:20px;color:#4d5a70;font-size:14px;margin:14px 0 0}
-.notice{margin:28px 0 0;padding:20px 22px;background:#fff8e8;border:1px solid #f1dfb4;border-left:4px solid #d49a28;border-radius:10px;color:#654d1c;font-size:14px}
-.access{margin-top:35px;padding:30px;border-radius:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;text-align:center}.access h2{margin:0 0 8px}.access p{color:#d3deeb;max-width:700px;margin:0 auto 18px}.access a{display:inline-flex;padding:12px 20px;background:var(--green);color:#08213a;border-radius:8px;text-decoration:none;font-weight:800}
+.hero{padding:76px 7% 68px;text-align:center;color:white;background:radial-gradient(ellipse at 75% 20%,rgba(39,112,184,.25),transparent 42%),linear-gradient(120deg,#08172f,#102b50 60%,#173d68)}
+.eyebrow{color:#20bd83;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero .eyebrow{color:#8de8c4}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.1;margin:16px auto;max-width:900px}.hero h1 em{color:#36d69e;font-style:normal}.hero p{max-width:760px;margin:0 auto;color:#d1dced;font-size:16px}
+main{max-width:1180px;margin:auto;padding:55px 22px 75px}.section{margin-top:64px}.section:first-child{margin-top:0}.section-heading{text-align:center;margin:0 auto 30px;max-width:850px}.section-heading h2{color:var(--navy);font-size:clamp(26px,3vw,35px);line-height:1.2;margin:0}.section-heading .rule{display:block;width:48px;height:4px;background:var(--green);border-radius:5px;margin:12px auto}.section-heading p{color:var(--muted);margin:0 auto;max-width:780px}
+.services,.region-grid,.profile-grid,.plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.service,.region-card,.profile-card,.plan-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px;box-shadow:0 10px 28px rgba(16,31,60,.05);min-width:0}
+.service .num,.region-card .num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#e6f8f1;color:#08764f;font-weight:900}
+.service h3,.profile-card h3,.plan-card h3{color:var(--navy);font-size:21px;margin:14px 0 7px}.service p,.region-card p,.profile-card p,.plan-card p{color:var(--muted);margin:0}.service ul,.plan-card ul{padding-left:20px;color:#4d5a70;font-size:14px;margin:14px 0 0}
+.region-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.region-card h3{color:var(--navy);margin:14px 0 5px;font-size:19px}
+.profile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-card .profile-label{font-size:12px;font-weight:800;letter-spacing:1px;color:#16865f;text-transform:uppercase}
+.plan-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.plan-card{position:relative}.plan-card .status{display:inline-block;margin-top:16px;padding:5px 9px;border-radius:20px;background:#e6f8f1;color:#08764f;font-size:11px;font-weight:800}
+.security{padding:26px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;color:#4d5a70}.security h3{color:var(--navy);margin:0 0 8px}.security p{margin:8px 0}.notice{margin:28px 0 0;padding:20px 22px;background:#fff8e8;border:1px solid #f1dfb4;border-left:4px solid #d49a28;border-radius:10px;color:#654d1c;font-size:14px}
+.access{margin-top:35px;padding:30px;border-radius:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;text-align:center}.access h2{margin:0 0 8px}.access p{color:#d3deeb;max-width:700px;margin:0 auto 18px}.access a{display:inline-flex;padding:12px 20px;background:var(--green);color:#08213a;border-radius:8px;text-decoration:none;font-weight:800;margin:5px}
+.related-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}.related-links a{color:#08764f;font-weight:800;text-decoration:none;border:1px solid #b9e8d5;border-radius:8px;padding:10px 14px}
 footer{background:#081529;color:#dce5f3;text-align:center;padding:26px 15px;font-size:13px}footer a{color:var(--green);text-decoration:none}
-@media(max-width:700px){header{justify-content:center}nav{gap:10px 14px}nav a{font-size:12px}.services{grid-template-columns:1fr}.hero{padding:58px 6%}.service{padding:23px}}
+@media(max-width:850px){.region-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-grid,.plan-grid{grid-template-columns:1fr}}
+@media(max-width:700px){header{justify-content:center}nav{gap:10px 14px}nav a{font-size:12px}.services,.region-grid{grid-template-columns:1fr}.hero{padding:58px 6%}.service,.region-card,.profile-card,.plan-card{padding:22px}main{padding:42px 16px 60px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body class="addiba-alteva-layout">
 <header>
 <a class="logo" href="index.html">ADDI<span>BA</span></a>
 <nav aria-label="Navigation principale">
@@ -33,20 +45,67 @@ footer{background:#081529;color:#dce5f3;text-align:center;padding:26px 15px;font
 </header>
 <section class="hero">
 <p class="eyebrow">L'ÉCOSYSTÈME FINANCIER D'ADDIBA</p>
-<h1>Vos services financiers, <em>au même endroit.</em></h1>
-<p>ADDIBA FINANCE rassemble les solutions de paiement, d'encaissement et de gestion financière destinées aux particuliers et aux entreprises, avec une ambition progressive au Burkina Faso et à l'international.</p>
+<h1>Des services financiers conçus pour <em>connecter les usages.</em></h1>
+<p>ADDIBA FINANCE développe une vision progressive de services destinés aux particuliers et aux entreprises, avec une ambition régionale et internationale. Les fonctions sont présentées selon leur état réel de préparation et de disponibilité.</p>
 </section>
 <main>
-<div class="section-heading"><h2>Les services ADDIBA FINANCE</h2><span></span><p>Une offre intégrée à ADDIBA, conçue pour évoluer avec des partenaires financiers et des prestataires autorisés.</p></div>
+<section class="section" id="services">
+<div class="section-heading"><h2>Les services ADDIBA FINANCE</h2><span class="rule"></span><p>Une offre intégrée à ADDIBA, conçue pour évoluer avec des partenaires financiers et des prestataires autorisés.</p></div>
 <div class="services">
 <article class="service"><span class="num">01</span><h3>ADDIBA WALLET</h3><p>Le volet portefeuille : consultation des soldes disponibles, historique et, lorsque le cadre opérationnel le permettra, dépôts, retraits et transferts.</p><ul><li>Portefeuille et suivi des opérations</li><li>Plusieurs devises selon disponibilité</li><li>Transferts via partenaires autorisés</li></ul></article>
 <article class="service"><span class="num">02</span><h3>ADDIBA PAY</h3><p>Les outils d'encaissement et de paiement pour faciliter les transactions commerciales.</p><ul><li>Encaissements pour commerçants</li><li>Liens et demandes de paiement</li><li>Suivi et rapprochement des paiements</li></ul></article>
 <article class="service"><span class="num">03</span><h3>ADDIBA CARDS</h3><p>Un espace de gestion de cartes virtuelles et physiques, proposé uniquement par l'intermédiaire d'émetteurs et de partenaires habilités.</p><ul><li>Cartes individuelles et professionnelles</li><li>Plafonds et suivi des dépenses</li><li>Blocage et gestion selon l'émetteur</li></ul></article>
 <article class="service"><span class="num">04</span><h3>ADDIBA BUSINESS</h3><p>Des fonctions de gestion financière pour les entreprises et leurs équipes.</p><ul><li>Espaces professionnels et collaborateurs</li><li>Rôles, budgets et plafonds</li><li>Rapports et suivi centralisé</li></ul></article>
 </div>
-<div class="notice"><strong>Information importante :</strong> ADDIBA FINANCE est présenté ici comme un service en préparation. Aucun portefeuille réel, dépôt, retrait, transfert, paiement ou émission de carte n'est activé par cette page. Les services impliquant des fonds seront ouverts uniquement après mise en place des autorisations réglementaires et des partenariats requis. Aucun solde fictif ne sera affiché comme un solde réel.</div>
-<section class="access"><h2>Un projet financier en développement</h2><p>Pour toute demande d'information, de partenariat ou de collaboration autour d'ADDIBA FINANCE, contactez l'équipe ADDIBA.</p><a href="contact.html">Contacter ADDIBA</a></section>
+<div class="notice"><strong>État actuel :</strong> ADDIBA FINANCE est en préparation. Aucun portefeuille réel, dépôt, retrait, transfert, paiement ou émission de carte n'est activé par cette page. Les services impliquant des fonds seront ouverts uniquement après mise en place des autorisations réglementaires et des partenariats requis. Aucun solde fictif ne sera présenté comme réel.</div>
+</section>
+
+<section class="section" id="zones">
+<div class="section-heading"><p class="eyebrow">AMBITION GÉOGRAPHIQUE</p><h2>Une ambition régionale et internationale</h2><span class="rule"></span><p>Les zones ci-dessous constituent le périmètre de conception, pas une disponibilité actuelle des paiements.</p></div>
+<div class="region-grid">
+<article class="region-card"><span class="num">01</span><h3>AES</h3><p>Burkina Faso · Mali · Niger</p></article>
+<article class="region-card"><span class="num">02</span><h3>UEMOA</h3><p>8 États membres dans le périmètre de conception.</p></article>
+<article class="region-card"><span class="num">03</span><h3>CEDEAO</h3><p>12 pays dans le référentiel actuel du projet.</p></article>
+<article class="region-card"><span class="num">04</span><h3>International</h3><p>Extension pays par pays, selon les partenaires, les autorisations et les lois applicables.</p></article>
+</div>
+</section>
+
+<section class="section" id="profils">
+<div class="section-heading"><p class="eyebrow">ESPACES UTILISATEURS</p><h2>Des espaces adaptés à chaque profil</h2><span class="rule"></span><p>Les droits d'accès et les services proposés dépendront du profil, du pays et des vérifications nécessaires.</p></div>
+<div class="profile-grid">
+<article class="profile-card"><p class="profile-label">Profil 01</p><h3>Particuliers</h3><p>Un espace personnel avec identité vérifiée, paramètres de sécurité et services disponibles dans le pays concerné.</p></article>
+<article class="profile-card"><p class="profile-label">Profil 02</p><h3>Entreprises membres d'ADDIBA</h3><p>Un espace professionnel associé à l'organisation ADDIBA correspondante, après vérification des droits et du rôle de chaque membre.</p></article>
+<article class="profile-card"><p class="profile-label">Profil 03</p><h3>Entreprises externes</h3><p>Une entreprise peut demander un accès professionnel indépendant. Son espace reste en attente jusqu'à l'examen et la validation de sa demande.</p></article>
+</div>
+</section>
+
+<section class="section" id="formules">
+<div class="section-heading"><p class="eyebrow">OFFRES ENVISAGÉES</p><h2>Formules prévues</h2><span class="rule"></span><p>Les noms et périmètres sont définis à titre préparatoire. Les tarifs ne sont pas encore fixés.</p></div>
+<div class="plan-grid">
+<article class="plan-card"><h3>Découverte</h3><p>Accès de base, selon les services ouverts dans le pays.</p><ul><li>Profil et paramètres</li><li>Fonctions essentielles</li><li>Limites adaptées</li></ul><span class="status">Offre envisagée</span></article>
+<article class="plan-card"><h3>Professionnelle</h3><p>Pour indépendants et petites entreprises.</p><ul><li>Outils professionnels avancés</li><li>Suivi et rapports</li><li>Gestion d'équipe limitée</li></ul><span class="status">Offre envisagée</span></article>
+<article class="plan-card"><h3>Entreprise</h3><p>Pour organisations avec plusieurs équipes.</p><ul><li>Gestion multi-utilisateurs</li><li>Budgets et contrôles</li><li>Rapports et intégrations</li></ul><span class="status">Offre envisagée</span></article>
+</div>
+</section>
+
+<section class="section" id="securite">
+<div class="section-heading"><p class="eyebrow">PROTECTION DES UTILISATEURS</p><h2>Sécurité et conformité</h2><span class="rule"></span></div>
+<div class="security">
+<h3>Des contrôles conçus dès les fondations</h3>
+<p>Les comptes devront utiliser une authentification sécurisée indépendante. Les rôles et autorisations seront contrôlés côté serveur. Les données sensibles seront protégées, les opérations journalisées et les soldes, lorsqu'un service financier sera autorisé et activé, calculés depuis un registre comptable fiable.</p>
+<p>Les services réglementés seront proposés uniquement dans le cadre juridique applicable et avec les partenaires habilités. ADDIBA FINANCE ne se présente pas comme un établissement agréé.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-heading"><p class="eyebrow">DÉVELOPPEMENT PROGRESSIF</p><h2>Construire avec méthode</h2><span class="rule"></span><p>Les axes complémentaires du Groupe ADDIBA et sa feuille de route sont présentés dans l'espace Projets.</p></div>
+<div class="related-links"><a href="projets.html">Découvrir les axes et la feuille de route</a><a href="domaines.html">Voir tous les domaines d'ADDIBA</a></div>
+</section>
+
+<section class="access"><h2>Échanger avec ADDIBA</h2><p>Pour une question, une proposition de partenariat ou une demande concernant ADDIBA FINANCE, contactez l'équipe ADDIBA.</p><a href="contact.html">Contacter ADDIBA</a><a href="inscription.html">Demander l'inscription d'une entreprise</a></section>
 </main>
 <footer>© 2026 <strong>ADDIBA</strong> · <a href="index.html">Retour à ADDIBA</a></footer>
+<script src="./src/pwa/addiba-pwa.js?v=20261201-install-compact-1" defer></script>
+<script src="./src/pwa/addiba-navigation.js?v=20261216-finance-nav-1" defer></script>
 </body>
 </html>
