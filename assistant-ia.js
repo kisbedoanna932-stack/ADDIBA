@@ -1,4 +1,4 @@
-import { supabase } from "/Addiba/src/lib/supabase-client.js";
+import { supabase } from "/ADDIBA/src/lib/supabase-client.js";
 
 const form = document.querySelector("#chat-form");
 const input = document.querySelector("#message");
