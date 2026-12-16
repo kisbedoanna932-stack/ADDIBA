@@ -10,11 +10,29 @@ main{width:min(100% - 28px,1050px);margin:28px auto 70px}.intro{color:#657187}.p
 <div class="panel"><h2>Formules et fonctionnalités</h2><p class="muted">Les prix restent non définis. Tu peux gérer l'état des offres et les fonctions incluses.</p><div id="plans" class="grid">Chargement…</div></div>
 </section></main>
 <script type="module">
-import {financeSupabase} from "./finance-client.js";
+const noticeBox=document.getElementById("notice");
+const workspace=document.getElementById("workspace");
+const showFatal=(message)=>{
+  noticeBox.textContent=message;
+  noticeBox.className="panel error";
+  workspace.hidden=false;
+  for(const id of ["countryServices","plans"]){
+    const target=document.getElementById(id);
+    if(target) target.textContent="Chargement impossible. Consulte le diagnostic ci-dessus puis actualise la page.";
+  }
+  const retry=document.createElement("button");
+  retry.type="button";
+  retry.textContent="Réessayer";
+  retry.addEventListener("click",()=>location.reload());
+  noticeBox.append(document.createTextNode(" "),retry);
+};
+workspace.hidden=false;
+try {
+const {financeSupabase}=await import("./finance-client.js?v=20261216-configfix1");
 const $=id=>document.getElementById(id), notice=(s,cls="")=>{$("notice").textContent=s;$("notice").className="panel "+cls;};let canManage=false;
 const labels={not_available:"Non disponible",assessment:"À évaluer",partner_pending:"Partenaire requis",authorized:"Autorisé",enabled:"Activé",paused:"Suspendu"};
 const planLabels={proposed:"Envisagée",available:"Disponible",paused:"Suspendue",retired:"Retirée"};
-async function founderCheck(){let user=null,authError=null,data=null,error=null;try{const auth=await financeSupabase.auth.getUser();user=auth.data?.user||null;authError=auth.error||null;const role=await financeSupabase.rpc("est_fondateur");data=role.data;error=role.error;}catch(e){authError=e;}canManage=!!user&&!authError&&!error&&data===true;$("workspace").hidden=false;if(canManage){notice("Mode fondateur confirmé pour "+user.email+". Les paramètres et formules sont modifiables.","ok");}else if(!user){notice("Aucune session ADDIBA active. Connecte-toi avec le compte fondateur. "+(authError?authError.message:"Les données restent consultables."),"");}else{const diagnostic="Compte connecté : "+(user.email||"adresse indisponible")+" · identifiant se terminant par "+String(user.id||"").slice(0,8)+". Compte fondateur enregistré : adresse commençant par ki***@gmail.com. ";notice(diagnostic+(authError?"Erreur de session : "+authError.message:error?"Erreur de vérification du rôle : "+error.message:data===true?"Le rôle est reconnu mais la page doit être actualisée.":"Ce compte connecté ne correspond pas au profil fondateur enregistré. Déconnecte-toi puis reconnecte-toi avec le compte fondateur."),"");}return true;}
+async function founderCheck(){let user=null,authError=null,data=null,error=null;try{const auth=await financeSupabase.auth.getUser();user=auth.data?.user||null;authError=auth.error||null;const role=await financeSupabase.rpc("est_fondateur");data=role.data;error=role.error;}catch(e){authError=e;}canManage=!!user&&!authError&&!error&&data===true;$("workspace").hidden=false;if(canManage){notice("Mode fondateur confirmé pour "+user.email+". Les paramètres et formules sont modifiables.","ok");}else if(!user){notice("Aucune session ADDIBA active. Connecte-toi avec le compte fondateur. "+(authError?authError.message:"Les données restent consultables."),"");}else{const diagnostic="Compte connecté : "+(user.email||"adresse indisponible")+" · identifiant se terminant par "+String(user.id||"").slice(-8)+". Compte fondateur enregistré : adresse commençant par ki***@gmail.com. ";notice(diagnostic+(authError?"Erreur de session : "+authError.message:error?"Erreur de vérification du rôle : "+error.message:data===true?"Le rôle est reconnu mais la page doit être actualisée.":"Ce compte connecté ne correspond pas au profil fondateur enregistré. Déconnecte-toi puis reconnecte-toi avec le compte fondateur."),"");}return true;}
 function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
 async function loadCountries(){const [{data:countries,error:ce},{data:services,error:se},{data:availability,error:ae}]=await Promise.all([
  financeSupabase.from("finance_country_catalog").select("country_code,country_name,country_status").order("country_name"),
@@ -32,6 +50,10 @@ async function loadPlans(){const [{data:plans,error:pe},{data:features,error:fe}
  financeSupabase.from("finance_plan_catalog").select("plan_code,plan_name,plan_status,price_amount").order("plan_code"),
  financeSupabase.from("finance_plan_features").select("plan_code,feature_code,feature_name,enabled_by_default,feature_limit").order("plan_code")
 ]);if(pe||fe){$("plans").textContent=pe?.message||fe?.message;return;}const root=$("plans");root.replaceChildren();for(const p of plans){const card=node("article","item");card.append(node("h3","",p.plan_name));card.append(node("p","",planLabels[p.plan_status]||p.plan_status+" · Tarif non fixé"));const sel=node("select");sel.disabled=!canManage;for(const v of ["proposed","available","paused","retired"]){const o=node("option","",planLabels[v]);o.value=v;o.selected=p.plan_status===v;sel.append(o);}const label=node("label","","État de la formule");card.append(label,sel);const fs=features.filter(f=>f.plan_code===p.plan_code);for(const f of fs){const line=node("label","","");const cb=node("input");cb.type="checkbox";cb.checked=f.enabled_by_default;cb.disabled=!canManage;cb.style.width="auto";cb.style.marginRight="8px";line.append(cb,document.createTextNode(f.feature_name+(f.feature_limit!==null?" · limite "+f.feature_limit:"")));card.append(line);cb.addEventListener("change",async()=>{const {error}=await financeSupabase.from("finance_plan_features").update({enabled_by_default:cb.checked}).eq("plan_code",p.plan_code).eq("feature_code",f.feature_code);if(error){cb.checked=!cb.checked;notice("Droit non modifié : "+error.message,"error");}else notice("Fonctionnalité mise à jour : "+f.feature_name,"ok");});}
-const btn=node("button","",canManage?"Enregistrer la formule":"Lecture seule");btn.disabled=!canManage;btn.addEventListener("click",async()=>{btn.disabled=true;const {error}=await financeSupabase.from("finance_plan_catalog").update({plan_status:sel.value,price_amount:null,price_currency:null,billing_period:null,updated_at:new Date().toISOString()}).eq("plan_code",p.plan_code);btn.disabled=false;if(error){notice("Formule non modifiée : "+error.message,"error");return;}notice("Formule enregistrée : "+p.plan_name,"ok");});card.append(btn);root.append(card);}}
+const btn=node("button","",canManage?"Enregistrer la formule":"Lecture seule");btn.disabled=!canManage;btn.addEventListener("click",async()=>{btn.disabled=true;const {error}=await financeSupabase.from("finance_plan_catalog").update({plan_status:sel.value,updated_at:new Date().toISOString()}).eq("plan_code",p.plan_code);btn.disabled=false;if(error){notice("Formule non modifiée : "+error.message,"error");return;}notice("Formule enregistrée : "+p.plan_name,"ok");});card.append(btn);root.append(card);}}
 if(await founderCheck()){await Promise.all([loadCountries(),loadPlans()]);}
+} catch(error) {
+  const detail=error && error.message ? error.message : String(error);
+  showFatal("Erreur de chargement de la configuration ADDIBA FINANCE : "+detail+". Vérifie la connexion Internet, puis utilise « Réessayer ». Les protections d'accès restent actives.");
+}
 </script></body></html>
