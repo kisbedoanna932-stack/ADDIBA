@@ -9,6 +9,7 @@ on:
       - "capacitor.config.ts"
       - "scripts/build-mobile.mjs"
       - "src/**"
+      - "pages/**"
       - "*.html"
       - "*.css"
       - "*.js"
@@ -64,7 +65,7 @@ jobs:
 
           path = java_files[0]
           old = path.read_text()
-          match = re.search(r"^package\\s+[^;]+;", old, re.MULTILINE)
+          match = re.search(r"^package\s+[^;]+;", old, re.MULTILINE)
           if not match:
               raise SystemExit("Déclaration package introuvable dans MainActivity.java")
 
@@ -123,7 +124,9 @@ jobs:
           PY
 
       - name: Générer les icônes natives ADDIBA
-        run: npx capacitor-assets generate --android --iconBackgroundColor '#101f3c' --iconBackgroundColorDark '#101f3c' --splashBackgroundColor '#101f3c' --splashBackgroundColorDark '#101f3c'
+        run: |
+          test -s assets/logo.svg || { echo 'Logo source ADDIBA manquant : arrêt de la compilation.'; exit 1; }
+          npx capacitor-assets generate --android --assetPath assets --iconBackgroundColor '#101f3c' --iconBackgroundColorDark '#101f3c' --splashBackgroundColor '#101f3c' --splashBackgroundColorDark '#101f3c'
 
       - name: Synchroniser Capacitor
         run: npx cap sync android
