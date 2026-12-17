@@ -48,9 +48,7 @@ self.addEventListener("fetch", event => {
         const path = url.pathname.split("/finance/")[1];
         const page = path ? await caches.match("./" + path, { ignoreSearch: true }) : null;
         return page || await caches.match("./index.html") ||
-          new Response("ADDIBA FINANCE est hors connexion. Reconnectez-vous pour actualiser les informations.", {
-            status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
-          });
+          new Response(null, { status: 503 });
       }
     })());
     return;
@@ -70,9 +68,7 @@ self.addEventListener("fetch", event => {
         if (response && response.ok) caches.open(CACHE).then(cache => cache.put(request, response.clone()));
         return response;
       } catch {
-        return new Response("Ressource indisponible hors connexion.", {
-          status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
-        });
+        return new Response(null, { status: 503 });
       }
     })());
   }
