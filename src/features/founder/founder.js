@@ -13,7 +13,23 @@ async function init(){
  const {data:profile,error:pe}=await supabase.from("profils").select("id,nom_complet,role").eq("id",user.id).single();
  if(pe||profile?.role!=="fondateur"){await supabase.auth.signOut();location.replace("connexion.html");return;}
  founderId=user.id; $("#founder-name").textContent=profile.nom_complet||"Fondateur ADDIBA";
- bindNav(); bindPeopleForms({ founderId, say, fail }); await loadOverview();
+ bindNav(); await addFounderVaultShortcut(); bindPeopleForms({ founderId, say, fail }); await loadOverview();
+}
+async function addFounderVaultShortcut(){
+ const nav=$("#side-nav");
+ if(!nav)return;
+ try{
+  const {data:isOwner,error}=await supabase.rpc("addiba_founder_vault_is_owner");
+  if(error||isOwner!==true)return;
+  if(nav.querySelector('[data-founder-vault-link]'))return;
+  const link=document.createElement("a");
+  link.className="nav";
+  link.href="finance/founder-vault.html";
+  link.textContent="ADDIBA FOUNDER VAULT";
+  link.setAttribute("data-founder-vault-link","true");
+  link.setAttribute("aria-label","Ouvrir mon compartiment personnel sécurisé");
+  nav.append(link);
+ }catch(error){console.warn("ADDIBA · accès coffre non vérifié, raccourci masqué :",error);}
 }
 function bindNav(){
  const sidebar=document.querySelector(".sidebar");
