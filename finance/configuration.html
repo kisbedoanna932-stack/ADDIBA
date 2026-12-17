@@ -57,5 +57,6 @@ if(await founderCheck()){await Promise.all([loadCountries(),loadPlans()]);}
   showFatal("Erreur de chargement de la configuration ADDIBA FINANCE : "+detail+". Vérifie la connexion Internet, puis utilise « Réessayer ». Les protections d'accès restent actives.");
 }
 </script>
+<script src="./offline-status.js" defer></script>
 <script src="./back-to-addiba.js" defer></script>
 </body></html>

@@ -92,6 +92,7 @@ $("requestForm").addEventListener("submit", async event => {
 init().catch(error => show("authNotice", "Impossible de vérifier le compte ADDIBA : " + (error.message || "réessaie plus tard.")));
 </script>
 
+<script src="./offline-status.js" defer></script>
 <script src="./back-to-addiba.js" defer></script>
 </body>
 </html>
