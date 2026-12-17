@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101f3c">
+  <meta name="description" content="Espace privé ADDIBA FOUNDER VAULT.">
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./founder-vault.css">
+  <title>ADDIBA FOUNDER VAULT</title>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./index.html"><span class="wordmark">ADDI<span>BA</span></span><span class="service">FINANCE</span></a>
+    <a class="back" href="./espace.html">← Mon espace</a>
+  </header>
+
+  <main class="vault-wrap">
+    <div class="eyebrow">Compartiment privé de la fondatrice</div>
+    <h1>ADDIBA FOUNDER VAULT</h1>
+    <p class="vault-lead">Un espace personnel séparé des fonds de GROUPE ADDIBA, des entreprises et des clients.</p>
+
+    <section id="vaultGate" class="vault-panel" role="status" aria-live="polite">
+      <h2>Vérification de l'accès privé</h2>
+      <p id="vaultGateMessage">Vérification de ta session et de l'autorisation du coffre…</p>
+      <a class="vault-link" href="./connexion.html">Connexion ADDIBA</a>
+    </section>
+
+    <section id="vaultContent" hidden>
+      <div class="vault-warning">
+        <strong>Phase de préparation — aucun paiement réel n'est activé.</strong>
+        Aucun compte de réception, solde disponible, dépôt, retrait ou transfert n'est actuellement connecté à ce coffre. N'envoie pas d'argent à ADDIBA FINANCE.
+      </div>
+
+      <div class="vault-grid">
+        <article class="vault-card"><span>Solde confirmé</span><strong>Non disponible</strong><small>Aucun prestataire ni registre de fonds activé.</small></article>
+        <article class="vault-card"><span>Paiements en attente</span><strong>Non connecté</strong><small>Aucune notification de paiement n'est comptabilisée.</small></article>
+        <article class="vault-card"><span>Comptes de réception</span><strong>Non configurés</strong><small>Chaque destination devra être vérifiée au nom de la bénéficiaire.</small></article>
+        <article class="vault-card"><span>Retraits personnels</span><strong>Désactivés</strong><small>Aucune sortie d'argent ne peut être initiée ici.</small></article>
+      </div>
+
+      <section class="vault-panel">
+        <h2>Réception personnelle prévue</h2>
+        <p>Rémunérations, honoraires, remboursements justifiés, distributions légalement décidées et autres paiements dont tu es la bénéficiaire légitime.</p>
+        <p class="vault-muted">Les revenus du Groupe, les fonds des clients, les encaissements commerciaux et les fonds des entreprises restent séparés. Aucun transfert automatique vers ce compartiment n'est prévu.</p>
+      </section>
+
+      <section class="vault-panel">
+        <h2>Connectivité mondiale envisagée</h2>
+        <div class="vault-tags">
+          <span>Mobile Money</span><span>Banques</span><span>Cartes</span><span>Virements internationaux</span>
+          <span>Portefeuilles électroniques</span><span>Paiements instantanés</span><span>QR et liens de paiement</span>
+        </div>
+        <p class="vault-muted">Ces familles de moyens de paiement sont une feuille de route, pas une disponibilité actuelle. Chaque pays et prestataire nécessitera contrat, conformité, autorisation applicable et tests.</p>
+      </section>
+
+      <section class="vault-panel">
+        <h2>Protection du coffre</h2>
+        <ul>
+          <li>Accès fondé sur un identifiant de compte unique autorisé côté serveur.</li>
+          <li>Fonds personnels strictement séparés des fonds du Groupe et des clients.</li>
+          <li>Destinations de retrait vérifiées avant toute future activation.</li>
+          <li>Traçabilité, rapprochement et prévention des doubles crédits requis.</li>
+          <li>Aucun secret, PIN, OTP ou numéro de carte complet ne doit être saisi dans cette page.</li>
+        </ul>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="./founder-vault.js"></script>
+</body>
+</html>
