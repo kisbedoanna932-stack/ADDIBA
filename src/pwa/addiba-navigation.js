@@ -7,7 +7,7 @@
     ["Nos marques", "index.html#marques"], ["Tous les domaines", "domaines.html"],
     ["ADDIBA FINANCE", "finance/index.html"], ["Assistant IA", "assistant-ia.html"],
     ["Notre mission", "mission.html"], ["Projets", "projets.html"],
-    ["Espace fondateur", "index.html#fondateur"], ["Espace entreprise", "connexion.html"],
+    ["Espace fondateur", "espace-fondateur.html"], ["Espace entreprise", "connexion.html"],
     ["Contact", "contact.html"], ["Inscrire mon entreprise", "inscription.html"]
   ];
 
