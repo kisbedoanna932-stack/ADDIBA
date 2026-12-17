@@ -74,7 +74,7 @@ Les projets Supabase présentent un décalage important entre l'historique des m
 - projet Finance distinct : 23 migrations appliquées ;
 - dépôt GitHub : seulement 3 fichiers dans `supabase/migrations/`.
 
-Ces chiffres doivent être revalidés au moment d'une future synchronisation. Le dépôt ne constitue donc pas encore un historique reproductible complet des deux bases. **Ne pas lancer `db push`, réinitialiser une base ou rejouer des migrations historiques à partir de cet état.**
+Les comptages et les noms ont été revérifiés directement le 17 décembre 2026 : ADDIBA possède 70 migrations appliquées (première version `20261126191356`, dernière `20261217012628`) ; le projet Finance distinct possède 23 migrations appliquées (première version `20261209093505`, dernière `20261212225937`). Le dépôt contient exactement trois fichiers SQL de migration : `20261129013500_founder_only_project_publication.sql`, `20261129120000_restrict_private_helper_access.sql` et `20261217020000_addiba_founder_vault_owner_gate.sql`. **Aucun des trois numéros de version du dépôt ne correspond à une migration appliquée dans l'un ou l'autre projet.** Il s'agit donc d'une divergence plus importante qu'un simple historique incomplet : les fichiers SQL présents ne peuvent pas être supposés être la source des migrations actuellement appliquées. **Ne pas lancer `db push`, réinitialiser une base ou rejouer ces fichiers historiques à partir de cet état.**
 
 Étapes nécessaires :
 1. exporter les schémas des deux projets sans données ni secrets ;
