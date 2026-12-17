@@ -87,7 +87,9 @@ async function start() {
   $("financeLoginLink").hidden = authenticated;
   if (!authenticated) { $("assistantAnalysis").hidden = true; return; }
   const { data: accounts, error: accountsError } = await financeSupabase.from("finance_accounts")
-    .select("id,owner_user_id,display_name,currency_code,status").order("created_at", { ascending: false });
+    .select("id,owner_user_id,display_name,currency_code,status")
+    .eq("owner_user_id", user.id)
+    .order("created_at", { ascending: false });
   if (accountsError) {
     $("assistantAnalysis").hidden = true;
     say("assistant", "La conversation reste disponible, mais je ne peux pas charger les comptes avec les autorisations actuelles.");
