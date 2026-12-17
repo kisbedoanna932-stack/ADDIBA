@@ -34,4 +34,6 @@ async function start(){
 }
 $("logout").addEventListener("click",async()=>{await financeSupabase.auth.signOut();location.href="./index.html";});
 start().catch(()=>{$("notice").textContent="Impossible de charger le profil pour le moment.";});
-</script></body></html>
+</script>
+<script src="./back-to-addiba.js" defer></script>
+</body></html>
