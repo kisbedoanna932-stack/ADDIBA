@@ -1,29 +1,5 @@
 (() => {
   const isNativeApp = Boolean(window.Capacitor?.isNativePlatform?.());
-  const announce = (message, offline = false) => {
-    let node = document.querySelector(".addiba-connectivity");
-    if (!node) {
-      node = document.createElement("div");
-      node.className = "addiba-connectivity";
-      node.setAttribute("role", "status");
-      node.setAttribute("aria-live", "polite");
-      document.body.appendChild(node);
-    }
-    node.textContent = message;
-    node.classList.toggle("is-offline", offline);
-    node.classList.add("is-visible");
-    clearTimeout(node._hideTimer);
-    if (!offline) node._hideTimer = setTimeout(() => node.classList.remove("is-visible"), 3200);
-  };
-
-  const updateConnection = () => {
-    if (navigator.onLine) announce("Connexion rétablie. Les données peuvent être actualisées.");
-    else announce("Mode hors connexion : les pages enregistrées restent consultables. Les données privées ne sont pas stockées hors ligne.", true);
-  };
-
-  window.addEventListener("online", updateConnection);
-  window.addEventListener("offline", updateConnection);
-
   if (!isNativeApp && "serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./service-worker.js", { scope: "./", updateViaCache: "none" })
@@ -33,7 +9,6 @@
             const worker = registration.installing;
             worker?.addEventListener("statechange", () => {
               if (worker.state === "installed" && navigator.serviceWorker.controller) {
-                announce("Une mise à jour ADDIBA est prête. Rechargez la page pour l’utiliser.");
               }
             });
           });
@@ -101,6 +76,5 @@
   window.addEventListener("appinstalled", () => {
     document.querySelector(".addiba-install")?.remove();
     document.querySelector(".zaamarket-install-button")?.remove();
-    announce("ADDIBA est installée sur cet appareil.");
   });
 })();
