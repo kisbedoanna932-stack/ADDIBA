@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v77";
+const CACHE_NAME = "addiba-shell-v78";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -108,7 +108,17 @@ const CORE_FILES = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_FILES))
+      .then(async (cache) => {
+        // Un fichier indisponible ne doit pas empêcher tout le cache hors ligne.
+        await Promise.allSettled(CORE_FILES.map(async (file) => {
+          try {
+            const response = await fetch(file, { cache: "reload" });
+            if (response.ok) await cache.put(file, response);
+          } catch (_) {
+            // La ressource sera retentée lors d'une prochaine visite connectée.
+          }
+        }));
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -139,7 +149,7 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       }).catch(async () => {
-        const cached = await caches.match(request);
+        const cached = await caches.match(request) || await caches.match(request, { ignoreSearch: true });
         return cached || await caches.match("./index.html") ||
           new Response("ADDIBA est temporairement hors connexion. Reconnectez-vous pour actualiser les informations.", {
             status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
@@ -158,7 +168,7 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       }).catch(async () => {
-        const cached = await caches.match(request);
+        const cached = await caches.match(request) || await caches.match(request, { ignoreSearch: true });
         return cached || new Response("Ressource indisponible hors connexion.", {
           status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
         });
