@@ -1,5 +1,22 @@
 (() => {
-  if (document.getElementById("addiba-return-link")) return;
+  const header = document.querySelector("header");
+  if (!header || document.getElementById("addiba-return-link")) return;
+
+  let nav = header.querySelector("nav");
+  if (!nav) {
+    nav = document.createElement("nav");
+    nav.setAttribute("aria-label", "Navigation principale");
+    Object.assign(nav.style, {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "flex-end",
+      flexWrap: "wrap",
+      gap: "12px",
+      marginLeft: "auto"
+    });
+    header.append(nav);
+  }
+
   const link = document.createElement("a");
   link.id = "addiba-return-link";
   link.href = "../index.html";
@@ -7,24 +24,19 @@
   link.setAttribute("aria-label", "Revenir à l'accueil principal ADDIBA");
   link.setAttribute("title", "Revenir à ADDIBA");
   Object.assign(link.style, {
-    position: "fixed",
-    left: "max(14px, env(safe-area-inset-left))",
-    bottom: "calc(14px + env(safe-area-inset-bottom))",
-    zIndex: "10000",
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    minHeight: "46px",
-    padding: "0 17px",
-    borderRadius: "999px",
-    background: "#101f3c",
-    color: "#ffffff",
-    border: "2px solid #20bd83",
-    boxShadow: "0 8px 24px rgba(8,23,47,.28)",
-    font: "800 14px/1 Inter, Arial, sans-serif",
+    minHeight: "38px",
+    padding: "7px 12px",
+    borderRadius: "8px",
+    background: "#20bd83",
+    color: "#08213a",
+    border: "1px solid #20bd83",
+    font: "800 12px/1.2 Inter, Arial, sans-serif",
     textDecoration: "none",
-    letterSpacing: ".1px",
+    whiteSpace: "nowrap",
     WebkitTapHighlightColor: "transparent"
   });
-  document.body.append(link);
+  nav.append(link);
 })();
