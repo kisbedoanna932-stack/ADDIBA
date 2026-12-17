@@ -5,7 +5,7 @@
 - Site annoncé : `https://kisbedoanna932-stack.github.io/ADDIBA/`.
 - Projet Supabase ADDIBA : `anvbmvrsvulcikkewzrz`.
 - Projet Supabase FINANCE séparé : `rmowhbhemspyrgyonwag`.
-- Dépôt ADDIBA FINANCE connu : `kisbedoannagracia-ops/ADDIBA-FINANCE`.
+- Le code Finance actuellement publié est intégré au dépôt de référence `kisbedoanna932-stack/ADDIBA`, sous `finance/`. Un ancien dépôt séparé `kisbedoannagracia-ops/ADDIBA-FINANCE` a été mentionné dans l'historique, mais ne doit pas être considéré comme la source de vérité du site courant sans nouvelle vérification.
 
 Les identifiants ci-dessus servent à distinguer les ressources. Ne pas fusionner les dépôts ou projets sur la seule base de leur nom.
 
