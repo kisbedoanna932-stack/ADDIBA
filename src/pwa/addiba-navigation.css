@@ -1011,3 +1011,44 @@ body.addiba-home-page #main-navigation a.nav-platform-finance:focus-visible{
     box-sizing: border-box !important;
   }
 }
+
+
+/* Transfert du réglage d’en-tête mobile réalisé sur ADDIBA : logo, nom et menu alignés. */
+@media (max-width: 1100px) {
+  body.addiba-home-page .addiba-global-header > .addiba-header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(max-content, 1fr) 44px !important;
+    grid-template-rows: 52px auto !important;
+    align-items: center !important;
+    column-gap: 18px !important;
+  }
+  body.addiba-home-page .addiba-global-header .logo {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+  }
+  body.addiba-home-page .addiba-global-header .logo > svg {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+  body.addiba-home-page .addiba-global-header .addiba-global-toggle {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: center !important;
+    align-self: center !important;
+    margin: 0 !important;
+  }
+  body.addiba-home-page .addiba-global-header nav.addiba-global-nav {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+  }
+}
