@@ -937,7 +937,7 @@ body.addiba-home-page #main-navigation a.nav-platform-finance:focus-visible{
 @media (max-width: 1100px) {
   body.addiba-home-page .addiba-global-header > .addiba-header-inner {
     display: grid !important;
-    grid-template-columns: minmax(max-content, 1fr) 44px !important;
+    grid-template-columns: minmax(max-content, 1fr) 44px 44px !important;
     grid-template-rows: 52px auto !important;
     align-items: center !important;
     justify-content: normal !important;
@@ -1052,3 +1052,38 @@ body.addiba-home-page #main-navigation a.nav-platform-finance:focus-visible{
     grid-row: 2 !important;
   }
 }
+
+
+/* Cloche de notifications : espacement et panneau de lecture sur l’accueil. */
+body.addiba-home-page .addiba-notification-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+body.addiba-home-page .addiba-notification-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 10px;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  cursor: pointer;
+}
+body.addiba-home-page .addiba-notification-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.addiba-notification-heading { font-weight: 800; color: #101f3c; margin-bottom: 8px; }
+.addiba-notification-empty { margin: 0; color: #647087; }
