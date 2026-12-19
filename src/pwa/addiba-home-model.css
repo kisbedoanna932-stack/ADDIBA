@@ -443,35 +443,3 @@ body.addiba-home-page > header > a.logo > span > span {
   white-space: nowrap !important;
 }
 
-
-/* Accueil mobile : Assistant IA et Installer ADDIBA alignés côte à côte en bas. */
-@media(max-width:760px){
-  body.addiba-home-page .addiba-phone-assistant{
-    position:fixed!important;
-    left:10px!important;
-    right:auto!important;
-    bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;
-    z-index:10019!important;
-    width:auto!important;
-    max-width:calc(100vw - 154px)!important;
-    min-height:40px!important;
-    margin:0!important;
-    padding:0 11px!important;
-    gap:7px!important;
-    border:1px solid #ccefe2!important;
-    border-radius:10px!important;
-    box-shadow:0 4px 12px rgba(16,31,60,.18)!important;
-  }
-  body.addiba-home-page .addiba-phone-assistant .assistant-bot{
-    width:26px!important;height:26px!important;flex:0 0 26px!important;
-    font-size:1.1rem!important;border-radius:8px!important;
-  }
-  body.addiba-home-page .addiba-phone-assistant>span:nth-child(2){
-    flex:0 1 auto!important;
-  }
-  body.addiba-home-page .addiba-phone-assistant>span:nth-child(2) small,
-  body.addiba-home-page .addiba-phone-assistant>strong{
-    display:none!important;
-  }
-  body.addiba-home-page .addiba-phone-assistant b{font-size:.72rem!important;white-space:nowrap!important}
-}
