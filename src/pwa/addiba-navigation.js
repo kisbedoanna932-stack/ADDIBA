@@ -53,7 +53,7 @@
 
   function loadStyle(path) {
     const versions = {
-      "addiba-navigation.css": "20261219-finance-menu-position-1",
+      "addiba-navigation.css": "20261219-transfer-header-polish-1",
       "addiba-mobile.css": "20261201-install-size-fix-4",
       "addiba-brand-polish.css": "20261202-home-menu-fit-2",
       "zaamarket-addiba-theme.css": "20261201-nav-1"
