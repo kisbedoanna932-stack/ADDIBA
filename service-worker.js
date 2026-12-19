@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v79";
+const CACHE_NAME = "addiba-shell-v80";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -56,7 +56,7 @@ const CORE_FILES = [
   "./src/pwa/addiba-mobile.css",
   "./src/pwa/addiba-home-model.css?v=20261219-complete-mobile-model-1",
   "./src/pwa/addiba-pwa.js",
-  "./src/pwa/addiba-navigation.css?v=20261202-home-original-menu-1",
+  "./src/pwa/addiba-navigation.css?v=20261219-wordmark-all-pages-1",
   "./src/pwa/addiba-navigation.js?v=20261202-home-original-menu-1",
   "./src/pwa/zaamarket-addiba-platform.css?v=20261201-menu-9",
   "./src/pwa/zaamarket-navigation.css?v=20261201-addiba-1",
