@@ -1,10 +1,10 @@
-const CACHE = "addiba-finance-shell-v19";
+const CACHE = "addiba-finance-shell-v20";
 const FILES = [
   "./", "./index.html", "./inscription.html", "./connexion.html", "./espace.html",
   "./profil.html", "./wallet.html", "./pay.html", "./cards.html", "./business.html",
   "./administration.html", "./securite.html", "./aide.html", "./assistant.html",
   "./configuration.html", "./connecteurs-mondiaux.html", "./founder-vault.html",
-  "./app.css", "./assistant.css", "./founder-vault.css", "./manifest.webmanifest",
+  "./app.css", "./assistant.css", "./mobile-app-model.css", "./finance-home.js", "./founder-vault.css", "./manifest.webmanifest",
   "./icon.svg", "./finance-client.js", "./assistant.js", "./founder-vault.js",
   "./back-to-addiba.js", "./offline-status.js", "./data/regions.js",
   "./data/account-types.js", "./data/account-rules.js", "../src/lib/supabase-config.js",
