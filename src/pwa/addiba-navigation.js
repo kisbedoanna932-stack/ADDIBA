@@ -4,8 +4,9 @@
   // Navigation d'origine de l'accueil ADDIBA : conserver les dix liens et leurs destinations.
   const GLOBAL = [
     ["Accueil", "index.html"], ["À propos", "a-propos.html"],
-    ["Nos marques", "index.html#marques"], ["Tous les domaines", "domaines.html"],
-    ["ADDIBA FINANCE", "finance/index.html"], ["Assistant IA", "assistant-ia.html"],
+    ["Nos marques", "index.html#marques"],
+    ["ADDIBA FINANCE", "https://kisbedoannagracia-ops.github.io/ADDIBA-FINANCE/"],
+    ["Tous les domaines", "domaines.html"], ["Assistant IA", "assistant-ia.html"],
     ["Notre mission", "mission.html"], ["Projets", "projets.html"],
     ["Espace fondateur", "espace-fondateur.html"], ["Espace entreprise", "connexion.html"],
     ["Contact", "contact.html"], ["Inscrire mon entreprise", "inscription.html"]
@@ -51,7 +52,7 @@
 
   function loadStyle(path) {
     const versions = {
-      "addiba-navigation.css": "20261219-home-header-alignment-1",
+      "addiba-navigation.css": "20261219-finance-menu-position-1",
       "addiba-mobile.css": "20261201-install-size-fix-4",
       "addiba-brand-polish.css": "20261202-home-menu-fit-2",
       "zaamarket-addiba-theme.css": "20261201-nav-1"
@@ -141,7 +142,12 @@
       nav.replaceChildren(...links.map(([label, href]) => {
         const link = document.createElement("a");
         link.href = href;
+        if (href.startsWith("https://")) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
         link.textContent = label;
+        if (label === "ADDIBA FINANCE") link.classList.add("nav-platform-finance");
         return link;
       }));
     }
