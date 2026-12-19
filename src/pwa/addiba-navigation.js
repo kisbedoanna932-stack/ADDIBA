@@ -6,7 +6,7 @@
     ["Accueil", "index.html"], ["À propos", "a-propos.html"],
     ["Nos marques", "index.html#marques"],
     ["Tous les domaines", "domaines.html"],
-    ["ADDIBA FINANCE", "https://kisbedoannagracia-ops.github.io/ADDIBA-FINANCE/"],
+    ["ADDIBA FINANCE", "finance/index.html"],
     ["Assistant IA", "assistant-ia.html"],
     ["Notre mission", "mission.html"], ["Projets", "projets.html"],
     ["Espace fondateur", "espace-fondateur.html"], ["Espace entreprise", "connexion.html"],
