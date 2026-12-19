@@ -193,13 +193,61 @@
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Ouvrir le menu");
 
+    // Centre de notifications de l’accueil : bouton et panneau accessibles.
+    let notification = header.querySelector(".addiba-notification-wrap");
+    if (notification && notification.parentElement !== container) container.insertBefore(notification, toggle);
+    if (notification) {
+      let bellButton = notification.querySelector(".addiba-notification-button");
+      let panel = notification.querySelector(".addiba-notification-panel");
+      if (!bellButton || !panel) throw new Error("Éléments du centre de notifications manquants.");
+      panel.hidden = true;
+      panel.innerHTML = '<div class="addiba-notification-heading">Notifications</div><p class="addiba-notification-empty">Aucune notification pour le moment.</p>';
+      panel.style.cssText = "position:fixed;display:none;top:76px;right:12px;z-index:2147483647;width:min(320px,calc(100vw - 32px));min-height:64px;padding:16px 18px;box-sizing:border-box;border:1px solid #dfe6ef;border-radius:12px;background:#fff;color:#17233b;box-shadow:0 14px 36px rgba(0,0,0,.22);font:500 14px/1.5 Inter,Arial,sans-serif;text-align:left;pointer-events:auto";
+      if (panel.parentElement !== document.body) document.body.append(panel);
+      const closeNotifications = () => {
+        panel.hidden = true;
+        panel.style.setProperty("display", "none", "important");
+        panel.style.setProperty("visibility", "hidden", "important");
+        panel.style.setProperty("opacity", "0", "important");
+        bellButton.setAttribute("aria-expanded", "false");
+      };
+      const openNotifications = () => {
+        panel.hidden = false;
+        panel.style.setProperty("display", "block", "important");
+        panel.style.setProperty("visibility", "visible", "important");
+        panel.style.setProperty("opacity", "1", "important");
+        panel.style.setProperty("pointer-events", "auto", "important");
+        panel.style.setProperty("z-index", "2147483647", "important");
+        bellButton.setAttribute("aria-expanded", "true");
+      };
+      bellButton.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (bellButton.getAttribute("aria-expanded") === "true") closeNotifications();
+        else openNotifications();
+      }, true);
+      document.addEventListener("click", event => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (target && (bellButton.contains(target) || panel.contains(target))) return;
+        closeNotifications();
+      }, true);
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeNotifications();
+      });
+      notification.style.setProperty("position", "relative", "important");
+      notification.style.setProperty("z-index", "1002", "important");
+      bellButton.style.setProperty("position", "relative", "important");
+      bellButton.style.setProperty("z-index", "1002", "important");
+    }
+
+
     // Accueil mobile : conserver le pictogramme et le mot ADDIBA côte à côte,
     // puis aligner le bouton du menu sur la même ligne.
     if (brand === null && document.body.classList.contains("addiba-home-page")) {
       const mark = logo.querySelector(":scope > svg");
       const word = logo.querySelector(":scope > span");
       container.style.setProperty("display", "grid", "important");
-      container.style.setProperty("grid-template-columns", "minmax(max-content, 1fr) 44px", "important");
+      container.style.setProperty("grid-template-columns", "minmax(max-content, 1fr) 44px 44px", "important");
       container.style.setProperty("grid-template-rows", "52px auto", "important");
       container.style.setProperty("align-items", "center", "important");
       container.style.setProperty("column-gap", "18px", "important");
@@ -240,7 +288,16 @@
         word.style.setProperty("top", "4px", "important");
         word.style.setProperty("margin", "0", "important");
       }
-      toggle.style.setProperty("grid-column", "2", "important");
+      if (notification) {
+        notification.style.setProperty("grid-column", "2", "important");
+        notification.style.setProperty("grid-row", "1", "important");
+        notification.style.setProperty("width", "44px", "important");
+        notification.style.setProperty("height", "44px", "important");
+        notification.style.setProperty("align-self", "center", "important");
+        notification.style.setProperty("justify-self", "center", "important");
+        notification.style.setProperty("margin", "0", "important");
+      }
+      toggle.style.setProperty("grid-column", notification ? "3" : "2", "important");
       toggle.style.setProperty("grid-row", "1", "important");
       toggle.style.setProperty("align-self", "center", "important");
       toggle.style.setProperty("justify-self", "center", "important");
