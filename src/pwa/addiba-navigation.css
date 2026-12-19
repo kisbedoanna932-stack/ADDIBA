@@ -883,3 +883,21 @@ body.addiba-menu-open .zaamarket-install-button {
     pointer-events:auto!important;
   }
 }
+
+
+/* ADDIBA FINANCE — plateforme distincte, immédiatement après « Nos marques ». */
+body.addiba-home-page #main-navigation a.nav-platform-finance{
+  margin-top:6px!important;
+  padding-top:12px!important;
+  border-top:1px solid rgba(255,255,255,.22)!important;
+  color:#20bd83!important;
+  -webkit-text-fill-color:#20bd83!important;
+  font-weight:900!important;
+  letter-spacing:.01em!important;
+}
+body.addiba-home-page #main-navigation a.nav-platform-finance:hover,
+body.addiba-home-page #main-navigation a.nav-platform-finance:focus-visible{
+  background:rgba(32,189,131,.12)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
