@@ -5,8 +5,9 @@
   const GLOBAL = [
     ["Accueil", "index.html"], ["À propos", "a-propos.html"],
     ["Nos marques", "index.html#marques"],
+    ["Tous les domaines", "domaines.html"],
     ["ADDIBA FINANCE", "https://kisbedoannagracia-ops.github.io/ADDIBA-FINANCE/"],
-    ["Tous les domaines", "domaines.html"], ["Assistant IA", "assistant-ia.html"],
+    ["Assistant IA", "assistant-ia.html"],
     ["Notre mission", "mission.html"], ["Projets", "projets.html"],
     ["Espace fondateur", "espace-fondateur.html"], ["Espace entreprise", "connexion.html"],
     ["Contact", "contact.html"], ["Inscrire mon entreprise", "inscription.html"]
