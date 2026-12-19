@@ -53,7 +53,7 @@
 
   function loadStyle(path) {
     const versions = {
-      "addiba-navigation.css": "20261219-transfer-header-polish-1",
+      "addiba-navigation.css": "20261219-transfer-full-header-work-2",
       "addiba-mobile.css": "20261201-install-size-fix-4",
       "addiba-brand-polish.css": "20261202-home-menu-fit-2",
       "zaamarket-addiba-theme.css": "20261201-nav-1"
@@ -192,6 +192,68 @@
     toggle.setAttribute("aria-controls", nav.id);
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Ouvrir le menu");
+
+    // Accueil mobile : conserver le pictogramme et le mot ADDIBA côte à côte,
+    // puis aligner le bouton du menu sur la même ligne.
+    if (brand === null && document.body.classList.contains("addiba-home-page")) {
+      const mark = logo.querySelector(":scope > svg");
+      const word = logo.querySelector(":scope > span");
+      container.style.setProperty("display", "grid", "important");
+      container.style.setProperty("grid-template-columns", "minmax(max-content, 1fr) 44px", "important");
+      container.style.setProperty("grid-template-rows", "52px auto", "important");
+      container.style.setProperty("align-items", "center", "important");
+      container.style.setProperty("column-gap", "18px", "important");
+
+      logo.style.setProperty("display", "flex", "important");
+      logo.style.setProperty("flex-direction", "row", "important");
+      logo.style.setProperty("flex-wrap", "nowrap", "important");
+      logo.style.setProperty("align-items", "center", "important");
+      logo.style.setProperty("justify-content", "flex-start", "important");
+      logo.style.setProperty("gap", "8px", "important");
+      logo.style.setProperty("grid-column", "1", "important");
+      logo.style.setProperty("grid-row", "1", "important");
+      logo.style.setProperty("width", "max-content", "important");
+      logo.style.setProperty("min-width", "max-content", "important");
+      logo.style.setProperty("max-width", "none", "important");
+      logo.style.setProperty("flex-shrink", "0", "important");
+      logo.style.setProperty("font-size", "20px", "important");
+      logo.style.setProperty("line-height", "1", "important");
+      logo.style.setProperty("white-space", "nowrap", "important");
+      logo.style.setProperty("overflow", "visible", "important");
+
+      if (mark) {
+        mark.style.setProperty("display", "block", "important");
+        mark.style.setProperty("flex", "0 0 40px", "important");
+        mark.style.setProperty("width", "40px", "important");
+        mark.style.setProperty("height", "40px", "important");
+        mark.style.setProperty("margin", "0", "important");
+        mark.style.setProperty("align-self", "center", "important");
+      }
+      if (word) {
+        word.textContent = "ADDIBA";
+        word.style.setProperty("display", "inline-block", "important");
+        word.style.setProperty("width", "auto", "important");
+        word.style.setProperty("white-space", "nowrap", "important");
+        word.style.setProperty("line-height", "1", "important");
+        word.style.setProperty("align-self", "center", "important");
+        word.style.setProperty("position", "relative", "important");
+        word.style.setProperty("top", "4px", "important");
+        word.style.setProperty("margin", "0", "important");
+      }
+      toggle.style.setProperty("grid-column", "2", "important");
+      toggle.style.setProperty("grid-row", "1", "important");
+      toggle.style.setProperty("align-self", "center", "important");
+      toggle.style.setProperty("justify-self", "center", "important");
+      toggle.style.setProperty("width", "44px", "important");
+      toggle.style.setProperty("min-width", "44px", "important");
+      toggle.style.setProperty("height", "44px", "important");
+      toggle.style.setProperty("min-height", "44px", "important");
+      toggle.style.setProperty("margin", "0", "important");
+      toggle.style.setProperty("transform", "none", "important");
+      nav.style.setProperty("grid-column", "1 / -1", "important");
+      nav.style.setProperty("grid-row", "2", "important");
+    }
+
 
     const close = (restoreFocus = false) => {
       nav.classList.remove("is-open", "open");
