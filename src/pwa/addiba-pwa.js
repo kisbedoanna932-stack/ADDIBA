@@ -35,7 +35,7 @@
     button.setAttribute("aria-label", "Installer ADDIBA");
     // Bouton flottant commun : taille lisible et position fixe en bas à droite.
     const floatingStyle = {
-      position: "fixed", right: "14px", bottom: "14px", left: "auto", top: "auto",
+      position: "fixed", right: "10px", bottom: window.matchMedia("(max-width: 760px)").matches ? "calc(68px + env(safe-area-inset-bottom, 0px))" : "14px", left: "auto", top: "auto",
       "z-index": "10020", display: "inline-flex", "align-items": "center",
       "justify-content": "center", width: "auto", "min-width": "0",
       height: "34px", "min-height": "34px", "max-width": "calc(100vw - 24px)",
