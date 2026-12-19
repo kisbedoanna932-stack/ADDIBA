@@ -901,3 +901,113 @@ body.addiba-home-page #main-navigation a.nav-platform-finance:focus-visible{
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
+
+
+/* Transfert des ajustements d'en-tête du 19 décembre : wordmark complet et alignement mobile. */
+.addiba-global-header .logo,
+.addiba-global-header .addiba-global-logo {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex: 0 0 auto !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  line-height: 1.1 !important;
+}
+.addiba-global-header .logo > span,
+.addiba-global-header .addiba-global-logo > span {
+  display: inline !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
+.addiba-global-header .logo > span span,
+.addiba-global-header .addiba-global-logo > span span {
+  display: inline !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 1100px) {
+  body.addiba-home-page .addiba-global-header > .addiba-header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(max-content, 1fr) 44px !important;
+    grid-template-rows: 52px auto !important;
+    align-items: center !important;
+    justify-content: normal !important;
+    column-gap: 18px !important;
+    row-gap: 0 !important;
+    width: 100% !important;
+    min-height: 68px !important;
+    padding: 10px 4% !important;
+    box-sizing: border-box !important;
+  }
+  body.addiba-home-page .addiba-global-header .logo {
+    display: grid !important;
+    grid-template-columns: 40px max-content !important;
+    grid-template-rows: 40px !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-items: center !important;
+    justify-content: start !important;
+    column-gap: 8px !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+    letter-spacing: .02em !important;
+  }
+  body.addiba-home-page .addiba-global-header .logo > svg {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+    align-self: center !important;
+  }
+  body.addiba-home-page .addiba-global-header .logo > span {
+    display: inline-block !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: max-content !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+    position: relative !important;
+    top: 4px !important;
+  }
+  body.addiba-home-page .addiba-global-header .logo > span span {
+    display: inline !important;
+    white-space: nowrap !important;
+  }
+  body.addiba-home-page .addiba-global-header .addiba-global-toggle {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: center !important;
+    align-self: center !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    position: static !important;
+    transform: none !important;
+  }
+  body.addiba-home-page .addiba-global-header nav.addiba-global-nav {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
