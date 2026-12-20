@@ -59,7 +59,7 @@ $("profile-form").addEventListener("submit",async(event)=>{
     currentUser={...currentUser,user_metadata:meta};currentProfile={...currentProfile,nom_complet:fullName};
     $("display-name").textContent=fullName;renderAvatar(fullName,meta.avatar_url);showNotice("Votre profil a été mis à jour.", "success");
   }catch(error){console.error(error);showNotice(error.message||"Impossible d’enregistrer le profil. Réessayez.");}
-  finally{button.disabled=false;button.textContent="Enregistrer mon profil";}
+  finally{button.disabled=false;button.textContent="Enregistrer les modifications";}
 });
 $("password-form").addEventListener("submit",async(event)=>{
   event.preventDefault();const button=event.currentTarget.querySelector("button[type=submit]");const password=$("new-password").value;const confirm=$("confirm-password").value;
