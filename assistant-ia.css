@@ -35,3 +35,8 @@ body{margin:0;min-height:100vh;background:#f5f7fb}
 @keyframes addibaTyping{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
 @media(max-width:560px){.ai-header{height:62px;padding:0 16px}.ai-intro{padding:38px 20px 42px}.ai-intro p{font-size:14px}.conversation{height:46vh;min-height:230px;padding:14px}.composer{padding:10px}.composer button{padding:0 12px}.composer button span{display:none}.privacy{padding:0 13px 14px}.bubble{max-width:94%}}
 @media(prefers-reduced-motion:reduce){.bubble.typing{animation:none;opacity:.8}}
+/* Suggestions de questions pour l'assistant généraliste */
+.prompt-suggestions{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+.prompt-suggestions button{border:1px solid #dce5ef;background:#f5f8fb;color:#183252;border-radius:999px;padding:8px 12px;font:600 12px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.prompt-suggestions button:hover{border-color:#20bd83;background:#eafaf4}
+.prompt-suggestions button:focus-visible{outline:3px solid rgba(32,189,131,.25);outline-offset:2px}
