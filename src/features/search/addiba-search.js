@@ -16,11 +16,10 @@
   })[c]);
   let domainItemsPromise;
   const localItems = async () => {
-    const currentPage = [...document.querySelectorAll("a[href]")].map((a) => {
-      const title = (a.innerText || a.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ");
+    const currentPage = [...document.querySelectorAll(".addiba-phone-dashboard a[href], .addiba-home-page main a[href]")].map((a) => {
+      const title = (a.querySelector("strong, b, h2, h3")?.textContent || a.getAttribute("aria-label") || a.innerText || "").trim().replace(/\\s+/g, " ");
       const url = a.getAttribute("href");
-      const context = a.closest("article, .brand-card, .app-launch-card, .portal-card, section");
-      const description = context?.querySelector("p, small")?.textContent?.trim() || "";
+      const description = (a.querySelector("small")?.textContent || a.querySelector("p")?.textContent || "").trim().replace(/\\s+/g, " ");
       return { title, url, description };
     }).filter((x) => x.title && x.url && !x.url.startsWith("#") && !/^javascript:/i.test(x.url));
     if (!domainItemsPromise) domainItemsPromise = fetch("./domaines.html")
@@ -44,13 +43,17 @@
     });
   };
   const localSearch = async (q) => {
-    const words = q.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(Boolean);
+    const stopWords = new Set(["de","du","des","la","le","les","un","une","et","a","au","aux","pour","en","sur","dans","avec","the","of","to"]);
+    const words = q.toLocaleLowerCase("fr").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").split(/\\s+/).filter((word) => word.length > 1 && !stopWords.has(word));
+    if (!words.length) return [];
     const items = await localItems();
     return items.map((item) => {
-      const hay = (item.title + " " + item.description + " " + item.url).toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      const score = words.reduce((n, word) => n + (hay.includes(word) ? 1 : 0), 0);
-      return { ...item, score };
-    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 8);
+      const hay = (item.title + " " + item.description).toLocaleLowerCase("fr").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+      const matched = words.filter((word) => hay.includes(word)).length;
+      return { ...item, score: matched };
+    }).filter((x) => x.score === words.length)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5);
   };
   const show = (html) => { panel.innerHTML = html; panel.hidden = !html; };
   let timer = 0;
@@ -86,13 +89,25 @@
         }
         const publisher = x.source ? escapeHTML(x.source) : escapeHTML(host);
         const cleanSnippet = (value) => {
-          const text = String(value || "")
+          let text = String(value || "")
+            .replace(/<[^>]*>/g, " ")
             .replace(/&nbsp;|&#160;/gi, " ")
             .replace(/&amp;/gi, "&").replace(/&quot;/gi, '"')
             .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
-            .replace(/^#{1,6}\s*/gm, "").replace(/^\s*[-*]\s+/gm, "")
-            .replace(/\s+/g, " ").trim();
-          return text.length > 260 ? text.slice(0, 257).replace(/\s+\S*$/, "") + "…" : text;
+            .replace(/^\\s*#{1,6}\\s*/gm, "")
+            .replace(/\\*\\*(.*?)\\*\\*/g, "$1")
+            .replace(/__(.*?)__/g, "$1")
+            .replace(/\\*(.*?)\\*/g, "$1")
+            .replace(/_(.*?)_/g, "$1")
+            .replace(/!?\\[([^\\]]+)\\]\\([^)]*\\)/g, "$1")
+            .replace(/^\\s*(?:[-*+•]|\\d+[.)])\\s+/gm, "")
+            .replace(/^[#>\\s]+/, "")
+            .replace(/\\s+/g, " ").trim();
+          const title = String(x.title || "").trim();
+          if (title && text.toLocaleLowerCase("fr").startsWith(title.toLocaleLowerCase("fr"))) {
+            text = text.slice(title.length).replace(/^\\s*[-:|]+\\s*/, "");
+          }
+          return text.length > 175 ? text.slice(0, 172).replace(/\\s+\\S*$/, "") + "…" : text;
         };
         const shortSnippet = cleanSnippet(x.snippet);
         const snippet = shortSnippet ? '<span>' + escapeHTML(shortSnippet) + '</span>' : "";
