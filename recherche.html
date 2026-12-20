@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c">
+<title>Recherche | ADDIBA</title>
+<meta name="description" content="Recherchez des services, entreprises, marques et informations sur le Web depuis ADDIBA.">
+<link rel="stylesheet" href="./src/pwa/addiba-mobile.css?v=20261201-install-size-4">
+<link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261219-wordmark-all-pages-2">
+<style>
+:root{--navy:#101f3c;--green:#20bd83;--paper:#f5f7fb;--muted:#68758b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#17243c;font:16px/1.55 Inter,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:16px max(20px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:23px;font-weight:900;letter-spacing:1px;color:#fff;text-decoration:none}.brand span{color:var(--green)}
+.back{color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:42px 20px 80px}
+.eyebrow{color:#0b9466;font-size:12px;letter-spacing:1.8px;font-weight:900}
+h1{color:var(--navy);font-size:clamp(30px,5vw,42px);line-height:1.15;margin:8px 0}
+.intro{color:var(--muted);margin:0 0 24px}
+.searchbox{display:flex;gap:10px;background:#fff;border:1px solid #dce4ee;border-radius:15px;padding:8px;box-shadow:0 8px 28px #101f3c0d}
+.searchbox input{flex:1;min-width:0;border:0;outline:0;padding:10px 12px;font-size:16px;color:var(--navy);background:transparent}
+.searchbox button{border:0;border-radius:10px;background:var(--green);color:#082a20;font-weight:900;padding:0 22px;cursor:pointer}
+.tabs{display:flex;gap:9px;margin:20px 0;flex-wrap:wrap}.tab{border:1px solid #dce4ee;background:#fff;color:#33435d;border-radius:30px;padding:8px 16px;font-weight:750}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.status{color:var(--muted);font-size:14px;margin:18px 0}
+.results{display:grid;gap:13px}.result{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:17px 19px;box-shadow:0 5px 18px #101f3c08}
+.result a{color:#145caa;font-size:18px;font-weight:800;text-decoration:none;overflow-wrap:anywhere}.result a:hover{text-decoration:underline}
+.result .url{color:#087a56;font-size:12px;margin:5px 0;overflow-wrap:anywhere}.result p{color:#59677d;margin:7px 0 0;font-size:14px}
+.empty{background:#fff;border:1px dashed #cbd5e1;border-radius:14px;padding:26px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:#758197;font-size:12px;padding:22px}
+@media(max-width:560px){main{padding:30px 15px 60px}.searchbox{gap:4px}.searchbox button{padding:0 15px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./index.html">ADDI<span>BA</span></a><a class="back" href="./index.html">← Retour à ADDIBA</a></header>
+<main>
+  <span class="eyebrow">RECHERCHE UNIVERSELLE</span>
+  <h1>Que recherchez-vous&nbsp;?</h1>
+  <p class="intro">Explorez les services, les marques, les entreprises et les informations disponibles sur le Web, sans vous limiter aux domaines ADDIBA.</p>
+  <form id="search-form" class="searchbox">
+    <input id="query" type="search" name="q" placeholder="Rechercher un service, une entreprise, une idée..." aria-label="Votre recherche" minlength="2" maxlength="180" required>
+    <button type="submit">Rechercher</button>
+  </form>
+  <div class="tabs" aria-label="Type de résultats"><button class="tab active" type="button" aria-pressed="true">Tout le Web</button><button class="tab" type="button" disabled title="Les résultats internes seront ajoutés à une prochaine étape">ADDIBA</button></div>
+  <p id="status" class="status" role="status" aria-live="polite">Saisissez un mot ou une expression pour lancer votre recherche.</p>
+  <section id="results" class="results" aria-label="Résultats de recherche"></section>
+</main>
+<footer>© 2026 ADDIBA · Recherche Web intégrée</footer>
+<script>
+(() => {
+  const endpoint = "https://qbbmjdaagsaffvowpbek.supabase.co/functions/v1/addiba-web-search";
+  const form = document.getElementById("search-form");
+  const input = document.getElementById("query");
+  const status = document.getElementById("status");
+  const results = document.getElementById("results");
+  const params = new URLSearchParams(location.search);
+  const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const hostOf = (value) => { try { return new URL(value).hostname.replace(/^www\./,""); } catch { return ""; } };
+  async function search(q) {
+    input.value = q;
+    results.replaceChildren();
+    status.textContent = "Recherche sur le Web en cours…";
+    history.replaceState(null, "", "./recherche.html?q=" + encodeURIComponent(q));
+    try {
+      const response = await fetch(endpoint + "?q=" + encodeURIComponent(q), {headers:{"Accept":"application/json"}});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "La recherche a échoué.");
+      if (!Array.isArray(data.results) || !data.results.length) {
+        status.textContent = "Aucun résultat Web exploitable pour « " + q + " ». Essayez une autre formulation.";
+        return;
+      }
+      status.textContent = data.results.length + " résultats trouvés sur le Web pour « " + q + " » · Source : " + (data.source || "Web");
+      for (const item of data.results) {
+        const article = document.createElement("article");
+        article.className = "result";
+        const link = document.createElement("a");
+        link.href = item.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+        link.textContent = item.title || item.url;
+        const domain = document.createElement("div"); domain.className = "url"; domain.textContent = hostOf(item.url);
+        const snippet = document.createElement("p"); snippet.textContent = item.snippet || "Ouvrir cette page pour consulter les informations.";
+        article.append(link, domain, snippet); results.append(article);
+      }
+    } catch (error) {
+      status.textContent = error.message || "Impossible de joindre le moteur de recherche. Réessayez.";
+    }
+  }
+  form.addEventListener("submit", event => { event.preventDefault(); const q=input.value.trim(); if(q.length>=2) search(q); });
+  const initial = params.get("q");
+  if (initial && initial.trim().length>=2) search(initial.trim());
+})();
+</script>
+</body>
+</html>
