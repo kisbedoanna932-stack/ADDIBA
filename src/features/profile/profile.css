@@ -1,5 +1,6 @@
 :root{--navy:#101f3c;--green:#20bd83;--ink:#17243c;--muted:#66738a;--line:#e4eaf2;--paper:#f5f7fb}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}
+.profile-header .brand{display:none!important}
 .profile-header{background:#0b1b35;color:#fff;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .profile-header .brand{font-size:25px;font-weight:900;letter-spacing:1px;color:#fff;text-decoration:none}.profile-header .brand span{color:var(--green)}
 .profile-header nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.profile-header nav a{color:#eaf0f8;text-decoration:none;font-size:13px;font-weight:700}.profile-header nav a[aria-current=page]{color:#79e2b8}
