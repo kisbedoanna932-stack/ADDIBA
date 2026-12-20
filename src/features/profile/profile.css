@@ -90,3 +90,10 @@ button:disabled{opacity:.65;cursor:wait}
  .profile-shell{width:calc(100% - 20px);padding-top:13px}
 }
 @media(prefers-reduced-motion:no-preference){.space-card,.shortcut-card{transition:background .16s,border-color .16s}}
+
+
+.personal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.profile-settings-link{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:1px solid #dce6e2;border-radius:11px;background:#f1fbf6;color:#16885e;text-decoration:none;transition:background .16s,border-color .16s,transform .16s}
+.profile-settings-link:hover{background:#e1f7ed;border-color:#20bd83}
+.profile-settings-link:focus-visible{outline:3px solid rgba(32,189,131,.3);outline-offset:2px}
+.profile-settings-link svg{display:block}
