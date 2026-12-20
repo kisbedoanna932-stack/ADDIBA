@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v91";
+const CACHE_NAME = "addiba-shell-v92";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -55,10 +55,10 @@ const CORE_FILES = [
   "./icons/addiba-512.png",
   "./src/pwa/addiba-mobile.css",
   "./src/pwa/addiba-home-model.css?v=20261219-complete-mobile-model-1",
-  "./src/features/search/addiba-search.js?v=20261220-search-readable-5",
+  "./src/features/search/addiba-search.js?v=20261220-search-complete-11",
   "./src/pwa/addiba-pwa.js?v=20261220-install-removed-1",
   "./src/pwa/addiba-navigation.css?v=20261219-wordmark-all-pages-2",
-  "./src/pwa/addiba-navigation.js?v=20261202-home-original-menu-1",
+  "./src/pwa/addiba-navigation.js?v=20261220-bell-opens-notifications-2",
   "./src/pwa/zaamarket-addiba-platform.css?v=20261201-menu-9",
   "./src/pwa/zaamarket-navigation.css?v=20261201-addiba-1",
   "./src/pwa/zaamarket-navigation.js?v=20261201-menu-top-row-2",
@@ -76,6 +76,8 @@ const CORE_FILES = [
   "./dashboard.html",
   "./espace-partenaires.html",
   "./messages.html",
+  "./notifications.html",
+  "./src/features/notifications/notifications.js",
   "./nos-projets.html",
   "./service-worker.js",
   "./src/features/alteva/client-account.js",
