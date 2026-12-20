@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f3c"><title>Recherche | ADDIBA</title><meta name="description" content="Rechercher des services, marques, projets et informations sur le Web depuis ADDIBA."><link rel="stylesheet" href="./src/pwa/addiba-search.css?v=20261220-1"></head>
+<body class="addiba-search-page">
+<header class="addiba-search-header"><a class="addiba-search-logo" href="./index.html" aria-label="ADDIBA, accueil">ADD I<span>BA</span></a><span style="color:#dce7f4;font-size:.8rem">Recherche intégrée</span></header>
+<main class="addiba-search-main">
+<h1>Recherche ADDIBA</h1><p class="addiba-search-intro">Recherchez des services, des marques, des projets et des informations sur le Web.</p>
+<form class="addiba-search-form" id="search-form" role="search"><input id="search-query" name="q" type="search" placeholder="Rechercher un service, une marque..." aria-label="Votre recherche" autocomplete="off" required><button type="submit">Rechercher</button></form>
+<div class="addiba-search-tabs" role="tablist" aria-label="Type de résultats"><button class="addiba-search-tab" type="button" role="tab" data-tab="all" aria-selected="true">Tout</button><button class="addiba-search-tab" type="button" role="tab" data-tab="addiba" aria-selected="false">ADDIBA</button><button class="addiba-search-tab" type="button" role="tab" data-tab="web" aria-selected="false">Web</button></div>
+<p class="addiba-search-status" id="search-status" aria-live="polite">Préparation des résultats…</p>
+<div id="search-error" aria-live="polite"></div><section id="addiba-results" class="addiba-search-results" aria-label="Résultats ADDIBA"></section><section id="web-results" class="addiba-search-results" aria-label="Résultats du Web"></section>
+<p class="addiba-search-footer">ADDIBA · Recherche intégrée au portail GROUPE ADDIBA</p>
+</main><script type="module" src="./src/features/search/results.js?v=20261220-1"></script></body></html>
