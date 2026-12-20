@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v92";
+const CACHE_NAME = "addiba-shell-v93";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -77,6 +77,8 @@ const CORE_FILES = [
   "./espace-partenaires.html",
   "./messages.html",
   "./notifications.html",
+  "./parametres-profil.html",
+  "./src/features/profile/profile.css?v=20261220-profile-settings-5",
   "./src/features/notifications/notifications.js",
   "./nos-projets.html",
   "./service-worker.js",
