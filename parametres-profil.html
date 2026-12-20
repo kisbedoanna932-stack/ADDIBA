@@ -55,7 +55,7 @@
   <section class="settings-section" aria-labelledby="preferences-title">
     <h2 id="preferences-title">Préférences</h2>
     <p>Réglez les préférences de cette page.</p>
-    <label class="settings-row"><span><strong>Langue</strong><small>Langue d'affichage de cette interface.</small></span><input id="pref-language" list="language-options" maxlength="100" placeholder="Rechercher une langue…" autocomplete="off"><datalist id="language-options"><option value="Français"></option></datalist></label>
+    <label class="settings-row"><span><strong>Langue</strong><small>Langue d'affichage de cette interface.</small></span><input id="pref-language" list="language-options" maxlength="100" aria-label="Rechercher et choisir une langue" placeholder="Rechercher une langue…" autocomplete="off"><datalist id="language-options"><option value="Français"></option></datalist></label>
     <label class="settings-row"><span><strong>Animations réduites</strong><small>Limiter les effets de transition sur cette page.</small></span><input type="checkbox" id="pref-motion"></label>
   </section>
   <section class="settings-section" aria-labelledby="privacy-title">
@@ -74,7 +74,7 @@
 import { supabase } from "./src/lib/supabase-client.js";
 const status=document.getElementById("settings-status");
 try{const {data:{user},error}=await supabase.auth.getUser();if(error)throw error;if(!user)location.href="./connexion.html?next=parametres-profil.html";}catch(e){console.warn("Vérification de session indisponible",e);if(!navigator.onLine)status.textContent="Connexion indisponible. Vérifiez votre réseau puis réessayez.";}
-const defaults={security:true,activity:true,news:false,motion:false,language:"fr"};
+const defaults={security:true,activity:true,news:false,motion:false,language:"Français"};
 const key="addiba_profile_preferences_v1";
 let saved={...defaults};
 try{const parsed=JSON.parse(localStorage.getItem(key)||"{}");saved={...defaults,...parsed};}catch(e){console.warn("Préférences locales illisibles",e);}
@@ -82,7 +82,7 @@ document.querySelectorAll("[data-pref]").forEach(el=>el.checked=Boolean(saved[el
 document.getElementById("pref-motion").checked=Boolean(saved.motion);
 const languageInput=document.getElementById("pref-language");
 fetch("./src/features/profile/languages.json").then(r=>r.json()).then(items=>{items.forEach(name=>{const option=document.createElement("option");option.value=name;document.getElementById("language-options").appendChild(option);});}).catch(()=>{});
-languageInput.value=saved.language||"Français";
+languageInput.value=(saved.language==="fr"||!saved.language)?"Français":saved.language;
 document.getElementById("save-settings").addEventListener("click",()=>{
  const next={security:true,activity:true,news:false,motion:document.getElementById("pref-motion").checked,language:document.getElementById("pref-language").value.trim()||"Français"};
  document.querySelectorAll("[data-pref]").forEach(el=>next[el.dataset.pref]=el.checked);
