@@ -17,7 +17,7 @@
   <section class="ai-intro">
     <span class="eyebrow">ASSISTANT INTELLIGENT ADDIBA</span>
     <h1>Comment pouvons-nous vous aider&nbsp;?</h1>
-    <p>Posez vos questions sur ADDIBA, ses services, ses marques, ses projets, l’entrepreneuriat et les solutions destinées aux particuliers et aux entreprises.</p>
+    <p>Posez vos questions sur tous les sujets : sciences, études, technologie, santé, économie, culture, langues, actualité, vie quotidienne… L’assistant connaît aussi le GROUPE ADDIBA et ses plateformes.</p>
   </section>
   <section class="chat-card" aria-label="Conversation avec l'assistant ADDIBA">
     <div class="chat-top">
@@ -25,12 +25,18 @@
       <div><strong>Assistant ADDIBA</strong><small><span class="status-dot"></span> Assistant IA sécurisé</small></div>
     </div>
     <div id="conversation" class="conversation" aria-live="polite" aria-relevant="additions">
-      <article class="bubble assistant">Bonjour ! Je suis l’assistant IA d’ADDIBA. Je peux vous présenter le Groupe, ses plateformes, ses services, ses marques et ses projets. Que souhaitez-vous savoir ?</article>
+      <article class="bubble assistant">Bonjour ! Je suis l’assistant IA d’ADDIBA. Je peux vous aider sur une grande variété de sujets : expliquer une notion, résoudre un exercice, faire un calcul, traduire un texte, rédiger un document, comprendre une actualité ou répondre à vos questions sur ADDIBA. Par quoi souhaitez-vous commencer ?</article>
     </div>
     <div id="notice" class="notice" role="status"></div>
+    <div class="prompt-suggestions" aria-label="Exemples de questions">
+      <button type="button" data-prompt="Explique-moi simplement l'intelligence artificielle.">Intelligence artificielle</button>
+      <button type="button" data-prompt="Aide-moi à résoudre un exercice de mathématiques étape par étape.">Mathématiques</button>
+      <button type="button" data-prompt="Résume cette actualité et indique tes sources.">Actualité</button>
+      <button type="button" data-prompt="Aide-moi à rédiger un document professionnel.">Rédaction</button>
+    </div>
     <form id="chat-form" class="composer">
       <label class="sr-only" for="message">Votre message</label>
-      <textarea id="message" name="message" rows="1" maxlength="4000" placeholder="Écrivez votre question…" required></textarea>
+      <textarea id="message" name="message" rows="1" maxlength="4000" placeholder="Posez librement votre question…" required></textarea>
       <button id="send" type="submit" aria-label="Envoyer le message"><span>Envoyer</span><b aria-hidden="true">➤</b></button>
     </form>
     <p class="privacy">Ne partagez jamais votre mot de passe, code PIN, code de validation ou clé API. L’assistant ne réalise aucun paiement ni transfert.</p>
