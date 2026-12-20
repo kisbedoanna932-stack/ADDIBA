@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c">
+<title>Notifications | ADDIBA</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/pwa/addiba-mobile.css?v=20261220-notifications-1">
+<link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261220-notifications-1">
+<style>
+:root{color-scheme:light;--navy:#101f3c;--green:#20bd83;--muted:#64748b;--line:#e5eaf1}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#17233b;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.notifications-header{background:var(--navy);color:#fff;padding:22px max(18px,calc((100% - 1040px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.notifications-header a{color:#fff;text-decoration:none;font-weight:750}.notifications-shell{max-width:1040px;margin:28px auto;padding:0 16px 48px}
+.notifications-title{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.notifications-title h1{margin:0 0 7px;font-size:clamp(25px,5vw,34px);color:var(--navy)}.notifications-title p{margin:0;color:var(--muted)}
+.notification-summary{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.summary-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:130px;flex:1}
+.summary-card span{display:block;color:var(--muted);font-size:13px}.summary-card strong{display:block;color:var(--navy);font-size:25px;margin-top:4px}
+.notification-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px 14px 0 0;padding:14px}
+.notification-filters{display:flex;gap:8px;flex-wrap:wrap}
+button,.filter-link{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:9px;padding:9px 13px;font:inherit;font-weight:650;cursor:pointer;text-decoration:none}
+button.primary{background:var(--green);border-color:var(--green);color:#062b20}button:disabled{opacity:.45;cursor:not-allowed}
+.filter-link[aria-pressed=true]{background:#e8f8f1;border-color:#a7e7cd;color:#08734b}
+#notifications-list{display:grid;gap:0}.notification-item{display:flex;gap:14px;align-items:flex-start;padding:18px;background:#fff;border:1px solid var(--line);border-top:0}
+.notification-item.unread{background:#f3fbf7;border-left:4px solid var(--green)}.notification-icon{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#e8f8f1;color:#08734b;display:grid;place-items:center;font-size:18px}
+.notification-body{min-width:0;flex:1}.notification-body h2{font-size:16px;margin:0 0 5px;color:var(--navy)}.notification-body p{margin:0;color:#475569;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.notification-meta{font-size:12px;color:var(--muted);margin-top:8px}
+.notification-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.notification-actions a{font-weight:650;color:#08734b;text-decoration:none}
+.notification-empty,.notification-error,.notification-loading{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:38px 18px;text-align:center;color:var(--muted)}
+.notification-empty strong{display:block;color:var(--navy);font-size:18px;margin-bottom:6px}
+.notice{margin:0 0 14px;padding:11px 14px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--navy)}.notice.error{border-color:#fecaca;color:#991b1b}
+@media(max-width:600px){.notifications-shell{margin:20px auto}.notification-item{padding:14px;gap:10px}.notification-toolbar{align-items:flex-start}.notification-actions button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header class="notifications-header"><a href="./index.html">ADDIBA</a><a href="./profil.html">Mon profil</a></header>
+<main class="notifications-shell">
+ <div class="notifications-title"><div><h1>Centre de notifications</h1><p>Retrouvez ici les informations et les mises à jour de votre compte ADDIBA.</p></div><a class="filter-link" href="./index.html">← Retour à ADDIBA</a></div>
+ <div id="notification-notice" class="notice" role="status" aria-live="polite" hidden></div>
+ <section class="notification-summary" aria-label="Résumé des notifications">
+  <div class="summary-card"><span>Total</span><strong id="notification-total">—</strong></div>
+  <div class="summary-card"><span>Non lues</span><strong id="notification-unread">—</strong></div>
+ </section>
+ <section aria-label="Liste des notifications">
+  <div class="notification-toolbar"><div class="notification-filters"><button class="filter-link" data-filter="all" aria-pressed="true">Toutes</button><button class="filter-link" data-filter="unread" aria-pressed="false">Non lues</button></div><button id="mark-all-read" class="primary" disabled>Tout marquer comme lu</button></div>
+  <div id="notifications-list"><div class="notification-loading">Chargement des notifications…</div></div>
+ </section>
+</main>
+<script type="module" src="./src/features/notifications/notifications.js?v=20261220-notifications-1"></script>
+</body>
+</html>
