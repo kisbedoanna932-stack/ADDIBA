@@ -72,17 +72,17 @@
   input.addEventListener("input", () => {
     const q = input.value.trim();
     clearTimeout(timer);
-    if (q.length < 2) { show(""); input.setAttribute("aria-expanded", "false"); return; }
-    renderSuggestions(q);
-    input.setAttribute("aria-expanded", "true");
     const id = ++requestId;
-    timer = window.setTimeout(async () => {
-      try {
-        const r = await fetch(endpoint + "?mode=suggest&q=" + encodeURIComponent(q));
-        const data = await r.json();
-        if (id === requestId && input.value.trim() === q) renderSuggestions(q, data.suggestions || []);
-      } catch (_) { /* les suggestions ADDIBA restent disponibles */ }
-    }, 280);
+    if (q.length < 2) {
+      show("");
+      input.setAttribute("aria-expanded", "false");
+      return;
+    }
+    show('<div class="addiba-search-panel-title addiba-web-title">Recherche sur Internet</div><p class="addiba-search-hint">Recherche en cours pour « ' + escapeHTML(q) + ' »…</p>');
+    input.setAttribute("aria-expanded", "true");
+    timer = window.setTimeout(() => {
+      if (id === requestId && input.value.trim() === q) renderResults(q);
+    }, 650);
   });
 
   const renderResults = async (q) => {
