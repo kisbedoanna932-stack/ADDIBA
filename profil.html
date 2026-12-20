@@ -66,8 +66,8 @@
       <section class="profile-panel" id="securite">
         <div class="panel-heading"><div><span class="eyebrow">PROTECTION DU COMPTE</span><h2>Sécurité</h2><p>Modifiez votre mot de passe et gardez votre compte sous contrôle.</p></div></div>
         <form id="password-form" class="profile-form">
-          <label>Nouveau mot de passe<input id="new-password" type="password" minlength="8" autocomplete="new-password" required placeholder="8 caractères minimum"></label>
-          <label>Confirmer le nouveau mot de passe<input id="confirm-password" type="password" minlength="8" autocomplete="new-password" required></label>
+          <label>Nouveau mot de passe<span class="password-field"><input id="new-password" type="password" minlength="8" autocomplete="new-password" required placeholder="8 caractères minimum"><button class="password-toggle" type="button" data-password-target="new-password" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button></span></label>
+          <label>Confirmer le nouveau mot de passe<span class="password-field"><input id="confirm-password" type="password" minlength="8" autocomplete="new-password" required><button class="password-toggle" type="button" data-password-target="confirm-password" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button></span></label>
           <button class="secondary-button" type="submit">Mettre à jour le mot de passe</button>
         </form>
         <div class="security-note"><strong>Conseil de sécurité</strong><p>Ne partagez jamais votre mot de passe ou vos codes de vérification. ADDIBA ne vous les demandera pas dans une conversation.</p></div>
