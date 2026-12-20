@@ -143,20 +143,33 @@
     }, 700);
   });
 
-  input.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.isComposing) {
-      event.preventDefault();
-      if (typeof form.requestSubmit === "function") form.requestSubmit();
-      else form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-    }
-  });
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
+  let lastSubmitValue = "";
+  let lastSubmitAt = 0;
+  const submitSearch = (event) => {
+    if (event) event.preventDefault();
     const q = input.value.trim();
     if (q.length < 2) { input.focus(); return; }
+    const now = Date.now();
+    if (q === lastSubmitValue && now - lastSubmitAt < 650) return;
+    lastSubmitValue = q;
+    lastSubmitAt = now;
     clearTimeout(timer);
     renderResults(q, ++requestId);
+  };
+  input.addEventListener("keydown", (event) => {
+    if ((event.key === "Enter" || event.keyCode === 13) && !event.isComposing && !event.shiftKey) {
+      event.preventDefault();
+      submitSearch(event);
+    }
   });
+  input.addEventListener("keyup", (event) => {
+    if ((event.key === "Enter" || event.keyCode === 13) && !event.isComposing && !event.shiftKey) {
+      event.preventDefault();
+      submitSearch(event);
+    }
+  });
+  input.addEventListener("search", submitSearch);
+  form.addEventListener("submit", submitSearch);
   panel.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-query]");
     if (!button) return;
