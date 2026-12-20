@@ -21,7 +21,9 @@ body{margin:0;background:var(--navy);color:#f5f7fb;font-family:Inter,Arial,sans-
 .identity-copy .role-chip{display:none}
 .identity-copy #account-status{display:inline-flex;background:#123e37;color:#69e1b2;border-radius:20px;padding:2px 8px;font-size:9px;font-weight:800}
 .identity-email{display:none}
-.identity-settings{color:#dce8f5;font-size:19px;text-align:center}
+.profile-settings-link{width:26px;height:30px;display:grid;place-items:center;color:#dce8f5;text-decoration:none;border:0;background:transparent;border-radius:6px}
+.profile-settings-link svg{display:block}
+.profile-settings-link:focus-visible{outline:2px solid #dce8f5;outline-offset:3px}
 .profile-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px}
 .shortcut-card{min-height:68px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;background:var(--card);border:1px solid var(--card-border);text-decoration:none;color:#fff}
 .shortcut-icon{width:24px;color:var(--mint);font-size:17px;text-align:center}
@@ -71,6 +73,7 @@ button:disabled{opacity:.65;cursor:wait}
  .identity-copy h1{font-size:20px}
  .identity-copy p{font-size:12px}
  .identity-copy #account-status{font-size:10px}
+ .profile-settings-link{width:30px;height:34px}
  .shortcut-card{min-height:78px;padding:13px 16px}
  .shortcut-card small{font-size:10px}.shortcut-card strong{font-size:14px}
  .personal-panel,.security-panel,.spaces-panel{padding:20px}
@@ -90,10 +93,3 @@ button:disabled{opacity:.65;cursor:wait}
  .profile-shell{width:calc(100% - 20px);padding-top:13px}
 }
 @media(prefers-reduced-motion:no-preference){.space-card,.shortcut-card{transition:background .16s,border-color .16s}}
-
-
-.personal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.profile-settings-link{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:1px solid #dfe5ec;border-radius:11px;background:#fff;color:#17243c;text-decoration:none;transition:background .16s,border-color .16s,transform .16s}
-.profile-settings-link:hover{background:#f5f7fb;border-color:#cbd5e1}
-.profile-settings-link:focus-visible{outline:3px solid rgba(32,189,131,.3);outline-offset:2px}
-.profile-settings-link svg{display:block}
