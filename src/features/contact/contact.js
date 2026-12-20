@@ -34,7 +34,7 @@ form?.addEventListener("submit", async (event) => {
   button.textContent = "Envoi en cours…";
 
   try {
-    const { error } = await supabase.from("contact_messages").insert({
+    const { error } = await supabase.from("messages_contact").insert({
       nom,
       email,
       sujet,
