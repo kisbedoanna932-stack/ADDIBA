@@ -27,11 +27,18 @@
       .then((html) => {
         if (!html) return [];
         const doc = new DOMParser().parseFromString(html, "text/html");
-        return [...doc.querySelectorAll(".grid .card")].map((card) => ({
-          title: card.querySelector("h2, h3")?.textContent?.trim() || "",
-          description: card.querySelector("p")?.textContent?.trim() || "",
-          url: card.querySelector("a[href]")?.getAttribute("href") || "./domaines.html"
-        })).filter((item) => item.title);
+        return [...doc.querySelectorAll(".grid .card")].map((card) => {
+          const link = card.querySelector("a[href]");
+          return {
+            title: card.querySelector("h2, h3")?.textContent?.trim() || "",
+            description: [
+              card.querySelector("p")?.textContent?.trim() || "",
+              card.querySelector(".status")?.textContent?.trim() || "",
+              link?.textContent?.trim() || ""
+            ].filter(Boolean).join(" "),
+            url: link?.getAttribute("href") || "./domaines.html"
+          };
+        }).filter((item) => item.title);
       }).catch(() => []);
     const merged = [...currentPage, ...await domainItemsPromise];
     const seen = new Set();
@@ -42,20 +49,48 @@
       return true;
     });
   };
+  const normalizeText = (value) => String(value || "")
+    .toLocaleLowerCase("fr")
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
   const localSearch = async (q) => {
-    const stopWords = new Set(["de","du","des","la","le","les","un","une","et","a","au","aux","pour","en","sur","dans","avec","the","of","to"]);
-    const words = q.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter((word) => word.length > 1 && !stopWords.has(word));
+    const stopWords = new Set(["de","du","des","la","le","les","un","une","et","a","au","aux","pour","en","sur","dans","avec","the","of","to","d","l"]);
+    const normalizedQuery = normalizeText(q);
+    const words = normalizedQuery.split(/\\s+/).filter((word) => word.length > 1 && !stopWords.has(word));
     if (!words.length) return [];
     const items = await localItems();
-    const phrase = q.toLocaleLowerCase("fr").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim();
+    const aliases = {
+      transport: ["mobilite", "deplacement", "bus", "taxi", "moto", "logistique", "turinex", "sotraco"],
+      mobilite: ["transport", "bus", "taxi", "moto", "turinex"],
+      taxi: ["transport", "mobilite", "turinex"],
+      bus: ["transport", "mobilite", "sotraco"],
+      livraison: ["transport", "logistique", "turinex"],
+      logistique: ["transport", "livraison", "turinex"],
+      commerce: ["marketplace", "vente", "zaamarket", "boutique"],
+      vente: ["commerce", "marketplace", "zaamarket"],
+      paiement: ["finance", "portefeuille", "transaction"],
+      banque: ["finance", "paiement", "portefeuille"],
+      entreprise: ["administration", "rh", "inscription", "equipe"],
+      securite: ["cybersecurite", "protection", "audit"],
+      ia: ["intelligence artificielle", "laboratoire", "assistant"],
+      education: ["formation", "apprentissage", "cours"]
+    };
+    const expandedWords = [...new Set(words.flatMap((word) => [word, ...(aliases[word] || []).map(normalizeText)]))];
     return items.map((item) => {
-      const hay = (item.title + " " + item.description).toLocaleLowerCase("fr").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+      const title = normalizeText(item.title);
+      const hay = normalizeText([item.title, item.description, item.url].join(" "));
       const matched = words.filter((word) => hay.includes(word)).length;
-      const exactPhrase = phrase.length > 3 && hay.includes(phrase);
-      return { ...item, score: matched + (exactPhrase ? words.length + 2 : 0), matched, exactPhrase };
-    }).filter((x) => x.matched > 0 && (x.matched === words.length || x.matched / words.length >= 0.34))
+      const aliasMatched = expandedWords.filter((word) => !words.includes(word) && word.length > 1 && hay.includes(word)).length;
+      const exactPhrase = normalizedQuery.length > 3 && hay.includes(normalizedQuery);
+      const titleMatched = words.filter((word) => title.includes(word)).length;
+      const score = matched * 5 + aliasMatched * 2 + titleMatched * 3 + (exactPhrase ? 8 : 0);
+      return { ...item, score, matched, aliasMatched, exactPhrase };
+    }).filter((item) => item.matched > 0 || item.aliasMatched > 0)
       .sort((a, b) => b.score - a.score || b.matched - a.matched)
-      .slice(0, 5);
+      .slice(0, 6);
   };
   const show = (html) => { panel.innerHTML = html; panel.hidden = !html; };
   let timer = 0;
@@ -70,7 +105,7 @@
 
   const localHTML = (local) => local.length ? local.map((x) =>
     '<a class="addiba-search-result" href="' + escapeHTML(x.url) + '"><strong>' + escapeHTML(x.title) + '</strong><span>' + escapeHTML(x.description || "Accéder à cette rubrique ADDIBA") + '</span><small>ADDIBA</small></a>'
-  ).join("") : '<p class="addiba-search-hint">Aucun résultat interne correspondant.</p>';
+  ).join("") : '<p class="addiba-search-hint">Aucune rubrique ADDIBA ne correspond directement à ces mots-clés.</p>';
 
   const renderResults = async (q, id = ++requestId) => {
     show('<div class="addiba-search-panel-title addiba-web-title">Résultats sur Internet</div><p class="addiba-search-hint">Recherche sur le Web en cours pour « ' + escapeHTML(q) + ' »…</p>');
