@@ -9,7 +9,7 @@
     ["ADDIBA FINANCE", "finance/index.html"],
     ["Assistant IA", "assistant-ia.html"],
     ["Notre mission", "mission.html"], ["Projets", "projets.html"],
-    ["Espace fondateur", "espace-fondateur.html"], ["Espace entreprise", "connexion.html"],
+    ["Espace fondateur", "espace-fondateur.html"], ["Espace entreprise", "connexion.html"], ["♙ Profil", "profil.html"],
     ["Contact", "contact.html"], ["Inscrire mon entreprise", "inscription.html"]
   ];
 
