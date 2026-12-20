@@ -19,3 +19,54 @@
 /* Contrôles de visibilité des mots de passe */
 .password-field{display:flex;align-items:stretch;gap:8px}.password-field input{min-width:0;flex:1}.password-toggle{flex:none;border:1px solid #dce4ee;border-radius:9px;background:#f5f7fb;color:#183153;padding:0 13px;font-size:12px;font-weight:800;cursor:pointer}.password-toggle:focus-visible{outline:3px solid rgba(32,189,131,.25);outline-offset:2px}
 @media(max-width:480px){.password-field{gap:6px}.password-toggle{padding:0 10px}.profile-heading p{font-size:14px}.profile-side{scrollbar-width:thin}.profile-side .side-link{font-size:12px;padding:10px}}
+
+
+/* Refonte visuelle professionnelle de l'espace Profil ADDIBA */
+body{background:#101f3c;color:#f5f7fb}
+.profile-header{background:#0b1b35;border-bottom:1px solid #29415f}
+.profile-header .brand{display:none!important}
+.profile-header nav a{color:#eaf0f8}
+.profile-header nav a[aria-current=page]{color:#55d6a5}
+.profile-shell{max-width:1120px;padding-top:34px}
+.profile-heading h1{color:#fff}
+.profile-heading p{color:#c5d4e7}
+.profile-heading .eyebrow,.panel-heading .eyebrow{color:#55d6a5}
+.secure-pill{background:#173f38;color:#7ce3b7}
+.profile-overview{gap:14px}
+.identity-card,.overview-stat{background:#1c3453;border:1px solid #34506f;box-shadow:none;color:#fff}
+.identity-copy h2,.overview-stat strong{color:#fff}
+.identity-copy p,.overview-stat span,.overview-stat small{color:#c5d4e7}
+.avatar{background:linear-gradient(145deg,#284665,#1c3453);border:1px solid #45617e}
+.role-chip{background:#173f38;color:#7ce3b7}
+.profile-side{background:#1c3453;border:1px solid #34506f;box-shadow:none}
+.side-link{color:#e4edf8}
+.side-link.active,.side-link:hover{background:#173f38;color:#7ce3b7}
+.logout-button{background:#263b59;border-color:#694d59;color:#ffc3bd}
+.profile-content{gap:16px}
+.profile-panel{background:#fff;border:0;border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.panel-heading h2{color:#101f3c}
+.panel-heading p{color:#66738a}
+.profile-form input,.profile-form textarea{border-radius:11px;min-height:46px}
+.profile-form textarea{min-height:112px}
+.primary-button{background:#20bd83;color:#082b20;min-height:46px}
+.secondary-button{background:#101f3c;min-height:46px}
+.space-card{background:#f7fafc;border-color:#e1e8f0;border-radius:14px;min-height:118px}
+.space-card>span{color:#15966b}
+.membership-box,.security-note{background:#f3f7fb}
+.profile-shell footer{color:#c5d4e7}
+@media(max-width:760px){
+ body{background:#101f3c}
+ .profile-shell{padding:24px 13px 42px}
+ .profile-heading{gap:12px}
+ .profile-heading h1{font-size:31px}
+ .profile-overview{grid-template-columns:1fr}
+ .identity-card,.overview-stat{border-radius:15px}
+ .profile-side{border-radius:14px;gap:3px;padding:8px}
+ .side-link{font-size:12px;padding:10px}
+ .logout-button{font-size:11px;padding:9px}
+ .profile-panel{padding:17px;border-radius:16px}
+ .profile-form label{font-size:13px}
+ .profile-form input,.profile-form textarea{font-size:16px}
+ .primary-button,.secondary-button{width:100%;justify-self:stretch}
+ .space-card{min-height:104px}
+}
