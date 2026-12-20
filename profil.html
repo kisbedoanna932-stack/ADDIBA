@@ -9,11 +9,12 @@
 <link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/pwa/addiba-mobile.css?v=20261220-profile-1">
 <link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261220-profile-1">
-<link rel="stylesheet" href="./src/features/profile/profile.css?v=20261220-profile-3">
+<link rel="stylesheet" href="./src/features/profile/profile.css?v=20261220-profile-4">
 </head>
 <body>
 <header class="profile-header">
   <a class="brand logo" href="./index.html">ADDIBA</a>
+  <span class="personal-space-label">ESPACE PERSONNEL</span>
   <nav aria-label="Navigation ADDIBA">
     <a href="./index.html">Accueil</a><a href="./assistant-ia.html">Assistant IA</a>
     <a href="./espace-fondateur.html">Espace fondateur</a><a href="./connexion.html">Espace entreprise</a>
@@ -21,60 +22,48 @@
   </nav>
 </header>
 <main class="profile-shell">
-  <section class="profile-heading">
-    <div><span class="eyebrow">MON COMPTE</span><h1>Profil</h1><p>Gérez votre identité et vos informations personnelles.</p></div>
-    <span class="secure-pill">Compte ADDIBA</span>
-  </section>
   <div id="profile-notice" class="profile-notice" role="status" aria-live="polite"></div>
-  <div class="profile-layout">
-    <aside class="profile-side" aria-label="Menu du profil">
-      <a class="side-link active" href="#identite">Identité</a>
-      <a class="side-link" href="#informations">Informations</a>
-      <a class="side-link" href="#protection">Protection</a>
-      <a class="side-link" href="#securite">Sécurité</a>
-      <button id="logout-button" class="logout-button" type="button">Se déconnecter</button>
-    </aside>
-    <div class="profile-content">
-      <section class="profile-panel identity-panel" id="identite">
-        <div class="identity-card">
-          <div class="avatar" id="avatar-initials">A</div>
-          <div class="identity-copy"><span class="eyebrow">IDENTITÉ ADDIBA</span><h2 id="display-name">Chargement…</h2><p id="display-email"></p><span id="role-chip" class="role-chip">Compte ADDIBA</span></div>
-          <div class="identity-status"><span>Statut du compte</span><strong id="account-status">Vérification…</strong></div>
-        </div>
-      </section>
-      <section class="profile-panel" id="informations">
-        <div class="panel-heading"><div><span class="eyebrow">VOS COORDONNÉES</span><h2>Informations personnelles</h2><p>Gérez les informations de votre compte.</p></div></div>
-        <form id="profile-form" class="profile-form">
-          <label>Nom complet<input id="full-name" name="fullName" maxlength="160" autocomplete="name" placeholder="Votre nom complet" required></label>
-          <label>Téléphone<input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+226 XX XX XX XX"></label>
-          <label>Pays<input id="country" name="country" maxlength="100" autocomplete="country-name" placeholder="Burkina Faso"></label>
-          <input id="email" type="email" hidden>
-          <div class="legacy-profile-fields" aria-hidden="true">
-            <input id="sector" name="sector"><textarea id="bio" name="bio"></textarea><input id="avatar-url" name="avatarUrl" type="url">
-          </div>
-          <button class="primary-button" type="submit">Enregistrer les modifications</button>
-        </form>
-      </section>
-      <section class="profile-panel" id="protection">
-        <div class="panel-heading"><div><span class="eyebrow">ÉCOSYSTÈME ADDIBA</span><h2>Mes espaces</h2><p>Accédez à vos espaces professionnels.</p></div></div>
-        <div class="space-grid">
-          <a class="space-card" href="./espace-fondateur.html"><span class="space-icon">⌂</span><strong>Espace fondateur</strong><small>Gestion et pilotage du Groupe ADDIBA</small></a>
-          <a class="space-card" href="./espace-entreprise.html"><span class="space-icon">▦</span><strong>Espace entreprise</strong><small>Vos activités et services professionnels</small></a>
-          <a class="space-card" href="./finance/index.html"><span class="space-icon">◈</span><strong>ADDIBA FINANCE</strong><small>Accéder à votre espace financier</small></a>
-        </div>
-        <div class="membership-box"><strong>Mes affiliations</strong><p id="membership-summary">Chargement de vos affiliations…</p></div>
-      </section>
-      <section class="profile-panel" id="securite">
-        <div class="panel-heading"><div><span class="eyebrow">PROTECTION DU COMPTE</span><h2>Sécurité</h2><p>Modifiez votre mot de passe pour protéger votre compte.</p></div></div>
-        <form id="password-form" class="profile-form">
-          <label>Nouveau mot de passe<span class="password-field"><input id="new-password" type="password" minlength="8" autocomplete="new-password" required placeholder="8 caractères minimum"><button class="password-toggle" type="button" data-password-target="new-password" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button></span></label>
-          <label>Confirmer le nouveau mot de passe<span class="password-field"><input id="confirm-password" type="password" minlength="8" autocomplete="new-password" required><button class="password-toggle" type="button" data-password-target="confirm-password" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button></span></label>
-          <button class="secondary-button" type="submit">Mettre à jour le mot de passe</button>
-        </form>
-        <div class="security-note"><strong>Votre compte est personnel</strong><p>Ne partagez jamais votre mot de passe ni vos codes de vérification.</p></div>
-      </section>
+  <section class="profile-panel identity-panel" id="identite" aria-label="Identité du compte">
+    <div class="identity-card">
+      <div class="avatar" id="avatar-initials">A</div>
+      <div class="identity-copy"><h1 id="display-name">Chargement…</h1><p>Membre de l’écosystème ADDIBA</p><span id="account-status" class="role-chip">Vérification…</span><span id="display-email" class="identity-email"></span></div>
+      <span class="identity-settings" aria-hidden="true">⚙</span>
     </div>
-  </div>
+  </section>
+  <nav class="profile-shortcuts" aria-label="Rubriques du profil">
+    <a class="shortcut-card" href="#informations"><span class="shortcut-icon">♙</span><span><small>Identité</small><strong>Informations</strong></span></a>
+    <a class="shortcut-card" href="#securite"><span class="shortcut-icon">♢</span><span><small>Protection</small><strong>Sécurité</strong></span></a>
+  </nav>
+  <section class="profile-panel personal-panel" id="informations">
+    <div class="panel-heading"><div><h2>Informations personnelles</h2><p>Gérez les informations de votre compte.</p></div></div>
+    <form id="profile-form" class="profile-form">
+      <label>Nom complet<input id="full-name" name="fullName" maxlength="160" autocomplete="name" placeholder="Votre nom complet" required></label>
+      <label>Téléphone<input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+226 XX XX XX XX"></label>
+      <label>Pays<input id="country" name="country" maxlength="100" autocomplete="country-name" placeholder="Burkina Faso"></label>
+      <input id="email" type="email" hidden>
+      <div class="legacy-profile-fields" aria-hidden="true"><input id="sector" name="sector"><textarea id="bio" name="bio"></textarea><input id="avatar-url" name="avatarUrl" type="url"></div>
+      <button class="primary-button" type="submit">Enregistrer les modifications</button>
+    </form>
+  </section>
+  <section class="profile-panel spaces-panel" id="protection">
+    <div class="panel-heading"><div><h2>Mes espaces</h2><p>Accédez à vos espaces professionnels.</p></div></div>
+    <div class="space-list">
+      <a class="space-card" href="./espace-fondateur.html"><span class="space-icon">⌘</span><strong>Espace fondateur</strong><span class="space-arrow">›</span></a>
+      <a class="space-card" href="./espace-entreprise.html"><span class="space-icon">♧</span><strong>Espace entreprise</strong><span class="space-arrow">›</span></a>
+      <a class="space-card" href="./finance/index.html"><span class="space-icon">▣</span><strong>ADDIBA FINANCE</strong><span class="space-arrow">›</span></a>
+    </div>
+    <div class="membership-box"><strong>Mes affiliations</strong><p id="membership-summary">Chargement de vos affiliations…</p></div>
+  </section>
+  <section class="profile-panel security-panel" id="securite">
+    <div class="panel-heading"><div><h2>Sécurité du compte</h2><p>Protégez votre identité numérique.</p></div></div>
+    <form id="password-form" class="profile-form">
+      <label>Nouveau mot de passe<span class="password-field"><input id="new-password" type="password" minlength="8" autocomplete="new-password" required placeholder="8 caractères minimum"><button class="password-toggle" type="button" data-password-target="new-password" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button></span></label>
+      <label>Confirmer le nouveau mot de passe<span class="password-field"><input id="confirm-password" type="password" minlength="8" autocomplete="new-password" required><button class="password-toggle" type="button" data-password-target="confirm-password" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button></span></label>
+      <button class="secondary-button" type="submit">Mettre à jour le mot de passe</button>
+    </form>
+    <div class="security-note"><strong>Votre compte est personnel</strong><p>Ne partagez jamais votre mot de passe ni vos codes de vérification.</p></div>
+    <button id="logout-button" class="logout-button" type="button">Se déconnecter</button>
+  </section>
   <footer>ADDIBA · Votre identité numérique</footer>
 </main>
 <script type="module" src="./src/features/profile/profile.js?v=20261220-profile-1"></script>
