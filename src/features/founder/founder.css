@@ -204,3 +204,5 @@ body{background:linear-gradient(135deg,#f3f6fb 0%,#edf2f8 100%)}
 @media(max-width:460px){.world-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.world-form-row{grid-template-columns:1fr}.world-inline-form{flex-direction:column}.world-inline-form button{width:100%}}
 
 .world-event-history{display:grid;gap:5px;margin-top:8px;padding-top:8px;border-top:1px solid #e3eaf2}.world-event-history small{display:block;padding:4px 0;color:#43566f;overflow-wrap:anywhere}
+/* Boutons d'action du Pilotage mondial : même vert que les boutons principaux ADDIBA. */
+.world-form .action.approve{background:var(--green);color:#082b20}
