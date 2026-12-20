@@ -59,6 +59,9 @@
   let timer = 0;
   let requestId = 0;
   input.setAttribute("autocomplete", "off");
+  input.setAttribute("enterkeyhint", "search");
+  input.setAttribute("inputmode", "search");
+  input.setAttribute("autocapitalize", "off");
   input.setAttribute("aria-expanded", "false");
   input.setAttribute("aria-controls", "addiba-search-results");
   panel.id = "addiba-search-results";
@@ -140,6 +143,13 @@
     }, 700);
   });
 
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.isComposing) {
+      event.preventDefault();
+      if (typeof form.requestSubmit === "function") form.requestSubmit();
+      else form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    }
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const q = input.value.trim();
