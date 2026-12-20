@@ -20,7 +20,7 @@
 .settings-row strong{display:block;font-size:12px;color:#1b2b43}
 .settings-row small{display:block;font-size:10px;color:#718096;margin-top:2px}
 .settings-row input[type=checkbox]{width:20px;height:20px;accent-color:#20bd83;flex:0 0 auto}
-.settings-row select,.settings-row input[list]{width:145px;max-width:48%;min-width:0;border:1px solid #dfe5ec;border-radius:8px;padding:8px;background:#fff;color:#17243c;font-size:12px}
+.settings-row select{width:145px;max-width:48%;min-width:0;border:1px solid #dfe5ec;border-radius:8px;padding:8px;background:#fff;color:#17243c;font-size:12px}
 .settings-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #edf0f4;color:#173451;text-decoration:none;font-size:12px;font-weight:800}
 .settings-link:first-of-type{border-top:0}
 .settings-link span:last-child{color:#20a875;font-size:18px}
@@ -55,7 +55,7 @@
   <section class="settings-section" aria-labelledby="preferences-title">
     <h2 id="preferences-title">Préférences</h2>
     <p>Réglez les préférences de cette page.</p>
-    <label class="settings-row"><span><strong>Langue</strong><small>Langue d'affichage de cette interface.</small></span><input id="pref-language" list="language-options" maxlength="100" aria-label="Rechercher et choisir une langue" placeholder="Rechercher une langue…" autocomplete="off"><datalist id="language-options"><option value="Français"></option></datalist></label>
+    <label class="settings-row"><span><strong>Langue</strong><small>Langue d'affichage de cette interface.</small></span><select id="pref-language" aria-label="Langue d’affichage"><option value="Français">Français</option></select></label>
     <label class="settings-row"><span><strong>Animations réduites</strong><small>Limiter les effets de transition sur cette page.</small></span><input type="checkbox" id="pref-motion"></label>
   </section>
   <section class="settings-section" aria-labelledby="privacy-title">
@@ -81,8 +81,7 @@ try{const parsed=JSON.parse(localStorage.getItem(key)||"{}");saved={...defaults,
 document.querySelectorAll("[data-pref]").forEach(el=>el.checked=Boolean(saved[el.dataset.pref]));
 document.getElementById("pref-motion").checked=Boolean(saved.motion);
 const languageInput=document.getElementById("pref-language");
-fetch("./src/features/profile/languages.json").then(r=>r.json()).then(items=>{items.forEach(name=>{const option=document.createElement("option");option.value=name;document.getElementById("language-options").appendChild(option);});}).catch(()=>{});
-languageInput.value=(saved.language==="fr"||!saved.language)?"Français":saved.language;
+fetch("./src/features/profile/languages.json").then(r=>r.json()).then(items=>{items.forEach(name=>{if(name==="Français")return;const option=document.createElement("option");option.value=name;option.textContent=name;languageInput.appendChild(option);});const wanted=(saved.language==="fr"||!saved.language)?"Français":saved.language;if([...languageInput.options].some(option=>option.value===wanted))languageInput.value=wanted;}).catch(()=>{const wanted=(saved.language==="fr"||!saved.language)?"Français":saved.language;if([...languageInput.options].some(option=>option.value===wanted))languageInput.value=wanted;});
 document.getElementById("save-settings").addEventListener("click",()=>{
  const next={security:true,activity:true,news:false,motion:document.getElementById("pref-motion").checked,language:document.getElementById("pref-language").value.trim()||"Français"};
  document.querySelectorAll("[data-pref]").forEach(el=>next[el.dataset.pref]=el.checked);
