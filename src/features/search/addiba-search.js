@@ -78,9 +78,15 @@
       const webHTML = web.length ? web.map((x) => {
         let host = "Site Web";
         try { host = new URL(x.url).hostname.replace(/^www\./, ""); } catch (_) {}
-        const date = x.date ? '<small class="addiba-result-date">' + escapeHTML(x.date) + '</small>' : "";
+        let date = "";
+        if (x.date) {
+          const parsedDate = new Date(x.date);
+          const displayDate = Number.isNaN(parsedDate.getTime()) ? x.date : parsedDate.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+          date = '<small class="addiba-result-date">' + escapeHTML(displayDate) + '</small>';
+        }
         const publisher = x.source ? escapeHTML(x.source) : escapeHTML(host);
-        return '<a class="addiba-search-result addiba-web-result" href="' + escapeHTML(x.url) + '" target="_blank" rel="noopener noreferrer"><strong>' + escapeHTML(x.title) + '</strong><span>' + escapeHTML(x.snippet || x.url) + '</span><small>' + publisher + date + '</small></a>';
+        const snippet = x.snippet ? '<span>' + escapeHTML(x.snippet) + '</span>' : "";
+        return '<a class="addiba-search-result addiba-web-result" href="' + escapeHTML(x.url) + '" target="_blank" rel="noopener noreferrer"><strong>' + escapeHTML(x.title) + '</strong>' + snippet + '<small>' + publisher + date + '</small></a>';
       }).join("") : '<p class="addiba-search-hint">' + escapeHTML(data.error || "Aucun résultat Web reçu pour cette recherche.") + '</p>';
       show('<div class="addiba-search-panel-title addiba-web-title">Résultats sur Internet <span class="addiba-search-count">' + web.length + '</span>' + source + '</div>' + webHTML +
         '<div class="addiba-search-panel-title">Dans ADDIBA</div>' + localHTML(local));
