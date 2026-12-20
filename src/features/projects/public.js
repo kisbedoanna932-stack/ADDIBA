@@ -1,18 +1,17 @@
 import { supabase } from "../../lib/supabase-client.js";
-const state=document.querySelector("#projects-state");
-const grid=document.querySelector("#projects-grid");
+const state=document.querySelector("#projects-state"),grid=document.querySelector("#projects-grid"),domainsNode=document.querySelector("#domains-grid"),roadmapNode=document.querySelector("#roadmap-list");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>v?new Date(v+"T00:00:00").toLocaleDateString("fr-FR"):"";
-const statusLabel=v=>({"en_preparation":"En préparation","en_cours":"En cours","termine":"Terminé","terminé":"Terminé","suspendu":"Suspendu"}[String(v||"").toLowerCase()]||String(v||"Statut à préciser").replaceAll("_"," "));
+const statusLabel=v=>({"idee":"Idée","en_preparation":"En préparation","en_cours":"En cours","termine":"Terminé","suspendu":"Suspendu","annule":"Annulé","a_faire":"À faire","terminee":"Terminée"}[String(v||"").toLowerCase()]||String(v||"Statut à préciser").replaceAll("_"," "));
+let selectedDomain=null,projects=[];
+function renderProjects(){const list=selectedDomain?projects.filter(p=>String(p.domaine_id)===String(selectedDomain)):projects;if(!list.length){grid.innerHTML='<div class="state">Aucun projet publié dans ce domaine pour le moment.</div>';return;}grid.innerHTML=list.map(p=>{const dates=[date(p.date_debut),date(p.date_fin)].filter(Boolean).join(" – ");return '<article class="project"><div class="project-top"><span class="tag">'+esc(statusLabel(p.statut))+'</span><span class="brand-name">'+esc(p.domaine_nom||"Domaine à préciser")+'</span></div><h3>'+esc(p.nom)+'</h3><p>'+esc(p.description||"Présentation prochainement disponible.")+'</p><div class="progress-label"><span>Progression</span><strong>'+Number(p.progression||0)+' %</strong></div><div class="progress-track"><span style="width:'+Number(p.progression||0)+'%"></span></div>'+(dates?'<div class="meta">'+esc(dates)+'</div>':"")+'<details class="project-tasks"><summary>Voir les tâches et résultats</summary><div>'+((p.taches||[]).length?p.taches.map(t=>'<p>• '+esc(t.titre)+' — '+esc(statusLabel(t.statut))+'</p>').join(""):'<p>Les détails opérationnels seront ajoutés au fur et à mesure.</p>')+'</div></details></article>';}).join("");}
 try{
- const {data,error}=await supabase.from("projets").select("id,nom,description,statut,date_debut,date_fin").eq("public_visible",true).order("date_debut",{ascending:false,nullsFirst:false}).order("id",{ascending:false});
- if(error)throw error;
- if(!data?.length){state.textContent="Aucun projet n'a encore été publié. Revenez bientôt pour découvrir les prochaines initiatives."; }
- else{
-  state.remove();
-  grid.innerHTML=data.map(p=>{
-    const dates=[date(p.date_debut),date(p.date_fin)].filter(Boolean).join(" – ");
-   return '<article class="project"><div class="project-top"><span class="tag">'+esc(statusLabel(p.statut))+'</span></div><h3>'+esc(p.nom)+'</h3><p>'+esc(p.description||"Présentation prochainement disponible.")+'</p>'+(dates?'<div class="meta">'+esc(dates)+'</div>':"")+'</article>';
-  }).join("");
- }
+ const [d,s,pr]=await Promise.all([supabase.from("domaines_projets").select("id,code,nom,description,ordre").eq("actif",true).order("ordre"),supabase.from("etapes_feuille_route").select("id,numero,titre,description,statut").order("numero"),supabase.from("projets").select("id,nom,description,statut,date_debut,date_fin,domaine_id,etape_id,progression").eq("public_visible",true).order("date_debut",{ascending:false,nullsFirst:false}).order("id",{ascending:false})]);
+ if(d.error)throw d.error;if(s.error)throw s.error;if(pr.error)throw pr.error;
+ const domains=d.data||[],stages=s.data||[],ids=(pr.data||[]).map(x=>x.id);
+ const taskResult=ids.length?await supabase.from("taches_projets").select("id,projet_id,titre,statut,ordre").in("projet_id",ids).order("ordre"):{data:[],error:null};if(taskResult.error)throw taskResult.error;
+ projects=(pr.data||[]).map(p=>({...p,domaine_nom:domains.find(d=>d.id===p.domaine_id)?.nom,taches:(taskResult.data||[]).filter(t=>t.projet_id===p.id)}));
+ if(domainsNode){domainsNode.innerHTML=domains.map(d=>'<button type="button" class="axis-card domain-filter" data-domain="'+d.id+'" aria-pressed="false"><span>'+String(d.ordre).padStart(2,"0")+'</span><h3>'+esc(d.nom)+'</h3><p>'+esc(d.description)+'</p><small>'+projects.filter(p=>p.domaine_id===d.id).length+' projet(s) publié(s) · Ouvrir les projets →</small></button>').join("");domainsNode.querySelectorAll("[data-domain]").forEach(b=>b.addEventListener("click",()=>{selectedDomain=selectedDomain===b.dataset.domain?null:b.dataset.domain;domainsNode.querySelectorAll("[data-domain]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.domain===selectedDomain)));renderProjects();document.querySelector("#projets")?.scrollIntoView({behavior:"smooth"});}));}
+ if(roadmapNode)roadmapNode.innerHTML=stages.map(s=>'<li><span>'+String(s.numero).padStart(2,"0")+'</span><div><h3>'+esc(s.titre)+'</h3><p>'+esc(s.description)+'</p><small class="stage-status">'+esc(statusLabel(s.statut))+'</small></div></li>').join("");
+ if(!projects.length){state.textContent="Aucun projet n'a encore été publié. Revenez bientôt pour découvrir les prochaines initiatives.";}else{state.textContent=projects.length+" projet(s) publié(s)";renderProjects();}
 }catch(error){console.error("ADDIBA projects:",error);state.textContent="Les projets ne peuvent pas être chargés pour le moment. Merci de réessayer ultérieurement.";}
