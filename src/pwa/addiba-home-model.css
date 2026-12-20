@@ -461,3 +461,18 @@ body.addiba-home-page > header > a.logo > span > span {
   font: 800 1rem/1.2 Inter, Arial, sans-serif;
   cursor: pointer;
 }
+
+
+.addiba-search-panel{position:relative;z-index:30;margin:8px 0 0;background:#fff;border:1px solid #dce5ef;border-radius:14px;box-shadow:0 12px 30px rgba(16,31,60,.14);overflow:hidden;color:#132846}
+.addiba-search-panel[hidden]{display:none}
+.addiba-search-panel-title{padding:11px 14px 7px;color:#60728a;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.addiba-search-suggestion{width:100%;display:flex;align-items:center;gap:10px;padding:11px 14px;border:0;border-top:1px solid #edf1f5;background:#fff;color:#132846;text-align:left;font:inherit;cursor:pointer}
+.addiba-search-suggestion>span:first-child{font-size:1.25rem;color:#20bd83}
+.addiba-search-suggestion>span:nth-child(2){flex:1}
+.addiba-search-suggestion small,.addiba-search-result small{color:#20a979;font-size:.7rem;font-weight:800}
+.addiba-search-result{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-top:1px solid #edf1f5;color:#132846;text-decoration:none}
+.addiba-search-result strong{font-size:.9rem}
+.addiba-search-result span{font-size:.8rem;line-height:1.4;color:#5c6c80}
+.addiba-search-result:hover,.addiba-search-suggestion:hover{background:#f4faf7}
+.addiba-search-hint{margin:0;padding:10px 14px;color:#68788c;font-size:.82rem}
+.addiba-web-title{border-top:1px solid #e7edf3}
