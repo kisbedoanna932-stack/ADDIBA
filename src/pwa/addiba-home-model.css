@@ -476,3 +476,5 @@ body.addiba-home-page > header > a.logo > span > span {
 .addiba-search-result:hover,.addiba-search-suggestion:hover{background:#f4faf7}
 .addiba-search-hint{margin:0;padding:10px 14px;color:#68788c;font-size:.82rem}
 .addiba-web-title{border-top:1px solid #e7edf3}
+
+/* Recherche ADDIBA : styles visibles sous la barre existante */
