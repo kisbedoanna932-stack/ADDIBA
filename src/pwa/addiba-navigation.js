@@ -201,7 +201,7 @@
       let panel = notification.querySelector(".addiba-notification-panel");
       if (!bellButton || !panel) throw new Error("Éléments du centre de notifications manquants.");
       panel.hidden = true;
-      panel.innerHTML = '<div class="addiba-notification-heading">Notifications</div><p class="addiba-notification-empty">Aucune notification pour le moment.</p>';
+      panel.innerHTML = '<div class="addiba-notification-heading">Notifications</div><p class="addiba-notification-empty">Consultez vos alertes et les mises à jour de votre espace ADDIBA.</p><a class="addiba-notification-all" href="./notifications.html">Ouvrir le centre de notifications</a>';
       panel.style.cssText = "position:fixed;display:none;top:76px;right:12px;z-index:2147483647;width:min(320px,calc(100vw - 32px));min-height:64px;padding:16px 18px;box-sizing:border-box;border:1px solid #dfe6ef;border-radius:12px;background:#fff;color:#17233b;box-shadow:0 14px 36px rgba(0,0,0,.22);font:500 14px/1.5 Inter,Arial,sans-serif;text-align:left;pointer-events:auto";
       if (panel.parentElement !== document.body) document.body.append(panel);
       const closeNotifications = () => {
