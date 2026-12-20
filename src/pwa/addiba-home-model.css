@@ -478,3 +478,16 @@ body.addiba-home-page > header > a.logo > span > span {
 .addiba-web-title{border-top:1px solid #e7edf3}
 
 /* Recherche ADDIBA : styles visibles sous la barre existante */
+
+
+/* Recherche intégrée — hiérarchie et lisibilité des résultats Web */
+.addiba-search-panel{max-height:min(68vh,620px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.addiba-search-panel-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.addiba-search-count{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:#e8f8f1;color:#087a55;font-size:.68rem}
+.addiba-web-result{padding:14px 15px;gap:6px}
+.addiba-web-result strong{color:#10264a;line-height:1.35}
+.addiba-web-result>span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.addiba-web-result>small{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#168b66}
+.addiba-result-date{color:#748197!important;font-weight:600!important}
+.addiba-search-result:focus-visible,.addiba-search-suggestion:focus-visible{outline:2px solid #20bd83;outline-offset:-2px;background:#f1fbf6}
+@media(max-width:600px){.addiba-search-panel{max-height:65vh}.addiba-web-result{padding:13px 12px}.addiba-search-panel-title{padding-left:12px;padding-right:12px}}
