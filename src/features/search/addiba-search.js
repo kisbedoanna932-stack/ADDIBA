@@ -47,12 +47,14 @@
     const words = q.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter((word) => word.length > 1 && !stopWords.has(word));
     if (!words.length) return [];
     const items = await localItems();
+    const phrase = q.toLocaleLowerCase("fr").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim();
     return items.map((item) => {
-      const hay = (item.title + " " + item.description).toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const hay = (item.title + " " + item.description).toLocaleLowerCase("fr").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
       const matched = words.filter((word) => hay.includes(word)).length;
-      return { ...item, score: matched };
-    }).filter((x) => x.score === words.length)
-      .sort((a, b) => b.score - a.score)
+      const exactPhrase = phrase.length > 3 && hay.includes(phrase);
+      return { ...item, score: matched + (exactPhrase ? words.length + 2 : 0), matched, exactPhrase };
+    }).filter((x) => x.matched > 0 && (x.matched === words.length || x.matched / words.length >= 0.34))
+      .sort((a, b) => b.score - a.score || b.matched - a.matched)
       .slice(0, 5);
   };
   const show = (html) => { panel.innerHTML = html; panel.hidden = !html; };
@@ -120,7 +122,7 @@
         return '<a class="addiba-search-result addiba-web-result" href="' + escapeHTML(x.url) + '" target="_blank" rel="noopener noreferrer"><strong>' + escapeHTML(x.title) + '</strong>' + snippet + '<small>' + publisher + date + '</small></a>';
       }).join("") : '<p class="addiba-search-hint">' + escapeHTML(data.error || "Aucun résultat Web reçu pour cette recherche.") + '</p>';
       show('<div class="addiba-search-panel-title addiba-web-title">Résultats sur Internet <span class="addiba-search-count">' + web.length + '</span>' + source + '</div>' + webHTML +
-        '<div class="addiba-search-panel-title">Dans ADDIBA</div>' + localHTML(local));
+        '<div class="addiba-search-panel-title">Dans ADDIBA · rubriques et services associés</div>' + localHTML(local));
     } catch (_) {
       if (id !== requestId) return;
       show('<div class="addiba-search-panel-title addiba-web-title">Résultats sur Internet</div><p class="addiba-search-hint">La connexion au moteur Web a échoué. Réessaie dans un instant.</p><div class="addiba-search-panel-title">Dans ADDIBA</div>' + localHTML(local));
