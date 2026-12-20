@@ -1,17 +1,57 @@
 import { supabase } from "../../lib/supabase-client.js";
-const state=document.querySelector("#projects-state"),grid=document.querySelector("#projects-grid"),domainsNode=document.querySelector("#domains-grid"),roadmapNode=document.querySelector("#roadmap-list");
+const $=s=>document.querySelector(s);
+const state=$("#projects-state"),grid=$("#projects-grid"),domainsNode=$("#domains-grid"),stagesNode=$("#roadmap-list");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>v?new Date(v+"T00:00:00").toLocaleDateString("fr-FR"):"";
-const statusLabel=v=>({"idee":"Idée","en_preparation":"En préparation","en_cours":"En cours","termine":"Terminé","suspendu":"Suspendu","annule":"Annulé","a_faire":"À faire","terminee":"Terminée"}[String(v||"").toLowerCase()]||String(v||"Statut à préciser").replaceAll("_"," "));
-let selectedDomain=null,projects=[];
-function renderProjects(){const list=selectedDomain?projects.filter(p=>String(p.domaine_id)===String(selectedDomain)):projects;if(!list.length){grid.innerHTML='<div class="state">Aucun projet publié dans ce domaine pour le moment.</div>';return;}grid.innerHTML=list.map(p=>{const dates=[date(p.date_debut),date(p.date_fin)].filter(Boolean).join(" – ");return '<article class="project"><div class="project-top"><span class="tag">'+esc(statusLabel(p.statut))+'</span><span class="brand-name">'+esc(p.domaine_nom||"Domaine à préciser")+'</span></div><h3>'+esc(p.nom)+'</h3><p>'+esc(p.description||"Présentation prochainement disponible.")+'</p><div class="progress-label"><span>Progression</span><strong>'+Number(p.progression||0)+' %</strong></div><div class="progress-track"><span style="width:'+Number(p.progression||0)+'%"></span></div>'+(dates?'<div class="meta">'+esc(dates)+'</div>':"")+'<details class="project-tasks"><summary>Voir les tâches et résultats</summary><div>'+((p.taches||[]).length?p.taches.map(t=>'<p>• '+esc(t.titre)+' — '+esc(statusLabel(t.statut))+'</p>').join(""):'<p>Les détails opérationnels seront ajoutés au fur et à mesure.</p>')+'</div></details></article>';}).join("");}
-try{
- const [d,s,pr]=await Promise.all([supabase.from("domaines_projets").select("id,code,nom,description,ordre").eq("actif",true).order("ordre"),supabase.from("etapes_feuille_route").select("id,numero,titre,description,statut").order("numero"),supabase.from("projets").select("id,nom,description,statut,date_debut,date_fin,domaine_id,etape_id,progression").eq("public_visible",true).order("date_debut",{ascending:false,nullsFirst:false}).order("id",{ascending:false})]);
- if(d.error)throw d.error;if(s.error)throw s.error;if(pr.error)throw pr.error;
- const domains=d.data||[],stages=s.data||[],ids=(pr.data||[]).map(x=>x.id);
- const taskResult=ids.length?await supabase.from("taches_projets").select("id,projet_id,titre,statut,ordre").in("projet_id",ids).order("ordre"):{data:[],error:null};if(taskResult.error)throw taskResult.error;
- projects=(pr.data||[]).map(p=>({...p,domaine_nom:domains.find(d=>d.id===p.domaine_id)?.nom,taches:(taskResult.data||[]).filter(t=>t.projet_id===p.id)}));
- if(domainsNode){domainsNode.innerHTML=domains.map(d=>'<button type="button" class="axis-card domain-filter" data-domain="'+d.id+'" aria-pressed="false"><span>'+String(d.ordre).padStart(2,"0")+'</span><h3>'+esc(d.nom)+'</h3><p>'+esc(d.description)+'</p><small>'+projects.filter(p=>p.domaine_id===d.id).length+' projet(s) publié(s) · Ouvrir les projets →</small></button>').join("");domainsNode.querySelectorAll("[data-domain]").forEach(b=>b.addEventListener("click",()=>{selectedDomain=selectedDomain===b.dataset.domain?null:b.dataset.domain;domainsNode.querySelectorAll("[data-domain]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.domain===selectedDomain)));renderProjects();document.querySelector("#projets")?.scrollIntoView({behavior:"smooth"});}));}
- if(roadmapNode)roadmapNode.innerHTML=stages.map(s=>'<li><span>'+String(s.numero).padStart(2,"0")+'</span><div><h3>'+esc(s.titre)+'</h3><p>'+esc(s.description)+'</p><small class="stage-status">'+esc(statusLabel(s.statut))+'</small></div></li>').join("");
- if(!projects.length){state.textContent="Aucun projet n'a encore été publié. Revenez bientôt pour découvrir les prochaines initiatives.";}else{state.textContent=projects.length+" projet(s) publié(s)";renderProjects();}
-}catch(error){console.error("ADDIBA projects:",error);state.textContent="Les projets ne peuvent pas être chargés pour le moment. Merci de réessayer ultérieurement.";}
+const labels={idee:"Idée",en_preparation:"En préparation",en_cours:"En cours",termine:"Terminé",suspendu:"Suspendu",annule:"Annulé",a_faire:"À faire",terminee:"Terminée"};
+const label=v=>labels[v]||String(v||"—").replaceAll("_"," ");
+let domains=[],stages=[],projects=[],tasks=[];
+let selectedDomain="",selectedStage="";
+function filtered(){
+ const q=$("#project-search").value.trim().toLocaleLowerCase("fr");
+ const domain=$("#filter-domain").value||selectedDomain,stage=$("#filter-stage").value||selectedStage,status=$("#filter-status").value;
+ return projects.filter(p=>(!domain||String(p.domaine_id)===String(domain))&&(!stage||String(p.etape_id)===String(stage))&&(!status||p.statut===status)&&(!q||(p.nom+" "+(p.description||"")).toLocaleLowerCase("fr").includes(q)));
+}
+function renderProjects(){
+ const list=filtered();
+ state.textContent=list.length?list.length+" projet(s) affiché(s)":projects.length?"Aucun projet ne correspond aux filtres.":"Aucun projet n’a encore été publié.";
+ grid.innerHTML=list.map(p=>{
+ const domain=domains.find(d=>d.id===p.domaine_id),stage=stages.find(s=>s.id===p.etape_id);
+ const projectTasks=tasks.filter(t=>t.projet_id===p.id);
+ const dates=[date(p.date_debut),date(p.date_fin)].filter(Boolean).join(" – ");
+ return '<article class="project"><div class="project-top"><span class="tag">'+esc(label(p.statut))+'</span><span class="brand-name">'+esc(domain?.nom||"Domaine non défini")+'</span></div><h3>'+esc(p.nom)+'</h3>'+(p.description?'<p>'+esc(p.description)+'</p>':'')+'<div class="project-top" style="margin-top:12px"><span class="meta">Étape : '+esc(stage?.numero?stage.numero+". ":"")+esc(stage?.titre||"Non définie")+'</span><strong>'+Number(p.progression||0)+' %</strong></div><div class="progress-track"><span style="width:'+Math.max(0,Math.min(100,Number(p.progression)||0))+'%"></span></div>'+(dates?'<div class="meta">'+esc(dates)+'</div>':'')+'<details class="project-tasks"><summary>Activités et tâches ('+projectTasks.length+')</summary><div>'+(projectTasks.length?projectTasks.map(t=>'<p>• '+esc(t.titre)+' — '+esc(label(t.statut))+(t.echeance?' · '+esc(date(t.echeance)):'')+'</p>').join(""):'<p>Aucune tâche publiée pour ce projet.</p>')+'</div></details></article>';
+ }).join("");
+}
+function renderDomains(){
+ domainsNode.innerHTML=domains.map(d=>{const count=projects.filter(p=>p.domaine_id===d.id).length;return '<button type="button" class="domain-filter" data-domain="'+d.id+'" aria-pressed="'+(String(selectedDomain)===String(d.id))+'"><strong>'+esc(d.nom)+'</strong><span>'+count+' projet(s)</span></button>';}).join("");
+ domainsNode.querySelectorAll("[data-domain]").forEach(b=>b.addEventListener("click",()=>{selectedDomain=selectedDomain===b.dataset.domain?"":b.dataset.domain;$("#filter-domain").value=selectedDomain;renderDomains();renderProjects();}));
+}
+function renderStages(){
+ stagesNode.innerHTML=stages.map(s=>{const count=projects.filter(p=>p.etape_id===s.id).length;return '<button type="button" class="stage-filter" data-stage="'+s.id+'" aria-pressed="'+(String(selectedStage)===String(s.id))+'"><strong>'+s.numero+". "+esc(s.titre)+'</strong><span>'+esc(label(s.statut))+' · '+count+' projet(s)</span></button>';}).join("");
+ stagesNode.querySelectorAll("[data-stage]").forEach(b=>b.addEventListener("click",()=>{selectedStage=selectedStage===b.dataset.stage?"":b.dataset.stage;$("#filter-stage").value=selectedStage;renderStages();renderProjects();}));
+}
+function bindFilters(){
+ ["#project-search","#filter-domain","#filter-stage","#filter-status"].forEach(s=>$(s).addEventListener(s==="#project-search"?"input":"change",()=>{if(s==="#filter-domain"){selectedDomain="";renderDomains();}if(s==="#filter-stage"){selectedStage="";renderStages();}renderProjects();}));
+ $("#clear-filters").addEventListener("click",()=>{$("#project-search").value="";$("#filter-domain").value="";$("#filter-stage").value="";$("#filter-status").value="";selectedDomain="";selectedStage="";renderDomains();renderStages();renderProjects();});
+}
+async function init(){
+ bindFilters();
+ try{
+ const [d,s,p]=await Promise.all([
+ supabase.from("domaines_projets").select("id,code,nom,ordre").eq("actif",true).order("ordre"),
+ supabase.from("etapes_feuille_route").select("id,numero,titre,statut").order("numero"),
+ supabase.from("projets").select("id,nom,description,statut,date_debut,date_fin,domaine_id,etape_id,progression").eq("public_visible",true).order("created_at",{ascending:false})
+ ]);
+ for(const r of [d,s,p])if(r.error)throw r.error;
+ domains=d.data||[];stages=s.data||[];projects=p.data||[];
+ const ids=projects.map(x=>x.id);
+ const t=ids.length?await supabase.from("taches_projets").select("id,projet_id,titre,statut,echeance,ordre").in("projet_id",ids).order("ordre"):{data:[],error:null};
+ if(t.error)throw t.error;tasks=t.data||[];
+ $("#count-projects").textContent=projects.length;$("#count-domains").textContent=domains.length;
+ $("#count-progress").textContent=projects.length?Math.round(projects.reduce((n,p)=>n+Number(p.progression||0),0)/projects.length)+" %":"0 %";
+ $("#filter-domain").innerHTML='<option value="">Tous les domaines</option>'+domains.map(d=>'<option value="'+d.id+'">'+esc(d.nom)+'</option>').join("");
+ $("#filter-stage").innerHTML='<option value="">Toutes les étapes</option>'+stages.map(s=>'<option value="'+s.id+'">'+s.numero+". "+esc(s.titre)+'</option>').join("");
+ renderDomains();renderStages();renderProjects();
+ }catch(e){console.error("ADDIBA activités :",e);state.textContent="Impossible de charger les données des activités. Vérifie la connexion et réessaie.";}
+}
+init();
