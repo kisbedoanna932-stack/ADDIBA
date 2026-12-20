@@ -220,11 +220,13 @@
         panel.style.setProperty("z-index", "2147483647", "important");
         bellButton.setAttribute("aria-expanded", "true");
       };
+      bellButton.setAttribute("aria-label", "Ouvrir le centre de notifications");
+      bellButton.setAttribute("title", "Ouvrir le centre de notifications");
       bellButton.addEventListener("click", event => {
         event.preventDefault();
         event.stopImmediatePropagation();
-        if (bellButton.getAttribute("aria-expanded") === "true") closeNotifications();
-        else openNotifications();
+        closeNotifications();
+        window.location.assign(new URL("./notifications.html", location.href).href);
       }, true);
       document.addEventListener("click", event => {
         const target = event.target instanceof Element ? event.target : null;
