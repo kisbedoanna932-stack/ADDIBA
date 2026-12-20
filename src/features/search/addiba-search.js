@@ -93,21 +93,24 @@
             .replace(/<[^>]*>/g, " ")
             .replace(/&nbsp;|&#160;/gi, " ")
             .replace(/&amp;/gi, "&").replace(/&quot;/gi, '"')
-            .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
-            .replace(/^\s*#{1,6}\s*/gm, "")
+            .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">");
+          const title = String(x.title || "").trim();
+          const titleStart = title.slice(0, Math.min(36, title.length)).toLocaleLowerCase("fr");
+          if (titleStart.length > 12 && text.trimStart().toLocaleLowerCase("fr").startsWith(titleStart)) {
+            const headingAt = text.indexOf("##");
+            text = headingAt >= 0 ? text.slice(headingAt + 2) : text.slice(title.length);
+          }
+          text = text
+            .replace(/#{1,6}\s*/g, "")
             .replace(/\*\*(.*?)\*\*/g, "$1")
             .replace(/__(.*?)__/g, "$1")
             .replace(/\*(.*?)\*/g, "$1")
             .replace(/_(.*?)_/g, "$1")
             .replace(/!?\[([^\]]+)\]\([^)]*\)/g, "$1")
-            .replace(/^\s*(?:[-*+•]|\d+[.)])\s+/gm, "")
-            .replace(/^[#>\s]+/, "")
+            .replace(/(?:^|\s)(?:[-*+•]|\d+[.)])\s+/g, " ")
+            .replace(/[>#|]+/g, " ")
             .replace(/\s+/g, " ").trim();
-          const title = String(x.title || "").trim();
-          if (title && text.toLocaleLowerCase("fr").startsWith(title.toLocaleLowerCase("fr"))) {
-            text = text.slice(title.length).replace(/^\s*[-:|]+\s*/, "");
-          }
-          return text.length > 175 ? text.slice(0, 172).replace(/\s+\S*$/, "") + "…" : text;
+          return text.length > 155 ? text.slice(0, 152).replace(/\s+\S*$/, "") + "…" : text;
         };
         const shortSnippet = cleanSnippet(x.snippet);
         const snippet = shortSnippet ? '<span>' + escapeHTML(shortSnippet) + '</span>' : "";
