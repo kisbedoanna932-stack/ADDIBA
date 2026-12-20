@@ -67,7 +67,7 @@ async function loadCentralGroupIndicators(){
   catch(error){console.error("ADDIBA · indicateur "+label,error);return {label,error:error?.message||"Données indisponibles"};}
  }));
  node.innerHTML='<div class="central-indicator-grid">'+results.map(item=>
-  '<article class="central-indicator-card"><span>'+esc(item.label)+'</span>'+
+  '<article class="group-indicator"><span>'+esc(item.label)+'</span>'+
   (item.error?'<strong class="indicator-unavailable">—</strong><small>Donnée indisponible</small>':'<strong>'+item.count.toLocaleString("fr-FR")+'</strong><small>Enregistrements</small>')+
   '</article>').join("")+'</div><div class="central-indicator-foot">Indicateurs calculés à partir des données enregistrées dans ADDIBA.</div>';
 }
