@@ -17,9 +17,9 @@
   let domainItemsPromise;
   const localItems = async () => {
     const currentPage = [...document.querySelectorAll(".addiba-phone-dashboard a[href], .addiba-home-page main a[href]")].map((a) => {
-      const title = (a.querySelector("strong, b, h2, h3")?.textContent || a.getAttribute("aria-label") || a.innerText || "").trim().replace(/\\s+/g, " ");
+      const title = (a.querySelector("strong, b, h2, h3")?.textContent || a.getAttribute("aria-label") || a.innerText || "").trim().replace(/\s+/g, " ");
       const url = a.getAttribute("href");
-      const description = (a.querySelector("small")?.textContent || a.querySelector("p")?.textContent || "").trim().replace(/\\s+/g, " ");
+      const description = (a.querySelector("small")?.textContent || a.querySelector("p")?.textContent || "").trim().replace(/\s+/g, " ");
       return { title, url, description };
     }).filter((x) => x.title && x.url && !x.url.startsWith("#") && !/^javascript:/i.test(x.url));
     if (!domainItemsPromise) domainItemsPromise = fetch("./domaines.html")
@@ -95,19 +95,19 @@
             .replace(/&amp;/gi, "&").replace(/&quot;/gi, '"')
             .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
             .replace(/^\\s*#{1,6}\\s*/gm, "")
-            .replace(/\\*\\*(.*?)\\*\\*/g, "$1")
+            .replace(/\*\*(.*?)\*\*/g, "$1")
             .replace(/__(.*?)__/g, "$1")
-            .replace(/\\*(.*?)\\*/g, "$1")
+            .replace(/\*(.*?)\*/g, "$1")
             .replace(/_(.*?)_/g, "$1")
-            .replace(/!?\\[([^\\]]+)\\]\\([^)]*\\)/g, "$1")
-            .replace(/^\\s*(?:[-*+•]|\\d+[.)])\\s+/gm, "")
-            .replace(/^[#>\\s]+/, "")
-            .replace(/\\s+/g, " ").trim();
+            .replace(/!?\[([^\]]+)\]\([^)]*\)/g, "$1")
+            .replace(/^\s*(?:[-*+•]|\d+[.)])\s+/gm, "")
+            .replace(/^[#>\s]+/, "")
+            .replace(/\s+/g, " ").trim();
           const title = String(x.title || "").trim();
           if (title && text.toLocaleLowerCase("fr").startsWith(title.toLocaleLowerCase("fr"))) {
             text = text.slice(title.length).replace(/^\\s*[-:|]+\\s*/, "");
           }
-          return text.length > 175 ? text.slice(0, 172).replace(/\\s+\\S*$/, "") + "…" : text;
+          return text.length > 175 ? text.slice(0, 172).replace(/\s+\S*$/, "") + "…" : text;
         };
         const shortSnippet = cleanSnippet(x.snippet);
         const snippet = shortSnippet ? '<span>' + escapeHTML(shortSnippet) + '</span>' : "";
