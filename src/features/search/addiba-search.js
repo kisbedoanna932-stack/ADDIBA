@@ -53,7 +53,7 @@
     }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 8);
   };
   const show = (html) => { panel.innerHTML = html; panel.hidden = !html; };
-  const renderSuggestions = (q, remote = []) => {
+  const renderSuggestions = async (q, remote = []) => {
     const local = await localSearch(q);
     const all = [...local.map((x) => ({ label: x.title, url: x.url, kind: "ADDIBA" }))];
     for (const phrase of remote) if (!all.some((x) => x.label.toLowerCase() === phrase.toLowerCase())) all.push({ label: phrase, url: "", kind: "Web" });
@@ -86,7 +86,7 @@
   });
 
   const renderResults = async (q) => {
-    const local = localSearch(q);
+    const local = await localSearch(q);
     show('<div class="addiba-search-panel-title">Recherche dans ADDIBA</div>' +
       (local.length ? local.map((x) => '<a class="addiba-search-result" href="' + escapeHTML(x.url) + '"><strong>' + escapeHTML(x.title) + '</strong><span>' + escapeHTML(x.description || "Accéder à cette rubrique ADDIBA") + '</span><small>ADDIBA</small></a>').join("") : '<p class="addiba-search-hint">Aucun résultat interne pour cette recherche.</p>') +
       '<div class="addiba-search-panel-title addiba-web-title">Résultats Web</div><p class="addiba-search-hint">Recherche sur le Web en cours…</p>');
