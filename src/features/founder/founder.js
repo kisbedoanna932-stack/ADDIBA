@@ -56,7 +56,7 @@ async function loadOverview(){
  const [c,b,p,e,d,msg]=await Promise.all([
   supabase.from("entreprises").select("id,nom,statut,created_at").order("created_at",{ascending:false}),
   supabase.from("marques").select("id"),
-  supabase.from("projets").select("id,nom,statut,created_at").eq("est_public",true).order("created_at",{ascending:false}),
+  supabase.from("projets").select("id,nom,statut,created_at").eq("public_visible",true).order("created_at",{ascending:false}),
   supabase.from("employes").select("id"),
   supabase.from("documents").select("id"),
   supabase.from("contact_messages").select("id").eq("statut","nouveau")
@@ -107,12 +107,12 @@ async function loadBrands(){
 }
 $("#brand-form").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget;const f=new FormData(form);const nom=String(f.get("nom")).trim();const slug=nom.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");const {error}=await supabase.from("marques").insert({nom,slug,statut:f.get("statut"),description:f.get("description")});if(error)fail(error);else{form.reset();say("Marque créée.",true);await loadBrands();}});
 async function loadProjects(){
- const {data,error}=await supabase.from("projets").select("id,nom,description,statut,date_debut,date_fin,est_public,marque_id,marques(nom)").order("created_at",{ascending:false});if(error)throw error;
- $("#projects-list").innerHTML=data.length?'<table><thead><tr><th>Projet</th><th>Marque</th><th>Dates</th><th>Statut</th><th>Publication</th><th>Action</th></tr></thead><tbody>'+data.map(x=>'<tr><td><strong>'+esc(x.nom)+'</strong><br><small>'+esc(x.description||"")+'</small></td><td>'+esc(x.marques?.nom||"—")+'</td><td>'+date(x.date_debut)+' – '+date(x.date_fin)+'</td><td>'+esc(x.statut)+'</td><td><span class="pill '+(x.est_public?"good":"")+'">'+(x.est_public?"Public":"Privé")+'</span></td><td><button class="action '+(x.est_public?"reject":"approve")+'" data-toggle-project="'+x.id+'" data-visible="'+(!x.est_public)+'">'+(x.est_public?"Dépublier":"Publier")+'</button><button class="action reject" data-delete-project="'+x.id+'">Supprimer</button></td></tr>').join("")+'</tbody></table>':'<div class="empty">Aucun projet.</div>';
- $("#projects-list").querySelectorAll("[data-toggle-project]").forEach(b=>b.onclick=async()=>{const {error}=await supabase.from("projets").update({est_public:b.dataset.visible==="true"}).eq("id",b.dataset.toggleProject);if(error)fail(error);else{say("Publication du projet mise à jour.",true);await loadProjects();}});
+ const {data,error}=await supabase.from("projets").select("id,nom,description,statut,date_debut,date_fin,public_visible,marque_id,marques(nom)").order("created_at",{ascending:false});if(error)throw error;
+ $("#projects-list").innerHTML=data.length?'<table><thead><tr><th>Projet</th><th>Marque</th><th>Dates</th><th>Statut</th><th>Publication</th><th>Action</th></tr></thead><tbody>'+data.map(x=>'<tr><td><strong>'+esc(x.nom)+'</strong><br><small>'+esc(x.description||"")+'</small></td><td>'+esc(x.marques?.nom||"—")+'</td><td>'+date(x.date_debut)+' – '+date(x.date_fin)+'</td><td>'+esc(x.statut)+'</td><td><span class="pill '+(x.public_visible?"good":"")+'">'+(x.public_visible?"Public":"Privé")+'</span></td><td><button class="action '+(x.public_visible?"reject":"approve")+'" data-toggle-project="'+x.id+'" data-visible="'+(!x.public_visible)+'">'+(x.public_visible?"Dépublier":"Publier")+'</button><button class="action reject" data-delete-project="'+x.id+'">Supprimer</button></td></tr>').join("")+'</tbody></table>':'<div class="empty">Aucun projet.</div>';
+ $("#projects-list").querySelectorAll("[data-toggle-project]").forEach(b=>b.onclick=async()=>{const {error}=await supabase.from("projets").update({public_visible:b.dataset.visible==="true"}).eq("id",b.dataset.toggleProject);if(error)fail(error);else{say("Publication du projet mise à jour.",true);await loadProjects();}});
  $("#projects-list").querySelectorAll("[data-delete-project]").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer définitivement ce projet ?"))return;const {error}=await supabase.from("projets").delete().eq("id",b.dataset.deleteProject);if(error)fail(error);else{say("Projet supprimé.",true);await loadProjects();}});
 }
-$("#project-form").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget;const f=new FormData(form);const payload={nom:String(f.get("nom")).trim(),description:String(f.get("description")||"").trim(),marque_id:f.get("marque_id")?Number(f.get("marque_id")):null,statut:f.get("statut"),date_debut:f.get("date_debut")||null,date_fin:f.get("date_fin")||null,est_public:f.get("est_public")==="on",};if(payload.date_debut&&payload.date_fin&&payload.date_fin<payload.date_debut){say("La date de fin doit être postérieure à la date de début.");return;}const {error}=await supabase.from("projets").insert(payload);if(error)fail(error);else{form.reset();say("Projet créé.",true);await loadProjects();await loadOverview();}});
+$("#project-form").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget;const f=new FormData(form);const payload={nom:String(f.get("nom")).trim(),description:String(f.get("description")||"").trim(),marque_id:f.get("marque_id")?Number(f.get("marque_id")):null,statut:f.get("statut"),date_debut:f.get("date_debut")||null,date_fin:f.get("date_fin")||null,public_visible:f.get("public_visible")==="on",};if(payload.date_debut&&payload.date_fin&&payload.date_fin<payload.date_debut){say("La date de fin doit être postérieure à la date de début.");return;}const {error}=await supabase.from("projets").insert(payload);if(error)fail(error);else{form.reset();say("Projet créé.",true);await loadProjects();await loadOverview();}});
 async function loadFinance(){
  const pageSize=1000;let data=[];let from=0;
  while(true){
@@ -171,7 +171,7 @@ async function loadReports(){
  const [co,br,pr,em]=await Promise.all([
   supabase.from("entreprises").select("id,statut"),
   supabase.from("marques").select("id,statut"),
-  supabase.from("projets").select("id,statut,est_public"),
+  supabase.from("projets").select("id,statut,public_visible"),
   supabase.from("employes").select("id,statut")
  ]);
  for(const x of [co,br,pr,em])if(x.error)throw x.error;
@@ -190,7 +190,7 @@ async function loadReports(){
   from+=pageSize;
  }
  const total=(type)=>transactions.filter(x=>x.type===type).reduce((s,x)=>s+Number(x.montant||0),0);
- const cards=[["Entreprises",co.data.length],["Marques actives",br.data.filter(x=>x.statut==="active").length],["Projets publics",pr.data.filter(x=>x.est_public).length],["Employés",em.data.length],["Revenus enregistrés",money(total("revenu"))],["Dépenses enregistrées",money(total("depense"))]];
+ const cards=[["Entreprises",co.data.length],["Marques actives",br.data.filter(x=>x.statut==="active").length],["Projets publics",pr.data.filter(x=>x.public_visible).length],["Employés",em.data.length],["Revenus enregistrés",money(total("revenu"))],["Dépenses enregistrées",money(total("depense"))]];
  $("#reports-content").innerHTML='<div class="stats report-stats">'+cards.map(x=>'<article><span>'+esc(x[0])+'</span><strong>'+esc(x[1])+'</strong><small>Données actuellement enregistrées</small></article>').join("")+'</div><div class="empty">Rapport calculé à partir de '+transactions.length.toLocaleString("fr-FR")+' opérations financières. Ces indicateurs sont un aperçu de gestion et ne constituent pas des états financiers certifiés.</div>';
 }
 
