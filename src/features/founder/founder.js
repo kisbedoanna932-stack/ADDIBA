@@ -14,8 +14,6 @@ async function init(){
  if(pe||profile?.role!=="fondateur"){await supabase.auth.signOut();location.replace("connexion.html");return;}
  founderId=user.id; $("#founder-name").textContent=profile.nom_complet||"Fondateur ADDIBA";
  bindNav(); await addFounderVaultShortcut(); bindPeopleForms({ founderId, say, fail }); await loadOverview();
- const requestedView=new URLSearchParams(location.search).get("view");
- if(requestedView==="projects") await openView("projects");
 }
 async function addFounderVaultShortcut(){
  const nav=$("#side-nav");
