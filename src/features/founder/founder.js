@@ -59,7 +59,7 @@ async function loadOverview(){
   supabase.from("projets").select("id,nom,statut,created_at").eq("public_visible",true).order("created_at",{ascending:false}),
   supabase.from("employes").select("id"),
   supabase.from("documents").select("id"),
-  supabase.from("contact_messages").select("id").eq("statut","nouveau")
+  supabase.from("messages_contact").select("id").eq("statut","non_lu")
  ]);
  for(const r of [c,b,p,e,d,msg])if(r.error)throw r.error;
  // L'aperçu financier utilise tout l'historique, comme le module Finances et les Rapports.
@@ -180,8 +180,15 @@ $("#document-form").addEventListener("submit",async e=>{
   form.reset();say("Document téléversé dans l’espace privé.",true);await loadDocuments();
  }catch(error){fail(error);}finally{button.disabled=false;button.textContent="Téléverser le document";}
 });
-async function loadMessages(){const {data,error}=await supabase.from("contact_messages").select("id,nom,email,sujet,message,statut,created_at").order("created_at",{ascending:false}).limit(100);if(error)throw error;$("#messages-list").innerHTML=data.length?'<table><thead><tr><th>Expéditeur</th><th>Sujet / catégorie</th><th>Message</th><th>Statut</th><th>Action</th></tr></thead><tbody>'+data.map(x=>'<tr><td><strong>'+esc(x.nom)+'</strong><br>'+esc(x.email)+'</td><td>'+esc(x.sujet||"—")+'<br><small>'+"—"+'</small></td><td>'+esc(x.message)+'</td><td>'+esc(x.statut)+'</td><td><button class="action approve" data-message="'+x.id+'">Marquer lu</button></td></tr>').join("")+'</tbody></table>':'<div class="empty">Aucun message reçu.</div>';$("#messages-list").querySelectorAll("[data-message]").forEach(b=>b.onclick=async()=>{const {error}=await supabase.from("contact_messages").update({statut:"lu"}).eq("id",b.dataset.message);if(error)fail(error);else await loadMessages();});}
-
+aasync function loadMessages(){
+ const {data,error}=await supabase.from("messages_contact")
+  .select("id,nom,email,telephone,categorie,sujet,message,statut,created_at")
+  .order("created_at",{ascending:false}).limit(100);
+ if(error)throw error;
+ const categoryLabel={informations_generales:"Informations générales",partenariat:"Partenariat",assistance:"Assistance",autre:"Autre"};
+ $("#messages-list").innerHTML=data.length?'<table><thead><tr><th>Expéditeur</th><th>Sujet / catégorie</th><th>Message</th><th>Statut</th><th>Action</th></tr></thead><tbody>'+data.map(x=>'<tr><td><strong>'+esc(x.nom)+'</strong><br>'+esc(x.email)+(x.telephone?'<br>'+esc(x.telephone):'')+'</td><td>'+esc(x.sujet||"—")+'<br><small>'+esc(categoryLabel[x.categorie]||x.categorie||"—")+'</small></td><td>'+esc(x.message)+'</td><td>'+esc(x.statut)+'</td><td>'+(x.statut==="non_lu"?'<button class="action approve" data-message="'+x.id+'">Marquer lu</button>':"—")+'</td></tr>').join("")+'</tbody></table>':'<div class="empty">Aucun message reçu.</div>';
+ $("#messages-list").querySelectorAll("[data-message]").forEach(b=>b.onclick=async()=>{const {error}=await supabase.from("messages_contact").update({statut:"lu"}).eq("id",b.dataset.message);if(error)fail(error);else{say("Message marqué comme lu.",true);await loadMessages();}});
+}
 async function loadLogin(){
  const {data:{user},error}=await supabase.auth.getUser();if(error)throw error;
  const {data:{session},error:se}=await supabase.auth.getSession();if(se)throw se;
