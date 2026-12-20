@@ -23,7 +23,7 @@ if (form && input) {
   function render(items) {
     currentItems = items.slice(0,8); activeIndex=-1;
     if (!currentItems.length) return close();
-    panel.innerHTML = currentItems.map((item,i) => '<button class="addiba-search-suggestion" type="button" role="option" aria-selected="false" data-index="'+i+'"><span class="addiba-search-suggestion-icon">'+(item.kind==="Marque"?"M":item.kind==="Service"?"S":item.kind==="Projet"?"P":"⌕")+'</span><span class="addiba-search-suggestion-copy"><strong>'+escapeHtml(item.title)+'</strong><small>'+escapeHtml(item.kind)+'</small></span><span class="addiba-search-suggestion-arrow">↗</span></button>').join("");
+    panel.style.top = (form.offsetTop + form.offsetHeight + 7) + "px";\n    panel.style.left = form.offsetLeft + "px";\n    panel.style.width = form.offsetWidth + "px";\n    panel.innerHTML = currentItems.map((item,i) => '<button class="addiba-search-suggestion" type="button" role="option" aria-selected="false" data-index="'+i+'"><span class="addiba-search-suggestion-icon">'+(item.kind==="Marque"?"M":item.kind==="Service"?"S":item.kind==="Projet"?"P":"⌕")+'</span><span class="addiba-search-suggestion-copy"><strong>'+escapeHtml(item.title)+'</strong><small>'+escapeHtml(item.kind)+'</small></span><span class="addiba-search-suggestion-arrow">↗</span></button>').join("");
     panel.classList.add("is-open"); input.setAttribute("aria-expanded","true");
     panel.querySelectorAll("[data-index]").forEach(button => button.addEventListener("click",()=>submit(currentItems[Number(button.dataset.index)].title)));
   }
