@@ -443,3 +443,21 @@ body.addiba-home-page > header > a.logo > span > span {
   white-space: nowrap !important;
 }
 
+
+/* Bouton d'installation aligné sur le contenu du tableau de bord mobile */
+.addiba-install-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 46px;
+  margin: 10px 0 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: #20bd83;
+  color: #082b20;
+  box-shadow: 0 5px 16px rgba(16,31,60,.12);
+  font: 800 1rem/1.2 Inter, Arial, sans-serif;
+  cursor: pointer;
+}
