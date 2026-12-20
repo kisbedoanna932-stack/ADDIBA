@@ -7,6 +7,12 @@ const conversation = document.querySelector("#conversation");
 const notice = document.querySelector("#notice");
 const authHint = document.querySelector("#auth-hint");
 const loginLink = document.querySelector("#login-link");
+const suggestionButtons = document.querySelectorAll("[data-prompt]");
+suggestionButtons.forEach((button) => button.addEventListener("click", () => {
+  input.value = button.dataset.prompt || "";
+  input.focus();
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+}));
 
 function addBubble(text, role = "assistant", extra = "") {
   const bubble = document.createElement("article");
