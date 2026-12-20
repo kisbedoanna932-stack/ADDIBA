@@ -14,24 +14,47 @@
   const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[c]);
-  const localItems = () => [...document.querySelectorAll("a[href]")].map((a) => {
-    const title = (a.innerText || a.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ");
-    const url = a.getAttribute("href");
-    const context = a.closest("article, .brand-card, .app-launch-card, .portal-card, section");
-    const description = context?.querySelector("p, small")?.textContent?.trim() || "";
-    return { title, url, description };
-  }).filter((x) => x.title && x.url && !x.url.startsWith("#") && !/^javascript:/i.test(x.url));
-  const localSearch = (q) => {
-    const words = q.toLocaleLowerCase().split(/\s+/).filter(Boolean);
-    return localItems().map((item) => {
+  let domainItemsPromise;
+  const localItems = async () => {
+    const currentPage = [...document.querySelectorAll("a[href]")].map((a) => {
+      const title = (a.innerText || a.getAttribute("aria-label") || "").trim().replace(/\\s+/g, " ");
+      const url = a.getAttribute("href");
+      const context = a.closest("article, .brand-card, .app-launch-card, .portal-card, section");
+      const description = context?.querySelector("p, small")?.textContent?.trim() || "";
+      return { title, url, description };
+    }).filter((x) => x.title && x.url && !x.url.startsWith("#") && !/^javascript:/i.test(x.url));
+    if (!domainItemsPromise) domainItemsPromise = fetch("./domaines.html")
+      .then((response) => response.ok ? response.text() : "")
+      .then((html) => {
+        if (!html) return [];
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        return [...doc.querySelectorAll(".grid .card")].map((card) => ({
+          title: card.querySelector("h2")?.textContent?.trim() || "",
+          description: card.querySelector("p")?.textContent?.trim() || "",
+          url: card.querySelector("a[href]")?.getAttribute("href") || "./domaines.html"
+        })).filter((item) => item.title);
+      }).catch(() => []);
+    const merged = [...currentPage, ...await domainItemsPromise];
+    const seen = new Set();
+    return merged.filter((item) => {
+      const key = (item.title + "|" + item.url).toLocaleLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  };
+  const localSearch = async (q) => {
+    const words = q.toLocaleLowerCase().split(/\\s+/).filter(Boolean);
+    const items = await localItems();
+    return items.map((item) => {
       const hay = (item.title + " " + item.description + " " + item.url).toLocaleLowerCase();
       const score = words.reduce((n, word) => n + (hay.includes(word) ? 1 : 0), 0);
       return { ...item, score };
-    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 5);
+    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 8);
   };
   const show = (html) => { panel.innerHTML = html; panel.hidden = !html; };
   const renderSuggestions = (q, remote = []) => {
-    const local = localSearch(q);
+    const local = await localSearch(q);
     const all = [...local.map((x) => ({ label: x.title, url: x.url, kind: "ADDIBA" }))];
     for (const phrase of remote) if (!all.some((x) => x.label.toLowerCase() === phrase.toLowerCase())) all.push({ label: phrase, url: "", kind: "Web" });
     if (!all.length) { show('<p class="addiba-search-hint">Continue ta recherche…</p>'); return; }
