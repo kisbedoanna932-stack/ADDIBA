@@ -1,40 +1,59 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f3c"><meta name="description" content="Découvrez les projets publiés par ADDIBA, leur progression et les axes de développement du groupe."><title>Nos projets | ADDIBA</title><link rel="stylesheet" href="src/features/projects/projects.css"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml"><link rel="stylesheet" href="./src/pwa/addiba-mobile.css?v=20261201-install-size-4"><link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261219-wordmark-all-pages-2">
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f3c">
+<meta name="description" content="Espace opérationnel des projets et activités ADDIBA.">
+<title>Activités | ADDIBA</title>
+<link rel="stylesheet" href="src/features/projects/projects.css?v=20261220-workspace-1">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/pwa/addiba-mobile.css?v=20261201-install-size-4">
+<link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261219-wordmark-all-pages-2">
 <link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
-  <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
-<style id="projets-home-return-style">
-.projects-home-return-wrap{display:flex;justify-content:center;align-items:center;width:100%;padding:18px 0 0;background:transparent;text-align:center}
-.projects-home-return-wrap a.projects-home-return,.projects-home-return-wrap a.projects-home-return:link,.projects-home-return-wrap a.projects-home-return:visited{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#20bd83!important;color:#08213a!important;-webkit-text-fill-color:#08213a!important;opacity:1!important;font-weight:800;text-decoration:none;padding:12px 19px;border:1px solid #20bd83!important;outline:none!important;box-shadow:none!important;border-radius:8px}
-.projects-home-return-wrap a.projects-home-return span{color:#08213a!important;-webkit-text-fill-color:#08213a!important}
-.projects-home-return-wrap a.projects-home-return:hover{background:#18a875!important;color:#08213a!important;-webkit-text-fill-color:#08213a!important;border-color:#18a875!important}
-.projects-home-return-wrap a.projects-home-return:focus,.projects-home-return-wrap a.projects-home-return:focus-visible,.projects-home-return-wrap a.projects-home-return:active{outline:none!important;box-shadow:none!important;background:#20bd83!important;color:#08213a!important;-webkit-text-fill-color:#08213a!important;border-color:#20bd83!important}
-</style>
-<style id="projets-header-alignment-fix">
-body.addiba-alteva-layout>header.addiba-global-header{padding:14px 0!important}
-body.addiba-alteva-layout>header.addiba-global-header .addiba-header-inner{width:100%!important;max-width:none!important;margin:0!important;padding-left:16px!important;padding-right:16px!important;box-sizing:border-box!important}
-@media(max-width:1100px){body.addiba-alteva-layout>header.addiba-global-header{padding:12px 0!important}body.addiba-alteva-layout>header.addiba-global-header .addiba-header-inner{width:100%!important;padding:10px 16px!important}}
-body.addiba-alteva-layout header.addiba-global-header .logo,body.addiba-alteva-layout>header .logo{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;flex:0 0 auto!important;width:max-content!important;min-width:max-content!important;max-width:none!important;overflow:visible!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;line-height:1.1!important;font-size:23px!important}
-body.addiba-alteva-layout header.addiba-global-header .logo>span,body.addiba-alteva-layout>header .logo>span{display:inline!important;flex:0 0 auto!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
+<link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
+<style>
+.workspace-head{background:var(--navy);color:#fff;padding:28px 6% 32px}.workspace-head h1{margin:0;font-size:clamp(26px,4vw,38px)}.workspace-head p{margin:5px 0 0;color:#dce5f3}
+.workspace{padding:26px 6% 60px;max-width:1440px;margin:auto}.workspace-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}.stat{background:#fff;border:1px solid #e4eaf2;border-radius:12px;padding:14px}.stat strong{display:block;font-size:25px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:#fff;border:1px solid #e4eaf2;padding:14px;border-radius:14px;margin-bottom:22px}.tools input,.tools select{width:100%;min-width:0;padding:12px;border:1px solid #d7e0eb;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.block{margin-top:28px}.block-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.block-head h2{margin:0;color:var(--navy);font-size:22px}.block-head small{color:var(--muted)}
+.domain-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}.domain-filter{background:#fff;border:1px solid #e4eaf2;border-radius:11px;padding:14px;min-height:88px;text-align:left;cursor:pointer}.domain-filter strong{display:block;color:var(--navy);font-size:14px}.domain-filter span{display:block;color:#08734d;font-size:12px;margin-top:6px}.domain-filter[aria-pressed=true]{border:2px solid var(--green);background:#effbf5}
+.stage-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.stage-filter{border:1px solid #e4eaf2;border-radius:11px;padding:13px;background:#fff;text-align:left;cursor:pointer}.stage-filter strong{display:block;color:var(--navy)}.stage-filter span{display:block;color:var(--muted);font-size:12px;margin-top:5px}.stage-filter[aria-pressed=true]{border:2px solid var(--green);background:#effbf5}
+.project-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}.project-actions a{font-size:13px;font-weight:800;color:#08734d}.clear-filter{border:0;background:transparent;color:#08734d;font-weight:800;cursor:pointer;padding:8px}
+.manage-link{display:inline-flex;margin-top:26px;padding:12px 16px;border-radius:9px;background:var(--green);color:#08213a;text-decoration:none;font-weight:800}
+@media(max-width:760px){.workspace{padding:20px 4% 44px}.tools{grid-template-columns:1fr 1fr}.workspace-stats{gap:8px}.stat{padding:11px}.stat strong{font-size:21px}}
+@media(max-width:430px){.tools{grid-template-columns:1fr}.domain-list{grid-template-columns:1fr 1fr}.domain-filter{min-height:96px;padding:11px}}
 </style>
 </head>
-<body class="addiba-alteva-layout"><header><a class="logo" href="index.html">ADDI<span>BA</span></a><nav aria-label="Navigation principale"></nav></header>
-<main>
-<section class="hero"><p class="eyebrow">DÉVELOPPEMENT · INNOVATION · IMPACT</p><h1>Construire des projets utiles, étape par étape.</h1><p>Découvrez les initiatives sélectionnées et publiées par la direction du groupe ADDIBA. Les informations affichées évoluent selon l'avancement réel de chaque projet.</p><div class="hero-actions"><a href="#projets" class="primary-link">Découvrir les projets</a><a href="contact.html" class="secondary-link">Proposer un partenariat</a></div></section>
-<section class="content intro" id="projets"><div class="section-heading"><p class="eyebrow">PORTFOLIO DU GROUPE</p><h2>Projets publiés</h2><p>Seuls les projets explicitement publiés par le fondateur sont visibles ici.</p></div><div id="projects-state" class="state" role="status" aria-live="polite">Chargement des projets…</div><div id="projects-grid" class="grid"></div></section>
-<section class="content axes"><div class="section-heading"><p class="eyebrow">NOS DOMAINES D'INTERVENTION</p><h2>Des secteurs complémentaires, une vision commune</h2><p>GROUPE ADDIBA explore plusieurs domaines pour identifier des besoins concrets, développer des solutions utiles et accompagner les transformations au Burkina Faso, en Afrique et à l'international. Ces axes constituent des orientations de développement : leur présentation ne signifie pas que chaque activité est déjà opérationnelle.</p></div><div class="axis-grid" id="domains-grid"><div class="state">Chargement des domaines…</div></div>
-<article class="axis-card"><span>01</span><h3>Technologie et infrastructures numériques</h3><p>Plateformes web et mobiles, logiciels, systèmes numériques, infrastructures technologiques et transformation digitale des organisations.</p></article>
-<article class="axis-card"><span>02</span><h3>Intelligence artificielle et recherche</h3><p>Outils intelligents, automatisation, analyse de données, recherche appliquée et IA adaptée aux besoins réels des particuliers et des organisations.</p></article>
-<article class="axis-card"><span>03</span><h3>Finance, banques et paiements électroniques</h3><p>Solutions de gestion financière, interopérabilité des paiements, technologies de paiement et outils pour les entreprises et institutions, dans le respect des réglementations applicables.</p></article>
-<article class="axis-card"><span>04</span><h3>Commerce, distribution et services</h3><p>Plateformes commerciales, marketplaces, réseaux de distribution et services facilitant les échanges entre entreprises et particuliers.</p></article>
-<article class="axis-card"><span>05</span><h3>Mobilité, transport et logistique</h3><p>Coordination des transports, gestion logistique, suivi des opérations et optimisation des flux de marchandises et de services.</p></article>
-<article class="axis-card"><span>06</span><h3>Éducation, formation et compétences</h3><p>Outils d'apprentissage, formation numérique, développement des compétences et accompagnement entrepreneurial.</p></article>
-<article class="axis-card"><span>07</span><h3>Gestion, administration et organisation</h3><p>Gestion d'entreprise, comptabilité, ressources humaines, organisation des activités et pilotage des performances.</p></article>
-<article class="axis-card"><span>08</span><h3>Cybersécurité et confiance numérique</h3><p>Protection des systèmes, sécurisation des données, gestion des accès, prévention des risques et sensibilisation à la sécurité numérique.</p></article>
-<article class="axis-card"><span>09</span><h3>Industrie, énergie et infrastructures</h3><p>Exploration de solutions industrielles, énergétiques et technologiques, infrastructures durables et innovations adaptées aux territoires.</p></article>
-<article class="axis-card"><span>10</span><h3>Agriculture, environnement et développement durable</h3><p>Technologies agricoles, chaînes de valeur, gestion responsable des ressources et initiatives contribuant à un développement durable.</p></article>
-</div></section>
-<section class="content roadmap"><div class="section-heading"><p class="eyebrow">NOTRE MÉTHODE DE DÉVELOPPEMENT</p><h2>Une progression structurée et mesurable</h2><p>Une feuille de route indicative. Chaque étape avance selon les priorités, les ressources disponibles, les résultats obtenus et les exigences propres à chaque secteur.</p></div><ol class="roadmap-list" id="roadmap-list"><li>Chargement de la feuille de route…</li></ol></section>
-<section class="content partnership"><div><p class="eyebrow">OUVERTURE</p><h2>Partenariats et collaborations</h2><p>ADDIBA est ouvert aux échanges avec des entreprises, institutions, incubateurs, experts et partenaires qui souhaitent étudier des possibilités de collaboration. Les partenariats et financements ne sont annoncés comme acquis que lorsqu'ils sont effectivement confirmés.</p><a href="contact.html" class="primary-link">Contacter ADDIBA</a></div><div class="partnership-note"><strong>Vous avez une proposition ?</strong><p>Présentez votre organisation, votre domaine d'intervention et la nature de la collaboration envisagée.</p><a href="inscription.html">Inscrire une entreprise →</a><div class="projects-home-return-wrap"><a class="projects-home-return" href="index.html" aria-label="Retourner à l’accueil ADDIBA"><span>← Retour à l’accueil ADDIBA</span></a></div></div></section>
-<section class="vision"><p class="eyebrow">VISION À LONG TERME</p><h2>Partir d'idées solides pour construire des réalisations durables.</h2><p>ADDIBA développe progressivement son organisation et ses marques, avec une ambition tournée vers le Burkina Faso, l'Afrique et les opportunités internationales.</p></section>
-</main><footer><p>© 2026 ADDIBA · Un groupe. Plusieurs marques. Une vision commune.</p><nav aria-label="Liens de pied de page"><a href="a-propos.html">À propos</a><a href="nos-marques.html">Nos marques</a><a href="mission.html">Vision et mission</a><a href="contact.html">Contact</a></nav></footer>
-<script type="module" src="src/features/projects/public.js"></script><script src="./src/pwa/addiba-pwa.js?v=20261201-install-compact-1" defer></script><script src="./src/pwa/addiba-navigation.js?v=20261219-complete-transfer-3" defer></script></body></html>
+<body class="addiba-alteva-layout">
+<header><a class="logo" href="index.html">ADDI<span>BA</span></a><nav aria-label="Navigation principale"></nav></header>
+<section class="workspace-head"><h1>Activités et projets</h1><p>Suivi des projets publiés, des domaines et des étapes de réalisation.</p></section>
+<main class="workspace">
+<div class="workspace-stats">
+<div class="stat"><strong id="count-projects">—</strong><span>Projets publiés</span></div>
+<div class="stat"><strong id="count-domains">—</strong><span>Domaines actifs</span></div>
+<div class="stat"><strong id="count-progress">—</strong><span>Progression moyenne</span></div>
+</div>
+<div class="tools" aria-label="Filtres des activités">
+<input id="project-search" type="search" placeholder="Rechercher un projet…" aria-label="Rechercher un projet">
+<select id="filter-domain" aria-label="Filtrer par domaine"><option value="">Tous les domaines</option></select>
+<select id="filter-stage" aria-label="Filtrer par étape"><option value="">Toutes les étapes</option></select>
+<select id="filter-status" aria-label="Filtrer par statut"><option value="">Tous les statuts</option><option value="idee">Idée</option><option value="en_preparation">En préparation</option><option value="en_cours">En cours</option><option value="suspendu">Suspendu</option><option value="termine">Terminé</option></select>
+</div>
+<section class="block" aria-labelledby="domains-title">
+<div class="block-head"><h2 id="domains-title">Domaines d’activité</h2><small id="domain-hint">Choisir un domaine pour filtrer les projets</small></div>
+<div id="domains-grid" class="domain-list"><div class="state">Chargement…</div></div>
+</section>
+<section class="block" aria-labelledby="stages-title">
+<div class="block-head"><h2 id="stages-title">Étapes de réalisation</h2><small id="stage-hint">Sélectionner une étape pour voir les projets concernés</small></div>
+<div id="roadmap-list" class="stage-list"><div class="state">Chargement…</div></div>
+</section>
+<section class="block" id="projets" aria-labelledby="projects-title">
+<div class="block-head"><h2 id="projects-title">Projets disponibles</h2><button id="clear-filters" class="clear-filter" type="button">Réinitialiser les filtres</button></div>
+<div id="projects-state" class="state" role="status" aria-live="polite">Chargement des projets…</div>
+<div id="projects-grid" class="grid"></div>
+</section>
+<a class="manage-link" href="espace-fondateur.html">Gérer les activités dans l’Espace fondateur</a>
+</main>
+<footer><p>© 2026 ADDIBA</p><nav aria-label="Liens de pied de page"><a href="index.html">Accueil</a><a href="contact.html">Contact</a></nav></footer>
+<script type="module" src="src/features/projects/public.js?v=20261220-workspace-1"></script>
+<script src="./src/pwa/addiba-pwa.js" defer></script><script src="./src/pwa/addiba-navigation.js?v=20261219-complete-transfer-3" defer></script>
+</body></html>
