@@ -70,3 +70,63 @@ body{background:#101f3c;color:#f5f7fb}
  .primary-button,.secondary-button{width:100%;justify-self:stretch}
  .space-card{min-height:104px}
 }
+
+
+/* Présentation du profil selon la structure Identité / Informations / Protection / Sécurité */
+.profile-header{background:#101f3c;padding:15px max(20px,calc((100% - 1120px)/2));}
+.profile-header .brand{display:inline-flex!important;color:#fff;font-size:22px;font-weight:900;letter-spacing:.5px;text-decoration:none}
+.profile-header .brand span{color:#20bd83}
+.profile-shell{max-width:1080px;padding:34px 22px 56px}
+.profile-heading{margin-bottom:24px}
+.profile-heading h1{font-size:32px;letter-spacing:-.5px}
+.profile-layout{grid-template-columns:205px minmax(0,1fr);gap:20px}
+.profile-side{padding:10px;border-radius:14px}
+.side-link{display:flex;align-items:center;min-height:44px;padding:11px 13px;font-size:14px;border-radius:9px}
+.side-link.active{background:#e7f8f0;color:#08774f}
+.profile-content{gap:16px}
+.profile-panel{padding:25px;border-radius:15px}
+.identity-panel{background:#101f3c;border:1px solid #2b4261}
+.identity-panel .identity-card{padding:0;background:transparent;border:0;box-shadow:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px}
+.identity-panel .avatar{width:68px;height:68px;border-radius:50%;background:#21466a;border:2px solid #20bd83}
+.identity-panel .identity-copy h2{color:#fff;font-size:21px}
+.identity-panel .identity-copy p{color:#c7d4e5}
+.identity-panel .identity-copy .eyebrow{color:#55d6a5}
+.identity-status{display:flex;flex-direction:column;justify-content:center;gap:5px;padding-left:18px;border-left:1px solid #3b5270}
+.identity-status span{font-size:11px;color:#c7d4e5}
+.identity-status strong{font-size:13px;color:#7ce3b7}
+.panel-heading{margin-bottom:22px}
+.panel-heading h2{font-size:21px}
+.profile-form{max-width:620px;gap:17px}
+.profile-form label{gap:7px;font-size:12px;text-transform:uppercase;letter-spacing:.45px;color:#394961}
+.profile-form input:not([hidden]),.profile-form textarea{min-height:48px;border:1px solid #dfe6ee;border-radius:9px;padding:12px 14px;font-size:15px;text-transform:none;letter-spacing:normal;background:#fbfcfe}
+.primary-button{min-height:48px;padding:12px 21px;background:#20bd83;color:#082b20;border-radius:9px;font-size:14px}
+.space-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.space-card{min-height:145px;padding:18px;border-radius:12px;background:#f8fafc;transition:border-color .18s,transform .18s}
+.space-card:hover{transform:translateY(-2px);border-color:#20bd83}
+.space-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#e3f7ee;color:#08774f;font-size:21px}
+.space-card strong{font-size:14px}
+.space-card small{line-height:1.45}
+.legacy-profile-fields{display:none!important}
+.profile-side .logout-button{margin-top:18px}
+.profile-shell footer{font-size:13px;letter-spacing:.2px}
+@media(max-width:760px){
+ .profile-header{padding:13px 14px;justify-content:space-between}
+ .profile-header .brand{font-size:20px}
+ .profile-header nav{gap:8px 12px}
+ .profile-shell{padding:24px 13px 42px}
+ .profile-layout{grid-template-columns:1fr}
+ .profile-side{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px}
+ .profile-side .side-link{justify-content:center;text-align:center;padding:9px 4px;min-height:40px;font-size:11px}
+ .profile-side .logout-button{grid-column:1/-1;margin:5px 0 0}
+ .profile-panel{padding:18px}
+ .identity-panel .identity-card{grid-template-columns:auto minmax(0,1fr);gap:13px}
+ .identity-status{grid-column:1/-1;border-left:0;border-top:1px solid #3b5270;padding:12px 0 0}
+ .space-grid{grid-template-columns:1fr}
+ .space-card{min-height:112px}
+ .primary-button,.secondary-button{width:100%;justify-self:stretch}
+}
+@media(max-width:390px){
+ .profile-header nav a{font-size:11px}
+ .profile-side .side-link{font-size:10px}
+ .profile-heading h1{font-size:29px}
+}
