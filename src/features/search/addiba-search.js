@@ -52,14 +52,14 @@
   const normalizeText = (value) => String(value || "")
     .toLocaleLowerCase("fr")
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
   const localSearch = async (q) => {
     const stopWords = new Set(["de","du","des","la","le","les","un","une","et","a","au","aux","pour","en","sur","dans","avec","the","of","to","d","l"]);
     const normalizedQuery = normalizeText(q);
-    const words = normalizedQuery.split(/\\s+/).filter((word) => word.length > 1 && !stopWords.has(word));
+    const words = normalizedQuery.split(/\s+/).filter((word) => word.length > 1 && !stopWords.has(word));
     if (!words.length) return [];
     const items = await localItems();
     const aliases = {
