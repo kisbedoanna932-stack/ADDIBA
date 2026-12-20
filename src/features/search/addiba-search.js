@@ -87,26 +87,23 @@
 
   const renderResults = async (q) => {
     const local = await localSearch(q);
-    show('<div class="addiba-search-panel-title">Recherche dans ADDIBA</div>' +
-      (local.length ? local.map((x) => '<a class="addiba-search-result" href="' + escapeHTML(x.url) + '"><strong>' + escapeHTML(x.title) + '</strong><span>' + escapeHTML(x.description || "Accéder à cette rubrique ADDIBA") + '</span><small>ADDIBA</small></a>').join("") : '<p class="addiba-search-hint">Aucun résultat interne pour cette recherche.</p>') +
-      '<div class="addiba-search-panel-title addiba-web-title">Résultats Web</div><p class="addiba-search-hint">Recherche sur le Web en cours…</p>');
+    show('<div class="addiba-search-panel-title addiba-web-title">Résultats sur Internet</div><p class="addiba-search-hint">Recherche sur le Web en cours…</p>');
     input.setAttribute("aria-expanded", "true");
     try {
-      const r = await fetch(endpoint + "?mode=search&q=" + encodeURIComponent(q));
+      const r = await fetch(endpoint + "?mode=search&q=" + encodeURIComponent(q), { headers: { "Accept": "application/json" } });
       const data = await r.json();
-      const web = data.results || [];
-      const webHTML = web.length ? web.map((x) =>
-        '<a class="addiba-search-result" href="' + escapeHTML(x.url) + '" target="_blank" rel="noopener noreferrer"><strong>' + escapeHTML(x.title) + '</strong><span>' + escapeHTML(x.snippet || x.url) + '</span><small>' + escapeHTML(new URL(x.url).hostname) + '</small></a>'
-      ).join("") : '<p class="addiba-search-hint">' + escapeHTML(data.error || "Aucun résultat Web reçu.") + '</p>';
-      const title = '<div class="addiba-search-panel-title addiba-web-title">Résultats Web</div>';
-      const current = panel.innerHTML;
-      const cut = current.indexOf('<div class="addiba-search-panel-title addiba-web-title">');
-      if (cut >= 0) panel.innerHTML = current.slice(0, cut) + title + webHTML;
+      const web = Array.isArray(data.results) ? data.results : [];
+      const webHTML = web.length ? web.map((x) => {
+        let host = "Site Web";
+        try { host = new URL(x.url).hostname; } catch (_) {}
+        return '<a class="addiba-search-result" href="' + escapeHTML(x.url) + '" target="_blank" rel="noopener noreferrer"><strong>' + escapeHTML(x.title) + '</strong><span>' + escapeHTML(x.snippet || x.url) + '</span><small>' + escapeHTML(host) + '</small></a>';
+      }).join("") : '<p class="addiba-search-hint">' + escapeHTML(data.error || "Aucun résultat Web reçu pour cette recherche.") + '</p>';
+      show('<div class="addiba-search-panel-title addiba-web-title">Résultats sur Internet</div>' + webHTML +
+        '<div class="addiba-search-panel-title">Dans ADDIBA</div>' +
+        (local.length ? local.map((x) => '<a class="addiba-search-result" href="' + escapeHTML(x.url) + '"><strong>' + escapeHTML(x.title) + '</strong><span>' + escapeHTML(x.description || "Accéder à cette rubrique ADDIBA") + '</span><small>ADDIBA</small></a>').join("") : '<p class="addiba-search-hint">Aucun résultat interne correspondant.</p>'));
     } catch (_) {
-      const title = '<div class="addiba-search-panel-title addiba-web-title">Résultats Web</div><p class="addiba-search-hint">La recherche Web est momentanément indisponible. Les résultats ADDIBA restent affichés.</p>';
-      const current = panel.innerHTML;
-      const cut = current.indexOf('<div class="addiba-search-panel-title addiba-web-title">');
-      if (cut >= 0) panel.innerHTML = current.slice(0, cut) + title;
+      show('<div class="addiba-search-panel-title addiba-web-title">Résultats sur Internet</div><p class="addiba-search-hint">La connexion au moteur Web a échoué. Réessaie dans un instant.</p><div class="addiba-search-panel-title">Dans ADDIBA</div>' +
+        (local.length ? local.map((x) => '<a class="addiba-search-result" href="' + escapeHTML(x.url) + '"><strong>' + escapeHTML(x.title) + '</strong><span>' + escapeHTML(x.description || "Accéder à cette rubrique ADDIBA") + '</span><small>ADDIBA</small></a>').join("") : '<p class="addiba-search-hint">Aucun résultat interne correspondant.</p>'));
     }
   };
 
