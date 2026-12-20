@@ -1,5 +1,6 @@
 import { supabase } from "../../lib/supabase-client.js";
 import { bindPeopleForms, loadLeaders, loadEmployees } from "./people.js";
+import { loadWorld } from "./world.js";
 const $ = (s) => document.querySelector(s);
 const notice = $("#notice");
 const say = (msg, ok=false) => { notice.textContent=msg; notice.className="notice show"+(ok?" success":""); };
@@ -43,7 +44,7 @@ function bindNav(){
  $("#logout-button").addEventListener("click",async()=>{await supabase.auth.signOut();location.href="connexion.html";});
 }
 async function openView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#view-title").textContent=({overview:"Vue générale",companies:"Gestion des entreprises",brands:"Gestion des marques",projects:"Gestion des projets",finance:"Suivi financier",documents:"Documents",messages:"Messages reçus",login:"Connexion",reports:"Rapports",world:"Pilotage mondial",security:"Sécurité",direction:"Direction du groupe",rh:"Ressources humaines"})[name]||name;await loadView(name);}
-async function loadView(name){try{if(name==="overview")await loadOverview();if(name==="companies")await loadCompanies();if(name==="brands")await loadBrands();if(name==="direction")await loadLeaders();if(name==="rh")await loadEmployees();if(name==="projects")await loadProjects();if(name==="finance")await loadFinance();if(name==="documents")await loadDocuments();if(name==="messages")await loadMessages();if(name==="login")await loadLogin();if(name==="reports")await loadReports();if(name==="security")await loadSecurity();}catch(e){fail(e);}}
+async function loadView(name){try{if(name==="overview")await loadOverview();if(name==="companies")await loadCompanies();if(name==="brands")await loadBrands();if(name==="direction")await loadLeaders();if(name==="rh")await loadEmployees();if(name==="projects")await loadProjects();if(name==="finance")await loadFinance();if(name==="documents")await loadDocuments();if(name==="messages")await loadMessages();if(name==="login")await loadLogin();if(name==="reports")await loadReports();if(name==="world")await loadWorld({supabase,founderId,say,fail});if(name==="security")await loadSecurity();}catch(e){fail(e);}}
 function overviewError(id,label,error,retry){
  const node=$("#"+id);if(!node)return;
  const detail=[error?.message,error?.details,error?.hint,error?.code].filter(Boolean).join(" · ");
