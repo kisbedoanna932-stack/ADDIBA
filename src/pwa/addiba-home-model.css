@@ -491,3 +491,12 @@ body.addiba-home-page > header > a.logo > span > span {
 .addiba-result-date{color:#748197!important;font-weight:600!important}
 .addiba-search-result:focus-visible,.addiba-search-suggestion:focus-visible{outline:2px solid #20bd83;outline-offset:-2px;background:#f1fbf6}
 @media(max-width:600px){.addiba-search-panel{max-height:65vh}.addiba-web-result{padding:13px 12px}.addiba-search-panel-title{padding-left:12px;padding-right:12px}}
+
+/* Bouton de soumission accessible : déclenche la touche Rechercher du clavier mobile sans changer l'apparence. */
+
+.addiba-dashboard-search{position:relative}
+.addiba-search-submit{
+ position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+ overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+.addiba-dashboard-search input{flex:1 1 auto}
