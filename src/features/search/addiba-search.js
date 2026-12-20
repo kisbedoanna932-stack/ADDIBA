@@ -44,11 +44,11 @@
   };
   const localSearch = async (q) => {
     const stopWords = new Set(["de","du","des","la","le","les","un","une","et","a","au","aux","pour","en","sur","dans","avec","the","of","to"]);
-    const words = q.toLocaleLowerCase("fr").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").split(/\\s+/).filter((word) => word.length > 1 && !stopWords.has(word));
+    const words = q.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter((word) => word.length > 1 && !stopWords.has(word));
     if (!words.length) return [];
     const items = await localItems();
     return items.map((item) => {
-      const hay = (item.title + " " + item.description).toLocaleLowerCase("fr").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+      const hay = (item.title + " " + item.description).toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       const matched = words.filter((word) => hay.includes(word)).length;
       return { ...item, score: matched };
     }).filter((x) => x.score === words.length)
@@ -94,7 +94,7 @@
             .replace(/&nbsp;|&#160;/gi, " ")
             .replace(/&amp;/gi, "&").replace(/&quot;/gi, '"')
             .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
-            .replace(/^\\s*#{1,6}\\s*/gm, "")
+            .replace(/^\s*#{1,6}\s*/gm, "")
             .replace(/\*\*(.*?)\*\*/g, "$1")
             .replace(/__(.*?)__/g, "$1")
             .replace(/\*(.*?)\*/g, "$1")
@@ -105,7 +105,7 @@
             .replace(/\s+/g, " ").trim();
           const title = String(x.title || "").trim();
           if (title && text.toLocaleLowerCase("fr").startsWith(title.toLocaleLowerCase("fr"))) {
-            text = text.slice(title.length).replace(/^\\s*[-:|]+\\s*/, "");
+            text = text.slice(title.length).replace(/^\s*[-:|]+\s*/, "");
           }
           return text.length > 175 ? text.slice(0, 172).replace(/\s+\S*$/, "") + "…" : text;
         };
