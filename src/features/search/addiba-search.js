@@ -85,7 +85,17 @@
           date = '<small class="addiba-result-date">' + escapeHTML(displayDate) + '</small>';
         }
         const publisher = x.source ? escapeHTML(x.source) : escapeHTML(host);
-        const snippet = x.snippet ? '<span>' + escapeHTML(x.snippet) + '</span>' : "";
+        const cleanSnippet = (value) => {
+          const text = String(value || "")
+            .replace(/&nbsp;|&#160;/gi, " ")
+            .replace(/&amp;/gi, "&").replace(/&quot;/gi, '"')
+            .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
+            .replace(/^#{1,6}\s*/gm, "").replace(/^\s*[-*]\s+/gm, "")
+            .replace(/\s+/g, " ").trim();
+          return text.length > 260 ? text.slice(0, 257).replace(/\s+\S*$/, "") + "…" : text;
+        };
+        const shortSnippet = cleanSnippet(x.snippet);
+        const snippet = shortSnippet ? '<span>' + escapeHTML(shortSnippet) + '</span>' : "";
         return '<a class="addiba-search-result addiba-web-result" href="' + escapeHTML(x.url) + '" target="_blank" rel="noopener noreferrer"><strong>' + escapeHTML(x.title) + '</strong>' + snippet + '<small>' + publisher + date + '</small></a>';
       }).join("") : '<p class="addiba-search-hint">' + escapeHTML(data.error || "Aucun résultat Web reçu pour cette recherche.") + '</p>';
       show('<div class="addiba-search-panel-title addiba-web-title">Résultats sur Internet <span class="addiba-search-count">' + web.length + '</span>' + source + '</div>' + webHTML +
