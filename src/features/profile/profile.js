@@ -72,3 +72,16 @@ $("password-form").addEventListener("submit",async(event)=>{
 });
 $("logout-button").addEventListener("click",async()=>{const button=$("logout-button");button.disabled=true;button.textContent="Déconnexion…";try{const {error}=await supabase.auth.signOut();if(error)throw error;location.href="./connexion.html";}catch(error){showNotice("La déconnexion a échoué. Réessayez.");button.disabled=false;button.textContent="Se déconnecter";}});
 try{await loadProfile();}catch(error){console.error("Chargement du profil ADDIBA impossible",error);showNotice(error.message||"Impossible de charger votre profil. Reconnectez-vous.");}
+
+// Afficher ou masquer les champs de mot de passe, sans modifier leur valeur.
+document.querySelectorAll("[data-password-target]").forEach((toggle)=>{
+  toggle.addEventListener("click",()=>{
+    const field=document.getElementById(toggle.dataset.passwordTarget);
+    if(!field) return;
+    const visible=field.type==="password";
+    field.type=visible?"text":"password";
+    toggle.textContent=visible?"Masquer":"Afficher";
+    toggle.setAttribute("aria-label",visible?"Masquer le mot de passe":"Afficher le mot de passe");
+    toggle.setAttribute("aria-pressed",String(visible));
+  });
+});
