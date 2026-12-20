@@ -176,7 +176,7 @@ $("#document-form").addEventListener("submit",async e=>{
   form.reset();say("Document téléversé dans l’espace privé.",true);await loadDocuments();
  }catch(error){fail(error);}finally{button.disabled=false;button.textContent="Téléverser le document";}
 });
-aasync function loadMessages(){
+async function loadMessages(){
  const {data,error}=await supabase.from("messages_contact")
   .select("id,nom,email,telephone,categorie,sujet,message,statut,created_at")
   .order("created_at",{ascending:false}).limit(100);
