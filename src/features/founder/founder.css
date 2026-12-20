@@ -206,3 +206,6 @@ body{background:linear-gradient(135deg,#f3f6fb 0%,#edf2f8 100%)}
 .world-event-history{display:grid;gap:5px;margin-top:8px;padding-top:8px;border-top:1px solid #e3eaf2}.world-event-history small{display:block;padding:4px 0;color:#43566f;overflow-wrap:anywhere}
 /* Boutons d'action du Pilotage mondial : même vert que les boutons principaux ADDIBA. */
 .world-form .action.approve{background:var(--green);color:#082b20}
+
+/* Pilotage mondial : boutons d’action alignés sur le vert standard ADDIBA. */
+.world-form > button.action.approve{background:var(--green);color:#082b20}
