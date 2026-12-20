@@ -167,7 +167,7 @@ header nav a.nav-register:hover{background:#48dba5;color:#08213a}
 <link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css">
 
   <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
-  <link rel="stylesheet" href="./src/pwa/addiba-home-model.css?v=20261220-install-inline-reference-1">
+  <link rel="stylesheet" href="./src/pwa/addiba-home-model.css?v=20261220-install-inline-reference-1">\n<link rel="stylesheet" href="./src/pwa/addiba-search.css?v=20261220-1">
 \n</head>
 
 <body class="addiba-home-page">
@@ -211,7 +211,7 @@ header nav a.nav-register:hover{background:#48dba5;color:#08213a}
  <div class="addiba-phone-welcome">
   
   <div class="addiba-welcome-copy"><h1>Bonjour !</h1><p>Bienvenue sur votre espace ADDIBA</p></div>
-  <form class="addiba-dashboard-search"><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="Rechercher un service, une marque..." aria-label="Rechercher un service ou une marque"></form>
+  <form class="addiba-dashboard-search" action="./recherche.html" method="get" role="search"><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="Rechercher un service, une marque..." aria-label="Rechercher un service ou une marque" autocomplete="off"></form>
  </div>
  <div class="addiba-phone-content">
   <a class="addiba-group-banner" href="./a-propos.html"><span><small>Innover pour un avenir connecté, sécurisé et prospère.</small><strong>Découvrir ADDIBA&nbsp; →</strong></span></a>
@@ -322,6 +322,6 @@ header nav a.nav-register:hover{background:#48dba5;color:#08213a}
 </footer>
 
 <script src="./src/pwa/addiba-pwa.js?v=20261220-install-inline-reference-1" defer></script>
-  <script src="./src/pwa/addiba-navigation.js?v=20261220-bell-opens-notifications-2" defer></script>
+  <script src="./src/pwa/addiba-navigation.js?v=20261220-bell-opens-notifications-2" defer></script>\n<script type="module" src="./src/features/search/home-search.js?v=20261220-1"></script>
 </body>
 </html>
