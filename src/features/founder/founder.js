@@ -52,7 +52,24 @@ function overviewError(id,label,error,retry){
  node.querySelector("[data-retry]")?.addEventListener("click",retry);
 }
 async function loadOverview(){
- await Promise.allSettled([loadOverviewProjects(),loadOverviewFinance(),loadOverviewActivity(),loadOverviewPending()]);
+ await Promise.allSettled([loadCentralGroupIndicators(),loadOverviewProjects(),loadOverviewFinance(),loadOverviewActivity(),loadOverviewPending()]);
+}
+async function loadCentralGroupIndicators(){
+ const node=$("#central-group-indicators");if(!node)return;
+ node.innerHTML='<div class="empty">Actualisation des indicateurs du groupe…</div>';
+ const metrics=[
+  ["Entreprises","entreprises"],["Marques","marques"],["Collaborateurs","employes"],
+  ["Projets","projets"],["Documents","documents"],["Actions et tâches","taches_projets"],
+  ["Messages reçus","messages_contact"],["Opérations financières","transactions_financieres"]
+ ];
+ const results=await Promise.all(metrics.map(async ([label,table])=>{
+  try{const {count,error}=await supabase.from(table).select("id",{count:"exact",head:true});if(error)throw error;return {label,count:Number(count||0)};}
+  catch(error){console.error("ADDIBA · indicateur "+label,error);return {label,error:error?.message||"Données indisponibles"};}
+ }));
+ node.innerHTML='<div class="central-indicator-grid">'+results.map(item=>
+  '<article class="central-indicator-card"><span>'+esc(item.label)+'</span>'+
+  (item.error?'<strong class="indicator-unavailable">—</strong><small>Donnée indisponible</small>':'<strong>'+item.count.toLocaleString("fr-FR")+'</strong><small>Enregistrements</small>')+
+  '</article>').join("")+'</div><div class="central-indicator-foot">Indicateurs calculés à partir des données enregistrées dans ADDIBA.</div>';
 }
 async function loadOverviewProjects(){
  const id="overview-project-status";
