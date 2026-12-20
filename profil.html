@@ -9,7 +9,7 @@
 <link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/pwa/addiba-mobile.css?v=20261220-profile-1">
 <link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261220-profile-1">
-<link rel="stylesheet" href="./src/features/profile/profile.css?v=20261220-profile-4">
+<link rel="stylesheet" href="./src/features/profile/profile.css?v=20261220-profile-settings-5">
 </head>
 <body>
 <header class="profile-header">
@@ -27,7 +27,7 @@
     <div class="identity-card">
       <div class="avatar" id="avatar-initials">A</div>
       <div class="identity-copy"><h1 id="display-name">Chargement…</h1><p>Membre de l’écosystème ADDIBA</p><span id="account-status" class="role-chip">Vérification…</span><span id="role-chip" hidden></span><span id="display-email" class="identity-email"></span></div>
-      <span class="identity-settings" aria-hidden="true">⚙</span>
+      
     </div>
   </section>
   <nav class="profile-shortcuts" aria-label="Rubriques du profil">
@@ -35,7 +35,7 @@
     <a class="shortcut-card" href="#securite"><span class="shortcut-icon">♢</span><span><small>Protection</small><strong>Sécurité</strong></span></a>
   </nav>
   <section class="profile-panel personal-panel" id="informations">
-    <div class="panel-heading"><div><h2>Informations personnelles</h2><p>Gérez les informations de votre compte.</p></div></div>
+    <div class="panel-heading personal-heading"><div><h2>Informations personnelles</h2><p>Gérez les informations de votre compte.</p></div><a class="profile-settings-link" href="./parametres-profil.html" aria-label="Ouvrir les paramètres du profil" title="Paramètres du profil"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 1 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 1 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg></a></div>
     <form id="profile-form" class="profile-form">
       <label>Nom complet<input id="full-name" name="fullName" maxlength="160" autocomplete="name" placeholder="Votre nom complet" required></label>
       <label>Téléphone<input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+226 XX XX XX XX"></label>
