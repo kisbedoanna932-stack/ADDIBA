@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c">
+<title>Mon profil professionnel | ADDIBA</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/pwa/addiba-mobile.css?v=20261220-profile-1">
+<link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261220-profile-1">
+<link rel="stylesheet" href="./src/features/profile/profile.css?v=20261220-profile-1">
+</head>
+<body>
+<header class="profile-header">
+  <a class="brand" href="./index.html">ADDI<span>BA</span></a>
+  <nav aria-label="Navigation ADDIBA">
+    <a href="./index.html">Accueil</a><a href="./assistant-ia.html">Assistant IA</a>
+    <a href="./espace-fondateur.html">Espace fondateur</a><a href="./connexion.html">Espace entreprise</a>
+    <a href="./profil.html" aria-current="page">♙ Profil</a>
+  </nav>
+</header>
+<main class="profile-shell">
+  <section class="profile-heading">
+    <div><p class="eyebrow">ESPACE PERSONNEL & PROFESSIONNEL</p><h1>Mon profil</h1><p>Gérez votre identité, vos informations et la sécurité de votre compte ADDIBA.</p></div>
+    <span class="secure-pill">Compte ADDIBA</span>
+  </section>
+  <div id="profile-notice" class="profile-notice" role="status" aria-live="polite"></div>
+  <section class="profile-overview">
+    <div class="identity-card">
+      <div class="avatar" id="avatar-initials">A</div>
+      <div class="identity-copy"><span class="eyebrow">VOTRE IDENTITÉ</span><h2 id="display-name">Chargement…</h2><p id="display-email"></p><span id="role-chip" class="role-chip">Compte ADDIBA</span></div>
+    </div>
+    <div class="overview-stat"><span>Statut du compte</span><strong id="account-status">Vérification…</strong><small>Authentification sécurisée</small></div>
+  </section>
+  <div class="profile-layout">
+    <aside class="profile-side">
+      <a class="side-link active" href="#identite">♙ Identité professionnelle</a>
+      <a class="side-link" href="#activites">▦ Mes espaces</a>
+      <a class="side-link" href="#securite">◇ Sécurité</a>
+      <button id="logout-button" class="logout-button" type="button">Se déconnecter</button>
+    </aside>
+    <div class="profile-content">
+      <section class="profile-panel" id="identite">
+        <div class="panel-heading"><div><span class="eyebrow">PROFIL</span><h2>Informations personnelles</h2><p>Ces informations servent à présenter votre compte dans l’écosystème ADDIBA.</p></div></div>
+        <form id="profile-form" class="profile-form">
+          <label>Nom complet<input id="full-name" name="fullName" maxlength="160" autocomplete="name" required></label>
+          <label>Adresse e-mail<input id="email" type="email" readonly disabled><small>L’adresse de connexion ne peut pas être modifiée ici.</small></label>
+          <div class="form-row"><label>Téléphone<input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+226…"></label><label>Pays<input id="country" name="country" maxlength="100" autocomplete="country-name" placeholder="Votre pays"></label></div>
+          <label>Secteur ou domaine d’activité<input id="sector" name="sector" maxlength="120" placeholder="Ex. : entrepreneuriat, technologie…"></label>
+          <label>Présentation professionnelle<textarea id="bio" name="bio" rows="4" maxlength="600" placeholder="Présentez votre parcours, vos activités ou vos objectifs…"></textarea></label>
+          <label>Photo de profil — lien d’image<input id="avatar-url" name="avatarUrl" type="url" maxlength="500" placeholder="https://…"><small>Ajoutez un lien public vers votre image. L’envoi direct de photo sera ajouté avec un stockage sécurisé.</small></label>
+          <button class="primary-button" type="submit">Enregistrer mon profil</button>
+        </form>
+      </section>
+      <section class="profile-panel" id="activites">
+        <div class="panel-heading"><div><span class="eyebrow">ÉCOSYSTÈME ADDIBA</span><h2>Mes espaces professionnels</h2><p>Retrouvez les espaces auxquels votre compte peut accéder.</p></div></div>
+        <div class="space-grid">
+          <a class="space-card" href="./espace-fondateur.html"><span>⌂</span><strong>Espace fondateur</strong><small>Administration du groupe selon vos autorisations</small></a>
+          <a class="space-card" href="./espace-entreprise.html"><span>▦</span><strong>Espace entreprise</strong><small>Activités et services de votre entreprise</small></a>
+          <a class="space-card" href="./assistant-ia.html"><span>✧</span><strong>Assistant IA</strong><small>Assistance et informations générales</small></a>
+          <a class="space-card" href="./finance/index.html"><span>◈</span><strong>ADDIBA FINANCE</strong><small>Accéder à la plateforme financière</small></a>
+        </div>
+        <div class="membership-box"><strong>Mes affiliations</strong><p id="membership-summary">Chargement de vos affiliations…</p></div>
+      </section>
+      <section class="profile-panel" id="securite">
+        <div class="panel-heading"><div><span class="eyebrow">PROTECTION DU COMPTE</span><h2>Sécurité</h2><p>Modifiez votre mot de passe et gardez votre compte sous contrôle.</p></div></div>
+        <form id="password-form" class="profile-form">
+          <label>Nouveau mot de passe<input id="new-password" type="password" minlength="8" autocomplete="new-password" required placeholder="8 caractères minimum"></label>
+          <label>Confirmer le nouveau mot de passe<input id="confirm-password" type="password" minlength="8" autocomplete="new-password" required></label>
+          <button class="secondary-button" type="submit">Mettre à jour le mot de passe</button>
+        </form>
+        <div class="security-note"><strong>Conseil de sécurité</strong><p>Ne partagez jamais votre mot de passe ou vos codes de vérification. ADDIBA ne vous les demandera pas dans une conversation.</p></div>
+      </section>
+    </div>
+  </div>
+  <footer>ADDIBA · Un groupe. Plusieurs marques. Une vision commune.</footer>
+</main>
+<script type="module" src="./src/features/profile/profile.js?v=20261220-profile-1"></script>
+<script src="./src/pwa/addiba-pwa.js?v=20261201-bottom-right-visible" defer></script>
+<script src="./src/pwa/addiba-navigation.js?v=20261220-profile-1" defer></script>
+</body></html>
