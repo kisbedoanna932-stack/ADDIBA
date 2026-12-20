@@ -13,7 +13,7 @@
 :root{color-scheme:light;--navy:#101f3c;--green:#20bd83;--muted:#64748b;--line:#e5eaf1}
 *{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#17233b;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 .notifications-header{background:var(--navy);color:#fff;padding:22px max(18px,calc((100% - 1040px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
-.notifications-header a{color:#fff;text-decoration:none;font-weight:750}.notifications-shell{max-width:1040px;margin:28px auto;padding:0 16px 48px}
+.notifications-header a{color:#fff;text-decoration:none;font-weight:750}.notifications-header .notifications-brand span{color:var(--green)}.notifications-shell{max-width:1040px;margin:28px auto;padding:0 16px 48px}
 .notifications-title{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .notifications-title h1{margin:0 0 7px;font-size:clamp(25px,5vw,34px);color:var(--navy)}.notifications-title p{margin:0;color:var(--muted)}
 .notification-summary{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
@@ -22,7 +22,7 @@
 .notification-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px 14px 0 0;padding:14px}
 .notification-filters{display:flex;gap:8px;flex-wrap:wrap}
 button,.filter-link{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:9px;padding:9px 13px;font:inherit;font-weight:650;cursor:pointer;text-decoration:none}
-button.primary{background:var(--green);border-color:var(--green);color:#062b20}button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--green);border-color:var(--green);color:#062b20}button:disabled{cursor:not-allowed}button.primary:disabled{background:var(--green);border-color:var(--green);color:#062b20;opacity:1}
 .filter-link[aria-pressed=true]{background:#e8f8f1;border-color:#a7e7cd;color:#08734b}
 #notifications-list{display:grid;gap:0}.notification-item{display:flex;gap:14px;align-items:flex-start;padding:18px;background:#fff;border:1px solid var(--line);border-top:0}
 .notification-item.unread{background:#f3fbf7;border-left:4px solid var(--green)}.notification-icon{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#e8f8f1;color:#08734b;display:grid;place-items:center;font-size:18px}
@@ -35,7 +35,7 @@ button.primary{background:var(--green);border-color:var(--green);color:#062b20}b
 </style>
 </head>
 <body>
-<header class="notifications-header"><a href="./index.html">ADDIBA</a><a href="./profil.html">Mon profil</a></header>
+<header class="notifications-header"><a class="notifications-brand" href="./index.html">ADDI<span>BA</span></a><a href="./profil.html">Mon profil</a></header>
 <main class="notifications-shell">
  <div class="notifications-title"><div><h1>Centre de notifications</h1><p>Retrouvez ici les informations et les mises à jour de votre compte ADDIBA.</p></div><a class="filter-link" href="./index.html">← Retour à ADDIBA</a></div>
  <div id="notification-notice" class="notice" role="status" aria-live="polite" hidden></div>
@@ -48,6 +48,6 @@ button.primary{background:var(--green);border-color:var(--green);color:#062b20}b
   <div id="notifications-list"><div class="notification-loading">Chargement des notifications…</div></div>
  </section>
 </main>
-<script type="module" src="./src/features/notifications/notifications.js?v=20261220-notifications-contrast-2"></script>
+<script type="module" src="./src/features/notifications/notifications.js?v=20261220-notifications-brand-colors-3"></script>
 </body>
 </html>
