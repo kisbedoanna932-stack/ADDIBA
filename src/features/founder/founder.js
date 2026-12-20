@@ -66,10 +66,10 @@ async function loadCentralGroupIndicators(){
   try{const {count,error}=await supabase.from(table).select("id",{count:"exact",head:true});if(error)throw error;return {label,count:Number(count||0)};}
   catch(error){console.error("ADDIBA · indicateur "+label,error);return {label,error:error?.message||"Données indisponibles"};}
  }));
- node.innerHTML='<div class="central-indicator-grid">'+results.map(item=>
+ node.innerHTML=results.map(item=>
   '<article class="group-indicator"><span>'+esc(item.label)+'</span>'+
   (item.error?'<strong class="indicator-unavailable">—</strong><small>Donnée indisponible</small>':'<strong>'+item.count.toLocaleString("fr-FR")+'</strong><small>Enregistrements</small>')+
-  '</article>').join("")+'</div><div class="central-indicator-foot">Indicateurs calculés à partir des données enregistrées dans ADDIBA.</div>';
+  '</article>').join("")+'<div class="central-indicator-foot" style="grid-column:1/-1">Indicateurs calculés à partir des données enregistrées dans ADDIBA.</div>';
 }
 async function loadOverviewProjects(){
  const id="overview-project-status";
